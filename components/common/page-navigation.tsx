@@ -7,6 +7,8 @@ import { SITE_CONFIG } from "@/config/site.config"
 import { useLanguage } from "@/components/common/language-provider"
 import styles from "./page-navigation.module.css"
 
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
+
 // Content max width - should match .page-typography-content max-width
 const CONTENT_MAX_WIDTH = 800;
 
@@ -71,14 +73,25 @@ function truncateTitleByWidth(title: string, maxWidth: number): string {
   return title.slice(0, low) + '...';
 }
 
-// Compute available width for a single nav button.
-// Each button is ~50vw. We subtract horizontal padding generously.
+// Compute available width for a single nav button in pixels.
+// We measure the actual rendered width of the navLink DOM node so padding
+// is accounted for precisely (no hard-coded guesses).
 function getButtonAvailableWidth(): number {
   if (typeof window === 'undefined') return 200;
+
+  // Try to find the first nav link and read its real client width.
+  // This is more accurate than guessing padding from viewport size.
+  const firstLink = document.querySelector('[class*="navLink"]') as HTMLElement | null;
+  if (firstLink) {
+    const style = window.getComputedStyle(firstLink);
+    const padLeft = parseFloat(style.paddingLeft) || 0;
+    const padRight = parseFloat(style.paddingRight) || 0;
+    return Math.max(40, firstLink.clientWidth - padLeft - padRight);
+  }
+
+  // Fallback: approximate using viewport
   const vw = window.innerWidth;
-  // Each button is flex-basis 50%. Deduct padding (mobile: ~16px left + 8px right avg ≈ 30px).
-  // Use a slightly conservative padding so we never overflow.
-  const padding = vw <= 600 ? 36 : 60;
+  const padding = vw <= 600 ? 40 : 80;
   return Math.max(40, vw / 2 - padding);
 }
 
@@ -104,7 +117,7 @@ export default function PageNavigation() {
   }, [])
 
   useEffect(() => {
-    fetch('/vmdjson/site-data.json')
+    fetch(`${BASE_PATH}/vmdjson/site-data.json`)
       .then(response => response.json())
       .then((data: SiteData) => {
         const flatPages = flattenPagesByLocale(data.navigation, locale);
@@ -144,7 +157,7 @@ export default function PageNavigation() {
   const getNavHref = (page: SiteNode | null) => {
     if (!page) return "#";
     if (!page.path) return "/";
-    return `${SITE_CONFIG.URL_PREFIX}${page.path}`;
+    return page.path;
   };
 
   const prevTitleRaw = prevPage ? prevPage.title : strings.pageNav.none

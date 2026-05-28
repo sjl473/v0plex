@@ -24,6 +24,8 @@ export function MathJaxProvider({children}: { children: React.ReactNode }) {
             setIsLoaded(true)
             return
         }
+        const basePath = process.env.NEXT_PUBLIC_BASE_PATH || ''
+
         // Configure MathJax before loading
         ;(window as any).MathJax = {
             tex: {
@@ -32,8 +34,8 @@ export function MathJaxProvider({children}: { children: React.ReactNode }) {
                 scale: 1,
                 minScale: 0.5,
                 matchFontHeight: false,
-                // Changed from CDN to local path
-                fontURL: "/mathjax-fonts",
+                // Use basePath-aware local font URL for nginx deployment
+                fontURL: `${basePath}/mathjax-fonts`,
                 adaptiveCSS: true,
             }, options: {
                 skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"],
@@ -47,7 +49,7 @@ export function MathJaxProvider({children}: { children: React.ReactNode }) {
         }
 
         const script = document.createElement("script")
-        script.src = "/tex-chtml-full-speech.js"
+        script.src = `${basePath}/tex-chtml-full-speech.js`
         script.async = true
         script.onload = () => {
             // console.log("MathJax script loaded from /tex-chtml.js")

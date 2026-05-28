@@ -1,0 +1,41 @@
+{
+  "page": {
+    "title": "문서 색인",
+    "description": "카테고리와 태그별로 모든 문서를 둘러보세요. 제목을 클릭하면 문서가 열립니다.",
+    "articleCount": "{{total}}개 중 {{count}}개 문서"
+  },
+  "filter": {
+    "category": "카테고리",
+    "tag": "태그",
+    "language": "콘텐츠 언어",
+    "allLanguages": "모든 콘텐츠 언어",
+    "selectAll": "모두 선택",
+    "deselectAll": "선택 해제"
+  },
+  "table": {
+    "title": "제목",
+    "category": "카테고리",
+    "tags": "태그",
+    "createdAt": "생성일",
+    "lastUpdatedAt": "최종 수정일",
+    "articles": "문서 목록",
+    "totalArticles": "총 {{count}}개 문서"
+  },
+  "header": {
+    "ariaLabel": "v0plex 문서 색인",
+    "uiLanguage": "UI 언어",
+    "switchToLight": "밝은 테마로 전환",
+    "switchToDark": "어두운 테마로 전환"
+  },
+  "language": {
+    "en": "English",
+    "zh": "中文",
+    "ja": "日本語",
+    "ko": "한국어",
+    "de": "Deutsch",
+    "fr": "Français",
+    "es": "Español",
+    "ru": "Русский",
+    "pt": "Português"
+  }
+}

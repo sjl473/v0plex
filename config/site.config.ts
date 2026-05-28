@@ -46,13 +46,13 @@
  *     - Full git clone performed (preserves .git for history)
  *     - Structure validated: dev/{language}/ required
  *     - Language folders must match AVAILABLE_LANGUAGES
- *     - @git placeholders use cloned repo's git history
+ *     - git placeholders use cloned repo's git history
  *
  *   Local Mode Behavior:
  *     - Uses existing dev/ folder content
  *     - Requires at least one language folder
  *     - Requires at least one file in content tree
- *     - @git placeholders use v0plex project's git history
+ *     - git placeholders use v0plex project's git history
  *
  * LAYOUT_CONFIG
  *   SIDEBAR_WIDTH .............. Left sidebar width in pixels (300)
@@ -169,13 +169,30 @@ export const VMD_CODE_DIR_NAME = 'vmdcode';
 export const VMD_IMAGE_DIR_NAME = 'vmdimage';
 export const VMD_JSON_DIR_NAME = 'vmdjson';
 
-// VMD Web paths (with slashes)
-export const VMD_CODE_PATH = `/${VMD_CODE_DIR_NAME}/`;
-export const VMD_IMAGE_PATH = `/${VMD_IMAGE_DIR_NAME}/`;
-export const VMD_JSON_PATH = `/${VMD_JSON_DIR_NAME}/`;
+// Build-time basePath from env (vmd_parser / next build context)
+const buildTimeBase = (() => {
+    const prefix = process.env.URL_PREFIX || '';
+    const cat = process.env.VMD_CATEGORY || '';
+    const parts = [prefix, cat].filter(Boolean);
+    return parts.length > 0 ? '/' + parts.join('/') : '';
+})();
+
+// Runtime basePath injected by next.config.mjs (client context)
+const runtimeBase = process.env.NEXT_PUBLIC_BASE_PATH || '';
+
+// Use build-time base if available, otherwise runtime base
+const BASE_PATH = buildTimeBase || runtimeBase;
+
+// VMD Web paths (with slashes, including basePath)
+export const VMD_CODE_PATH = `${BASE_PATH}/${VMD_CODE_DIR_NAME}/`;
+export const VMD_IMAGE_PATH = `${BASE_PATH}/${VMD_IMAGE_DIR_NAME}/`;
+export const VMD_JSON_PATH = `${BASE_PATH}/${VMD_JSON_DIR_NAME}/`;
 
 // Site data filename
 export const SITE_DATA_FILENAME = 'site-data.json';
+export const TAGGED_TITLES_FILENAME = 'tagged-titles.json';
+export const CATEGORIES_TRANSLATOR_FILENAME = 'categories-translator.json';
+export const CATEGORIES_FILENAME = 'categories.json';
 
 // ----------------------------------------------------------------------------
 // ‼️ CONTENT SOURCE CONFIGURATION, if USE_LOCAL_MARKDOWN is true, Markdown contents will not be pulled from remote Git
@@ -227,6 +244,9 @@ export const BUILD_CONFIG = {
   URL_PREFIX: URL_PREFIX_PATH,
   EXCLUDED_DIRS: ['node_modules', 'libs', 'vmd', 'dist', 'build', '.git', '.idea', 'assets', URL_PREFIX] as string[],
   SITE_DATA_JSON: SITE_DATA_FILENAME,
+  TAGGED_TITLES_JSON: TAGGED_TITLES_FILENAME,
+  CATEGORIES_TRANSLATOR_JSON: CATEGORIES_TRANSLATOR_FILENAME,
+  CATEGORIES_JSON: CATEGORIES_FILENAME,
   COMPONENT_IMPORT_PATH: '@/components/vmd/vmdimporter',
   IMAGE_WEB_PREFIX: VMD_IMAGE_PATH,
 } as const;
@@ -457,6 +477,10 @@ export interface I18nStrings {
     previous: string;
     next: string;
   };
+  breadcrumb: {
+    label: string;
+  };
+  tagsLabel: string;
 }
 
 export const EN_STRINGS: I18nStrings = {
@@ -516,10 +540,10 @@ export const EN_STRINGS: I18nStrings = {
     next: 'Next',
   },
   pageMeta: {
-    created: 'Created',
-    updated: 'Updated',
-    author: 'Author:',
-    timeLabel: 'Time:',
+    created: 'created',
+    updated: 'updated',
+    author: 'author:',
+    timeLabel: 'time:',
   },
   editThisPage: {
     label: 'Edit Page on Github / Gitlab ↵',
@@ -529,6 +553,10 @@ export const EN_STRINGS: I18nStrings = {
     previous: 'Previous',
     next: 'Next',
   },
+  breadcrumb: {
+    label: 'Contents: ',
+  },
+  tagsLabel: 'tags: ',
 };
 
 export const ZH_STRINGS: I18nStrings = {
@@ -601,6 +629,10 @@ export const ZH_STRINGS: I18nStrings = {
     previous: '上一页',
     next: '下一页',
   },
+  breadcrumb: {
+    label: '目录：',
+  },
+  tagsLabel: '标签：',
 };
 
 export const ES_STRINGS: I18nStrings = {
@@ -660,10 +692,10 @@ export const ES_STRINGS: I18nStrings = {
     next: 'Siguiente',
   },
   pageMeta: {
-    created: 'Creado',
-    updated: 'Actualizado',
-    author: 'Autor:',
-    timeLabel: 'Hora:',
+    created: 'creado',
+    updated: 'actualizado',
+    author: 'autor:',
+    timeLabel: 'hora:',
   },
   editThisPage: {
     label: 'Editar página en Github / Gitlab ↵',
@@ -673,6 +705,10 @@ export const ES_STRINGS: I18nStrings = {
     previous: 'Anterior',
     next: 'Siguiente',
   },
+  breadcrumb: {
+    label: 'Contenido: ',
+  },
+  tagsLabel: 'etiquetas: ',
 };
 
 export const FR_STRINGS: I18nStrings = {
@@ -732,10 +768,10 @@ export const FR_STRINGS: I18nStrings = {
     next: 'Suivant',
   },
   pageMeta: {
-    created: 'Créé',
-    updated: 'Mis à jour',
-    author: 'Auteur :',
-    timeLabel: 'Heure :',
+    created: 'créé',
+    updated: 'mis à jour',
+    author: 'auteur :',
+    timeLabel: 'heure :',
   },
   editThisPage: {
     label: 'Éditer sur Github / Gitlab ↵',
@@ -745,6 +781,10 @@ export const FR_STRINGS: I18nStrings = {
     previous: 'Précédent',
     next: 'Suivant',
   },
+  breadcrumb: {
+    label: 'Contenu : ',
+  },
+  tagsLabel: 'étiquettes : ',
 };
 
 export const DE_STRINGS: I18nStrings = {
@@ -804,10 +844,10 @@ export const DE_STRINGS: I18nStrings = {
     next: 'Nächstes',
   },
   pageMeta: {
-    created: 'Erstellt',
-    updated: 'Aktualisiert',
-    author: 'Autor:',
-    timeLabel: 'Zeit:',
+    created: 'erstellt',
+    updated: 'aktualisiert',
+    author: 'autor:',
+    timeLabel: 'zeit:',
   },
   editThisPage: {
     label: 'Auf Github / Gitlab bearbeiten ↵',
@@ -817,6 +857,10 @@ export const DE_STRINGS: I18nStrings = {
     previous: 'Vorherige',
     next: 'Nächste',
   },
+  breadcrumb: {
+    label: 'Inhalt: ',
+  },
+  tagsLabel: 'tags: ',
 };
 
 export const JA_STRINGS: I18nStrings = {
@@ -889,6 +933,10 @@ export const JA_STRINGS: I18nStrings = {
     previous: '前へ',
     next: '次へ',
   },
+  breadcrumb: {
+    label: '目次：',
+  },
+  tagsLabel: 'タグ：',
 };
 
 export const KO_STRINGS: I18nStrings = {
@@ -961,6 +1009,10 @@ export const KO_STRINGS: I18nStrings = {
     previous: '이전',
     next: '다음',
   },
+  breadcrumb: {
+    label: '목차: ',
+  },
+  tagsLabel: '태그: ',
 };
 
 export const RU_STRINGS: I18nStrings = {
@@ -1020,10 +1072,10 @@ export const RU_STRINGS: I18nStrings = {
     next: 'Следующий',
   },
   pageMeta: {
-    created: 'Создано',
-    updated: 'Обновлено',
-    author: 'Автор:',
-    timeLabel: 'Время:',
+    created: 'создано',
+    updated: 'обновлено',
+    author: 'автор:',
+    timeLabel: 'время:',
   },
   editThisPage: {
     label: 'Редактировать на Github / Gitlab ↵',
@@ -1033,6 +1085,10 @@ export const RU_STRINGS: I18nStrings = {
     previous: 'Предыдущая',
     next: 'Следующая',
   },
+  breadcrumb: {
+    label: 'Содержание: ',
+  },
+  tagsLabel: 'теги: ',
 };
 
 export const PT_STRINGS: I18nStrings = {
@@ -1092,10 +1148,10 @@ export const PT_STRINGS: I18nStrings = {
     next: 'Seguinte',
   },
   pageMeta: {
-    created: 'Criado',
-    updated: 'Atualizado',
-    author: 'Autor:',
-    timeLabel: 'Hora:',
+    created: 'criado',
+    updated: 'atualizado',
+    author: 'autor:',
+    timeLabel: 'hora:',
   },
   editThisPage: {
     label: 'Editar no Github / Gitlab ↵',
@@ -1105,6 +1161,10 @@ export const PT_STRINGS: I18nStrings = {
     previous: 'Anterior',
     next: 'Seguinte',
   },
+  breadcrumb: {
+    label: 'Conteúdo: ',
+  },
+  tagsLabel: 'tags: ',
 };
 
 export const TRANSLATIONS: Partial<Record<Locale, I18nStrings>> = {

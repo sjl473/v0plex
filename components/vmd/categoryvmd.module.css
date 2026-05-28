@@ -1,0 +1,29 @@
+.categoryWrapper {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.categoryTag {
+    display: inline-flex;
+    align-items: center;
+    height: 1.75rem;
+    padding: 0 0.75rem;
+    background-color: transparent;
+    border: 1px solid var(--v0plex-border-strong, #0f62fe);
+    border-radius: 0;
+    font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.33333;
+    letter-spacing: 0.32px;
+    color: var(--v0plex-link-primary, #0f62fe);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.categoryTag:hover {
+    background-color: var(--v0plex-link-primary, #0f62fe);
+    color: #ffffff;
+}

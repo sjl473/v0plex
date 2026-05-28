@@ -137,9 +137,9 @@
 |------------|-------------|--------------------|
 | `E2000` | Frontmatter parsing failed | The `---...---` block at the top of the Markdown file cannot be parsed. Check for formatting issues, such as a missing closing `---`. |
 | `E2001` | Missing required frontmatter field | One or more of `title`, `created_at`, `last_updated_at`, `author`, `has_custom_tsx`, `tags` is missing. Fill in the missing fields. |
-| `E2002` | Invalid frontmatter field value | The value format of a field is incorrect. For example, `has_custom_tsx` is not `'true'` or `'false'`; the date is not `YYYY-MM-DD` or `@git`. |
+| `E2002` | Invalid frontmatter field value | The value format of a field is incorrect. For example, `has_custom_tsx` is not `'true'` or `'false'`; the date is not `YYYY-MM-DD` or `git`. |
 | `E2003` | Frontmatter format error | Contains extra fields that are not allowed. Only the six fields `title`, `created_at`, `last_updated_at`, `author`, `has_custom_tsx`, `tags` are allowed. |
-| `E2004` | Invalid author format | The `author` field format does not meet requirements. Use `Name`, `Name->Email`, `Name->URL`, or `@git`; separate multiple authors with `\|`. |
+| `E2004` | Invalid author format | The `author` field format does not meet requirements. Use `Name`, `Name->Email`, `Name->URL`, or `git`; separate multiple authors with `\|`. |
 
 ### Examples
 
@@ -474,7 +474,7 @@
 | `E6001` | Missing level-1 heading | The Markdown body must start with `# Heading`. Add a level-1 heading on the first line of the body. |
 | `E6002` | Missing custom TSX file | When `has_custom_tsx: 'true'`, a TSX file with the same name as the Markdown file (extension changed to `.tsx`) must exist. Create the corresponding TSX component file. |
 | `E6003` | Invalid build path | The input path does not exist or is inaccessible. Check if the `dev/` directory path is correct. |
-| `E6004` | Git unavailable | The file contains an `@git` placeholder, but Git is not installed or inaccessible on the system. Install Git or remove the `@git` placeholder. |
+| `E6004` | Git unavailable | The file contains an `git` placeholder, but Git is not installed or inaccessible on the system. Install Git or remove the `git` placeholder. |
 | `E6005` | Invalid language folder | A folder under `dev/` does not belong to the `ENABLED_LANGUAGES` configuration. Delete the invalid folder or add it to the language configuration. |
 | `E6006` | i18n prefix mismatch | The same content prefix exists in some languages but is missing in other enabled languages. Ensure all enabled languages have the corresponding file structure. |
 | `E6007` | Invalid file / folder name format | Markdown files, TSX files, or group folders do not use the `_NN_` format (missing leading underscore). Rename all files and folders to the `_NN_name` format. |
@@ -493,10 +493,10 @@
       ├── _01_my-page.md      ← has_custom_tsx: 'true'
       └── _01_my-page.tsx     ← Missing this file triggers E6002
   ```
-- `E6004` — Using `@git` but Git is not installed:
+- `E6004` — Using `git` but Git is not installed:
   ```yaml
   ---
-  created_at: @git
+  created_at: git
   ---
   ```
 - `E6006` — Missing multilingual content:
@@ -546,9 +546,9 @@
 
 | Error Code | Description | Cause and Solution |
 |------------|-------------|--------------------|
-| `E8000` | Author list is empty | The `author` field value is empty and is not `@git`. Please fill in the author information. |
-| `E8001` | Multiple `@git` placeholders | The `author` field contains multiple `@git`; only one is allowed at most. Keep one `@git`. |
-| `E8002` | Invalid author entry format | A certain author entry format is incorrect. Use `Name`, `Name->Email`, `Name->URL`, or `@git`. |
+| `E8000` | Author list is empty | The `author` field value is empty and is not `git`. Please fill in the author information. |
+| `E8001` | Multiple `git` placeholders | The `author` field contains multiple `git`; only one is allowed at most. Keep one `git`. |
+| `E8002` | Invalid author entry format | A certain author entry format is incorrect. Use `Name`, `Name->Email`, `Name->URL`, or `git`. |
 | `E8003` | Author name is empty | The author name cannot be an empty string. Please provide a valid author name. |
 | `E8004` | Duplicate author email | Multiple author entries use the same email address. Please ensure each author's email is unique. |
 | `E8005` | Duplicate author URL | Multiple author entries use the same URL. Please ensure each author's URL is unique. |
@@ -561,9 +561,9 @@
   ```yaml
   author: ''
   ```
-- `E8001` — Multiple `@git`:
+- `E8001` — Multiple `git`:
   ```yaml
-  author: '@git | @git'
+  author: 'git | git'
   ```
 - `E8002` — Missing content after arrow:
   ```yaml

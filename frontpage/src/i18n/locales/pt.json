@@ -1,0 +1,41 @@
+{
+  "page": {
+    "title": "Índice de artigos",
+    "description": "Navegue por todos os artigos por categoria e tag. Clique em qualquer título para abrir o artigo.",
+    "articleCount": "{{count}} de {{total}} artigos"
+  },
+  "filter": {
+    "category": "Categoria",
+    "tag": "Tag",
+    "language": "Idioma do conteúdo",
+    "allLanguages": "Todos os idiomas do conteúdo",
+    "selectAll": "Selecionar tudo",
+    "deselectAll": "Desselecionar tudo"
+  },
+  "table": {
+    "title": "Título",
+    "category": "Categoria",
+    "tags": "Tags",
+    "createdAt": "Criado em",
+    "lastUpdatedAt": "Última atualização",
+    "articles": "Artigos",
+    "totalArticles": "{{count}} artigos no total"
+  },
+  "header": {
+    "ariaLabel": "v0plex Índice de artigos",
+    "uiLanguage": "Idioma da interface",
+    "switchToLight": "Mudar para tema claro",
+    "switchToDark": "Mudar para tema escuro"
+  },
+  "language": {
+    "en": "English",
+    "zh": "中文",
+    "ja": "日本語",
+    "ko": "한국어",
+    "de": "Deutsch",
+    "fr": "Français",
+    "es": "Español",
+    "ru": "Русский",
+    "pt": "Português"
+  }
+}

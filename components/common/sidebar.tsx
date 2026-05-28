@@ -15,6 +15,7 @@ interface NavItem {
     path?: string
     type?: 'folder' | 'page'
     locale?: string
+    category?: string
     children?: NavItem[]
 }
 
@@ -53,9 +54,11 @@ interface CarbonSidebarProps {
     onResize: (width: number) => void
 }
 
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
+
 const loadSiteData = async (): Promise<SiteData | null> => {
     try {
-        const response = await fetch('/vmdjson/site-data.json');
+        const response = await fetch(`${BASE_PATH}/vmdjson/site-data.json`);
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
         }
@@ -81,7 +84,7 @@ function isActivePage(pathname: string, item: NavItem): boolean {
     }
 
     const normalizedPathname = normalizePath(pathname)
-    const normalizedItemPath = normalizePath(`${SITE_CONFIG.URL_PREFIX}${item.path}`)
+    const normalizedItemPath = normalizePath(item.path || '')
 
     return normalizedPathname === normalizedItemPath
 }
@@ -192,10 +195,13 @@ export default function Sidebar({isMobileOpen, onCloseMobile, width, onResize}: 
 
     // Build a set of valid page paths for current locale from navStructure
     const validPathsForLocale = new Set<string>();
+    // Map each page path to its category for scope-limited search
+    const pathToCategory = new Map<string, string>();
     const collectPaths = (nodes: NavItem[]) => {
         for (const node of nodes) {
             if (node.path) {
                 validPathsForLocale.add(node.path);
+                pathToCategory.set(node.path, node.category || '');
             }
             if (node.children) {
                 collectPaths(node.children);
@@ -203,6 +209,23 @@ export default function Sidebar({isMobileOpen, onCloseMobile, width, onResize}: 
         }
     };
     collectPaths(navStructure);
+
+    // Determine current category from the active page in navStructure
+    const currentCategory = (() => {
+        const findCategory = (nodes: NavItem[]): string | undefined => {
+            for (const node of nodes) {
+                if (node.path && isActivePage(pathname, node)) {
+                    return node.category || '';
+                }
+                if (node.children) {
+                    const childCat = findCategory(node.children);
+                    if (childCat !== undefined) return childCat;
+                }
+            }
+            return undefined;
+        };
+        return findCategory(navStructure) || '';
+    })();
 
     // Search both lexeme words and page titles with TF-IDF scoring
     if (normalizedQuery) {
@@ -241,6 +264,11 @@ export default function Sidebar({isMobileOpen, onCloseMobile, width, onResize}: 
                     for (const pageRef of wordData.p) {
                         const pageMeta = siteData.lexemeStats.pageIndex[pageRef.h];
                         if (pageMeta && validPathsForLocale.has(pageMeta.path)) {
+                            // Scope search to the current category only
+                            const pageCategory = pathToCategory.get(pageMeta.path) || '';
+                            if (pageCategory !== currentCategory) {
+                                continue;
+                            }
                             if (!pageHits[pageMeta.path]) {
                                 pageHits[pageMeta.path] = {
                                     title: pageMeta.title,
@@ -278,6 +306,10 @@ export default function Sidebar({isMobileOpen, onCloseMobile, width, onResize}: 
         // 2. Search page titles directly (high priority)
         const searchInNav = (nodes: NavItem[]) => {
             for (const node of nodes) {
+                // Scope title search to the current category only
+                if ((node.category || '') !== currentCategory) {
+                    continue;
+                }
                 if (node.path && node.title.toLowerCase().includes(normalizedQuery)) {
                     if (!pageHits[node.path]) {
                         pageHits[node.path] = {
@@ -410,7 +442,7 @@ export default function Sidebar({isMobileOpen, onCloseMobile, width, onResize}: 
                 {isExpanded ? <ChevronDown size={12}/> : <ChevronRight size={12}/>}
               </span>
                 </button>) : item.path ? (
-                    <Link href={`${SITE_CONFIG.URL_PREFIX}${item.path}`} className={styles.navItemLink} onClick={onCloseMobile}>
+                    <Link href={item.path} className={styles.navItemLink} onClick={onCloseMobile}>
                         <span className={styles.navItemText}>{item.title}</span>
                     </Link>) : (<span className={styles.navItemText}>{item.title}</span>)}
             </div>
@@ -452,7 +484,7 @@ export default function Sidebar({isMobileOpen, onCloseMobile, width, onResize}: 
                             className={`${styles.searchResultItem} ${item.path && isActivePage(pathname, { title: item.title, path: item.path }) ? styles.active : ""}`}
                         >
                             {item.path ? (
-                                <Link href={`${SITE_CONFIG.URL_PREFIX}${item.path}`} className={styles.searchResultLink}
+                                <Link href={item.path} className={styles.searchResultLink}
                                       onClick={onCloseMobile}>
                                     <div className={styles.searchResultTitle}>
                                         {item.title}

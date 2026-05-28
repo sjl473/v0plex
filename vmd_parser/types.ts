@@ -47,6 +47,12 @@
  * ============================================================================
  */
 
+export interface AuthorInfo {
+  name: string;
+  email?: string;
+  url?: string;
+}
+
 export interface FrontMatterAttributes {
   title?: string;
   created_at?: string;
@@ -85,6 +91,14 @@ export interface NavigationNode {
   languageLinks?: Record<string, string>;
   // Prefix identifier for matching pages across languages (e.g., "01_", "02_01_")
   prefixId?: string;
+  // Category this page belongs to (category mode only)
+  category?: string;
+  // Article metadata
+  createdAt?: string;
+  lastUpdatedAt?: string;
+  author?: AuthorInfo[];
+  // Folder hierarchy path within the language tree
+  folderPath?: string;
 }
 
 export interface SiteData {
@@ -92,6 +106,42 @@ export interface SiteData {
   images: { originalPath: string; hashPath: string }[];
   availableLocales?: string[]; // List of available language codes
   defaultLocale?: string; // Default language code
+  categories?: Record<string, Record<string, string>>; // categoryKey -> locale -> displayName
+  tags?: Record<string, Array<{ title: string; path: string }>>;
+}
+
+export interface CategoriesTranslatorConfig {
+  languages: string[];
+  categories: Record<string, Record<string, string>>;
+}
+
+export interface TaggedTitles {
+  [tag: string]: Array<{
+    title: string;
+    path: string;
+    locale?: string;
+    category?: string;
+    createdAt?: string;
+    lastUpdatedAt?: string;
+    author?: AuthorInfo[];
+    folderPath?: string;
+  }>;
+}
+
+export interface CategoriesData {
+  [categoryKey: string]: {
+    translations: Record<string, string>;
+    articles: Array<{
+      title: string;
+      path: string;
+      locale?: string;
+      tags?: string[];
+      createdAt?: string;
+      lastUpdatedAt?: string;
+      author?: AuthorInfo[];
+      folderPath?: string;
+    }>;
+  };
 }
 
 export interface ProcessedMarkdown {

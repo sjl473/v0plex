@@ -1,0 +1,46 @@
+.tagWrapper {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 0.5rem 0;
+    padding: 0;
+}
+
+.tagLabel {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.42857;
+    letter-spacing: 0.32px;
+    white-space: nowrap;
+    user-select: none;
+    color: var(--v0plex-text-secondary);
+    font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+.tag {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    padding: 0.05rem 0.3rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.42857;
+    letter-spacing: 0.32px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: default;
+    pointer-events: none;
+    user-select: none;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    background: var(--v0plex-background-hover);
+    border: 1px solid var(--v0plex-border-subtle);
+    color: var(--v0plex-text-primary);
+    font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+}

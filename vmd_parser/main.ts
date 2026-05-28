@@ -55,10 +55,11 @@ import { VmdUtil } from './vmd_util';
 async function main() {
   const args = process.argv.slice(2);
   const inputPath = args[0] || 'dev';
+  const category = args[1] || '';
   const projectRoot = path.resolve(__dirname, '..');
 
   // Create VmdUtil instance and run
-  const util = new VmdUtil(projectRoot);
+  const util = new VmdUtil(projectRoot, category);
   const success = util.run(inputPath);
 
   if (!success) {

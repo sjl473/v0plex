@@ -1,0 +1,41 @@
+{
+  "page": {
+    "title": "Índice de artículos",
+    "description": "Explore todos los artículos por categoría y etiqueta. Haga clic en cualquier título para abrir el artículo.",
+    "articleCount": "{{count}} de {{total}} artículos"
+  },
+  "filter": {
+    "category": "Categoría",
+    "tag": "Etiqueta",
+    "language": "Idioma del contenido",
+    "allLanguages": "Todos los idiomas del contenido",
+    "selectAll": "Seleccionar todo",
+    "deselectAll": "Deseleccionar todo"
+  },
+  "table": {
+    "title": "Título",
+    "category": "Categoría",
+    "tags": "Etiquetas",
+    "createdAt": "Fecha de creación",
+    "lastUpdatedAt": "Última actualización",
+    "articles": "Artículos",
+    "totalArticles": "{{count}} artículos en total"
+  },
+  "header": {
+    "ariaLabel": "v0plex Índice de artículos",
+    "uiLanguage": "Idioma de la interfaz",
+    "switchToLight": "Cambiar a tema claro",
+    "switchToDark": "Cambiar a tema oscuro"
+  },
+  "language": {
+    "en": "English",
+    "zh": "中文",
+    "ja": "日本語",
+    "ko": "한국어",
+    "de": "Deutsch",
+    "fr": "Français",
+    "es": "Español",
+    "ru": "Русский",
+    "pt": "Português"
+  }
+}

@@ -136,15 +136,15 @@ export const ENABLED_LANGUAGES: Locale[] = ['en', 'zh'];
 
 v0plex 保留本地模式 `USE_LOCAL_MARKDOWN: false` 但不推荐使用，建议将变量 `USE_LOCAL_MARKDOWN: true`，对 Markdown 等文字内容和 tsx 代码内容分为两个仓库存放。
 
-### 在 Markdown Frontmatter 中对 @git 占位符的处理
+### 在 Markdown Frontmatter 中对 git 占位符的处理
 
-两种模式对 `@git` 占位符的处理不同。本地模式下，`@git` 使用 v0plex 项目本身的 git 历史。远程模式下，`@git` 使用内容仓库的 git 历史。
+两种模式对 `git` 占位符的处理不同。本地模式下，`git` 使用 v0plex 项目本身的 git 历史。远程模式下，`git` 使用内容仓库的 git 历史。
 
-- `created_at: @git` — 取文件首次 git 提交的日期（最早提交）。
-- `last_updated_at: @git` — 取文件最近一次 git 修改的日期（最新提交）。
-- `author: @git` — 获取该文件在 git 历史中的 **所有提交者**，按提交时间从旧到新排列，并自动去重（以邮箱为唯一标识）。如果该文件没有 git 提交历史，则回退到使用当前 git 配置的 `user.name` 和 `user.email`。
+- `created_at: git` — 取文件首次 git 提交的日期（最早提交）。
+- `last_updated_at: git` — 取文件最近一次 git 修改的日期（最新提交）。
+- `author: git` — 获取该文件在 git 历史中的 **所有提交者**，按提交时间从旧到新排列，并自动去重（以邮箱为唯一标识）。如果该文件没有 git 提交历史，则回退到使用当前 git 配置的 `user.name` 和 `user.email`。
 
-用户如使用 `@git` 自动填充日期和作者，需要确保对应的 git 仓库有符合预期的提交历史。
+用户如使用 `git` 自动填充日期和作者，需要确保对应的 git 仓库有符合预期的提交历史。
 
 ## 语言支持
 

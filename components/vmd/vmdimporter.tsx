@@ -33,6 +33,14 @@ import {Tablevmd, Tableheadvmd, Tablebodyvmd, Tablerowvmd, Tablecellvmd} from '.
 // 9. TableGrid
 import {Tablegridvmd, Tablegridheadvmd, Tablegridbodyvmd, Tablegridrowvmd, Tablegridcellvmd} from './tablegridvmd';
 
+// 10. Category & Breadcrumb
+import {Categoryvmd} from './categoryvmd';
+import {Breadcrumbvmd} from './breadcrumbvmd';
+
+// 11. Tags
+import {Tagvmd} from './tagvmd';
+
+
 // Export all individually
 export {
     H1vmd,
@@ -75,7 +83,10 @@ export {
     Tablegridheadvmd,
     Tablegridbodyvmd,
     Tablegridrowvmd,
-    Tablegridcellvmd
+    Tablegridcellvmd,
+    Categoryvmd,
+    Breadcrumbvmd,
+    Tagvmd,
 };
 
 const VmdComponents = {
@@ -119,7 +130,10 @@ const VmdComponents = {
     Tablegridheadvmd,
     Tablegridbodyvmd,
     Tablegridrowvmd,
-    Tablegridcellvmd
+    Tablegridcellvmd,
+    Categoryvmd,
+    Breadcrumbvmd,
+    Tagvmd,
 };
 
 export default VmdComponents;

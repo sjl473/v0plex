@@ -1,0 +1,41 @@
+{
+  "page": {
+    "title": "文章索引",
+    "description": "按分类和标签浏览所有文章。点击标题打开文章。",
+    "articleCount": "共 {{total}} 篇文章，显示 {{count}} 篇"
+  },
+  "filter": {
+    "category": "分类",
+    "tag": "标签",
+    "language": "内容语言",
+    "allLanguages": "所有内容语言",
+    "selectAll": "全选",
+    "deselectAll": "取消全选"
+  },
+  "table": {
+    "title": "标题",
+    "category": "分类",
+    "tags": "标签",
+    "createdAt": "创建时间",
+    "lastUpdatedAt": "最后更新时间",
+    "articles": "文章列表",
+    "totalArticles": "共 {{count}} 篇文章"
+  },
+  "header": {
+    "ariaLabel": "v0plex 文章索引",
+    "uiLanguage": "主页语言",
+    "switchToLight": "切换至浅色主题",
+    "switchToDark": "切换至深色主题"
+  },
+  "language": {
+    "en": "English",
+    "zh": "中文",
+    "ja": "日本語",
+    "ko": "한국어",
+    "de": "Deutsch",
+    "fr": "Français",
+    "es": "Español",
+    "ru": "Русский",
+    "pt": "Português"
+  }
+}

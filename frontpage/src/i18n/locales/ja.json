@@ -1,0 +1,41 @@
+{
+  "page": {
+    "title": "記事インデックス",
+    "description": "カテゴリやタグですべての記事を閲覧できます。タイトルをクリックすると記事が開きます。",
+    "articleCount": "{{total}} 件中 {{count}} 件の記事"
+  },
+  "filter": {
+    "category": "カテゴリ",
+    "tag": "タグ",
+    "language": "記事の言語",
+    "allLanguages": "すべての記事言語",
+    "selectAll": "すべて選択",
+    "deselectAll": "選択解除"
+  },
+  "table": {
+    "title": "タイトル",
+    "category": "カテゴリ",
+    "tags": "タグ",
+    "createdAt": "作成日時",
+    "lastUpdatedAt": "最終更新日時",
+    "articles": "記事一覧",
+    "totalArticles": "合計 {{count}} 件の記事"
+  },
+  "header": {
+    "ariaLabel": "v0plex 記事インデックス",
+    "uiLanguage": "表示言語",
+    "switchToLight": "ライトテーマに切り替え",
+    "switchToDark": "ダークテーマに切り替え"
+  },
+  "language": {
+    "en": "English",
+    "zh": "中文",
+    "ja": "日本語",
+    "ko": "한국어",
+    "de": "Deutsch",
+    "fr": "Français",
+    "es": "Español",
+    "ru": "Русский",
+    "pt": "Português"
+  }
+}

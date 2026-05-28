@@ -26,16 +26,15 @@
     flex-direction: column;
     text-decoration: none;
     transition: background-color 0.2s ease;
-    /* Each button is exactly 50% of the container width */
-    flex: 0 1 50%;
+    /* Each button gets exactly half the container */
+    flex: 1 1 0;
+    min-width: 0;
     box-sizing: border-box;
     border: none;
     background-color: transparent;
     border-radius: 0;
     /* Default padding - left aligned with content */
     padding: 0.75rem 0;
-    /* Allow flex item to shrink below content size for text-overflow */
-    min-width: 0;
     overflow: hidden;
 }
 
@@ -89,10 +88,10 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    /* Fill the flex container so ellipsis works reliably */
-    width: 100%;
-    max-width: 100%;
+    /* Must be block-level for ellipsis, and constrained by parent */
     display: block;
+    min-width: 0;
+    max-width: 100%;
 }
 
 @media (max-width: 600px) {

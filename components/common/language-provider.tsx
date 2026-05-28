@@ -7,12 +7,13 @@ import {
   DEFAULT_LOCALE,
   LOCALE_STORAGE_KEY,
   AVAILABLE_LANGUAGES,
-  SITE_CONFIG,
   isValidLocale,
   type Locale,
   type I18nStrings,
   getStrings,
 } from "@/config/site.config"
+
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
 interface PageLookupEntry {
   locale: string
@@ -62,35 +63,51 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   // Load saved locale and page lookup on mount
   useEffect(() => {
+    // 1. Read localStorage as fallback (fast, synchronous)
+    let fallbackLocale: Locale = DEFAULT_LOCALE;
     try {
       const savedLocale = localStorage.getItem(LOCALE_STORAGE_KEY)
       if (savedLocale && isValidLocale(savedLocale)) {
-        setLocaleState(savedLocale)
+        fallbackLocale = savedLocale
       } else if (savedLocale && !isValidLocale(savedLocale)) {
-        // Saved locale is no longer enabled, clear it and use default
         localStorage.removeItem(LOCALE_STORAGE_KEY)
-        // DEFAULT_LOCALE might also be disabled, so use first enabled
         if (AVAILABLE_LANGUAGES.length > 0) {
-          setLocaleState(AVAILABLE_LANGUAGES[0].code)
+          fallbackLocale = AVAILABLE_LANGUAGES[0].code
         }
       }
     } catch {
       // Ignore localStorage errors
     }
 
-    fetch(SITE_CONFIG.DATA_PATHS.SITE_DATA)
+    // 2. Fetch site-data to detect page locale from pathname
+    fetch(`${BASE_PATH}/vmdjson/site-data.json`)
       .then(res => res.json())
       .then(data => {
         if (data?.navigation) {
-          setPageLookup(buildPageLookup(data.navigation))
+          const lookup = buildPageLookup(data.navigation)
+          setPageLookup(lookup)
+
+          // Detect locale from current pathname
+          const hashMatch = pathname.match(/\/page\/([^\/]+)/)
+          if (hashMatch) {
+            const currentHash = '/page/' + hashMatch[1]
+            const pageInfo = lookup.get(currentHash)
+            if (pageInfo?.locale && isValidLocale(pageInfo.locale)) {
+              setLocaleState(pageInfo.locale as Locale)
+              return
+            }
+          }
         }
+        // No page locale detected — use localStorage fallback
+        setLocaleState(fallbackLocale)
       })
       .catch(() => {
-        // Ignore fetch errors
+        // Fetch failed — use localStorage fallback
+        setLocaleState(fallbackLocale)
       })
 
     setMounted(true)
-  }, [])
+  }, [pathname])
 
   // Save locale to localStorage when it changes
   useEffect(() => {
@@ -116,18 +133,18 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     const nextLocale = availableLanguages[nextIndex].code
 
     // Extract current page hash from pathname
-    // Path format: /page/HASH or /page/HASH/subpath
+    // Path format: /<basePath>/page/HASH or /page/HASH/subpath
     const hashMatch = pathname.match(/\/page\/([^\/]+)/)
 
     if (hashMatch) {
-      const currentHash = '/' + hashMatch[1]
+      const currentHash = '/page/' + hashMatch[1]
       const pageInfo = pageLookup.get(currentHash)
 
       if (pageInfo?.languageLinks?.[nextLocale]) {
         // Navigate to equivalent page in new language
         const newPath = pageInfo.languageLinks[nextLocale]
         setLocaleState(nextLocale)
-        router.push(`${SITE_CONFIG.URL_PREFIX}${newPath}`)
+        router.push(newPath)
         return
       }
     }

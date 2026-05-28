@@ -1,0 +1,41 @@
+{
+  "page": {
+    "title": "Article Index",
+    "description": "Browse all articles across categories and tags. Click any title to open the article.",
+    "articleCount": "{{count}} of {{total}} articles"
+  },
+  "filter": {
+    "category": "Category",
+    "tag": "Tag",
+    "language": "Content Language",
+    "allLanguages": "All content languages",
+    "selectAll": "Select All",
+    "deselectAll": "Deselect All"
+  },
+  "table": {
+    "title": "Title",
+    "category": "Category",
+    "tags": "Tags",
+    "createdAt": "Created At",
+    "lastUpdatedAt": "Last Updated At",
+    "articles": "Articles",
+    "totalArticles": "{{count}} total articles"
+  },
+  "header": {
+    "ariaLabel": "v0plex Article Index",
+    "uiLanguage": "UI Language",
+    "switchToLight": "Switch to light theme",
+    "switchToDark": "Switch to dark theme"
+  },
+  "language": {
+    "en": "English",
+    "zh": "中文",
+    "ja": "日本語",
+    "ko": "한국어",
+    "de": "Deutsch",
+    "fr": "Français",
+    "es": "Español",
+    "ru": "Русский",
+    "pt": "Português"
+  }
+}

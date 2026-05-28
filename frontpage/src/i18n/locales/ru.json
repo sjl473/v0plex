@@ -1,0 +1,41 @@
+{
+  "page": {
+    "title": "Индекс статей",
+    "description": "Просматривайте все статьи по категориям и тегам. Нажмите на заголовок, чтобы открыть статью.",
+    "articleCount": "{{count}} из {{total}} статей"
+  },
+  "filter": {
+    "category": "Категория",
+    "tag": "Тег",
+    "language": "Язык содержимого",
+    "allLanguages": "Все языки содержимого",
+    "selectAll": "Выбрать все",
+    "deselectAll": "Снять выделение"
+  },
+  "table": {
+    "title": "Заголовок",
+    "category": "Категория",
+    "tags": "Теги",
+    "createdAt": "Дата создания",
+    "lastUpdatedAt": "Последнее обновление",
+    "articles": "Статьи",
+    "totalArticles": "Всего {{count}} статей"
+  },
+  "header": {
+    "ariaLabel": "v0plex Индекс статей",
+    "uiLanguage": "Язык интерфейса",
+    "switchToLight": "Переключить на светлую тему",
+    "switchToDark": "Переключить на тёмную тему"
+  },
+  "language": {
+    "en": "English",
+    "zh": "中文",
+    "ja": "日本語",
+    "ko": "한국어",
+    "de": "Deutsch",
+    "fr": "Français",
+    "es": "Español",
+    "ru": "Русский",
+    "pt": "Português"
+  }
+}

@@ -20,7 +20,7 @@
  *
  *   1. PREPARE  - Validate config, clone repo (remote), clean output dirs
  *   2. PARSE    - Scan directory structure, parse frontmatter from markdown
- *   3. RESOLVE  - Resolve @git placeholders for dates/authors via git history
+ *   3. RESOLVE  - Resolve git placeholders for dates/authors via git history
  *   4. PROCESS  - Hash and copy images, extract code blocks to files
  *   5. COMPILE  - Transform markdown to React TSX components
  *   6. LINK     - Build cross-language navigation links
@@ -73,8 +73,8 @@
  *   manage the image registry state.
  *
  *   Git Operations: checkGitAvailable tests git CLI availability; resolveDate
- *   converts @git placeholders to earliest or latest commit dates from history;
- *   resolveAuthor substitutes @git with git config user name and email;
+ *   converts git placeholders to earliest or latest commit dates from history;
+ *   resolveAuthor substitutes git with git config user name and email;
  *   scanForGitPlaceholders scans content to determine if git resolution is
  *   required.
  *
@@ -83,7 +83,7 @@
  *   created_at, last_updated_at, author, has_custom_tsx, tags) and format
  *   constraints; parseTags converts bracketed tag strings to arrays;
  *   hasCustomTsx checks for custom TSX flag; validateAuthorFormat validates
- *   author string syntax supporting names, emails, URLs, and @git placeholders.
+ *   author string syntax supporting names, emails, URLs, and git placeholders.
  *
  *   Text & Hash Utilities: calculateHash provides SHA256 for content hashing
  *   and shake256 for compact path hashing; cleanTitle strips numeric prefixes
@@ -95,7 +95,7 @@
  *   folder validity and discovers images; traverseDirectory recursively builds
  *   the navigation tree respecting numeric ordering prefixes; processFile
  *   dispatches markdown or TSX handling by extension; processMarkdownFile
- *   parses frontmatter, resolves @git values, compiles markdown to React TSX,
+ *   parses frontmatter, resolves git values, compiles markdown to React TSX,
  *   and writes page output; processTsxFile handles custom TSX components;
  *   generatePageComponent assembles the final React component with VMD
  *   component imports, theme provider, dates, and edit links;
@@ -174,6 +174,7 @@ export enum VmdErrorCode {
   CONFIG_PARSE_ERROR = 'V0001',
   CONFIG_MISSING_REPO_URL = 'V0002',
   CONFIG_INVALID_BRANCH_NAME = 'V0003',
+  CONFIG_INVALID_CATEGORY_KEY = 'V0004',
 
   // Git operation errors (V1xxx)
   GIT_CLONE_FAILED = 'V1000',
@@ -282,6 +283,7 @@ export const ErrorMessages: Record<VmdErrorCode, (details?: Record<string, any>)
   [VmdErrorCode.CONFIG_PARSE_ERROR]: (d) => `Failed to parse configuration: ${d?.message || 'Unknown error'}`,
   [VmdErrorCode.CONFIG_MISSING_REPO_URL]: (d) => `REPO_URL is required when USE_LOCAL_MARKDOWN is false. Please specify the git repository URL in config/site.config.ts`,
   [VmdErrorCode.CONFIG_INVALID_BRANCH_NAME]: (d) => `Branch name "${d?.branch}" contains invalid characters. Branch names can only contain letters, numbers, hyphens, underscores, dots, and slashes.`,
+  [VmdErrorCode.CONFIG_INVALID_CATEGORY_KEY]: (d) => `Category key "${d?.key}" is invalid. Category keys can only contain lowercase English letters (a-z), numbers (0-9), hyphens (-), and underscores (_). Spaces and other characters are not allowed.`,
 
   // Git operation errors
   [VmdErrorCode.GIT_CLONE_FAILED]: (d) => `Failed to clone repository from ${d?.repoUrl || 'unknown address'}`,
@@ -371,7 +373,7 @@ export const ErrorMessages: Record<VmdErrorCode, (details?: Record<string, any>)
   [VmdErrorCode.BUILD_MISSING_H1]: (d) => `Markdown file must start with a level 1 heading (# Title)`,
   [VmdErrorCode.BUILD_MISSING_CUSTOM_TSX]: (d) => `Missing custom TSX file: "${d?.expectedPath}" (frontmatter has has_custom_tsx: true)`,
   [VmdErrorCode.BUILD_INVALID_PATH]: (d) => `Invalid build path: "${d?.path}"`,
-  [VmdErrorCode.BUILD_GIT_NOT_AVAILABLE]: (d) => `Git is not available. Please install git or remove the @git placeholder from frontmatter.`,
+  [VmdErrorCode.BUILD_GIT_NOT_AVAILABLE]: (d) => `Git is not available. Please install git or remove the git placeholder from frontmatter.`,
   [VmdErrorCode.BUILD_INVALID_LANGUAGE_FOLDER]: (d) => `Invalid language folder found: "${d?.invalidFolders}". Valid folders: ${d?.validFolders}`,
   [VmdErrorCode.BUILD_I18N_PREFIX_MISMATCH]: (d) => `i18n prefix mismatch: "${d?.prefixPath}" exists in [${d?.pageLocales}] but missing [${d?.missingLocales}]. Configured languages: [${d?.configuredLocales}]`,
   [VmdErrorCode.BUILD_INVALID_PREFIX_FORMAT]: (d) => `Invalid file/folder name format: "${d?.name}". All markdown files and folders must use the "_NN_name" format with a leading underscore.`,
@@ -387,8 +389,8 @@ export const ErrorMessages: Record<VmdErrorCode, (details?: Record<string, any>)
 
   // Author format errors
   [VmdErrorCode.AUTHOR_LIST_EMPTY]: (d) => `Author list is empty`,
-  [VmdErrorCode.AUTHOR_MULTIPLE_GIT_PLACEHOLDER]: (d) => `Multiple @git placeholders found in author list (maximum 1 allowed)`,
-  [VmdErrorCode.AUTHOR_INVALID_ENTRY_FORMAT]: (d) => `Invalid author format: "${d?.author}". Please use "Name->email@example.com" or "Name" or "@git"`,
+  [VmdErrorCode.AUTHOR_MULTIPLE_GIT_PLACEHOLDER]: (d) => `Multiple git placeholders found in author list (maximum 1 allowed)`,
+  [VmdErrorCode.AUTHOR_INVALID_ENTRY_FORMAT]: (d) => `Invalid author format: "${d?.author}". Please use "Name->email@example.com" or "Name" or "git"`,
   [VmdErrorCode.AUTHOR_NAME_EMPTY]: (d) => `Author name cannot be empty`,
   [VmdErrorCode.AUTHOR_DUPLICATE_EMAIL]: (d) => `Duplicate email found in author list`,
   [VmdErrorCode.AUTHOR_DUPLICATE_URL]: (d) => `Duplicate URL found in author list`,
@@ -561,21 +563,32 @@ export interface ParseResult {
   frontmatterLineCount: number;
 }
 
+export interface AuthorInfo {
+  name: string;
+  email?: string;
+  url?: string;
+}
+
 export interface NavigationNode {
   title: string;
-  type: 'section' | 'page' | 'folder';
-  path?: string;
-  hash?: string;
-  hasCustomTsx?: boolean;
-  mdPath?: string;
-  tsxPath?: string;
-  codeFiles?: { originalPath: string; hashPath: string }[];
-  images?: { originalName: string; hashPath: string }[];
-  tags?: string[];
+  type: 'page' | 'folder';
+  path: string;
+  hash: string;
+  hasCustomTsx: boolean;
+  mdPath: string;
+  tsxPath: string;
+  codeFiles: { originalPath: string; hashPath: string }[];
+  images: { originalName: string; hashPath: string }[];
+  tags: string[];
   locale?: string;
+  children: NavigationNode[];
   languageLinks?: Record<string, string>;
   prefixId?: string;
-  children: NavigationNode[];
+  category?: string;
+  createdAt?: string;
+  lastUpdatedAt?: string;
+  author?: AuthorInfo[];
+  folderPath?: string;
 }
 
 export interface SiteData {
@@ -583,6 +596,39 @@ export interface SiteData {
   images: { originalPath: string; hashPath: string }[];
   availableLocales: string[];
   defaultLocale: string;
+  categories?: Record<string, Record<string, string>>;
+  tags?: Record<string, Array<{ title: string; path: string }>>;
+  taggedTitles?: TaggedTitles;
+  categoriesData?: CategoriesData;
+}
+
+export interface TaggedTitles {
+  [tag: string]: Array<{
+    title: string;
+    path: string;
+    locale?: string;
+    category?: string;
+    createdAt?: string;
+    lastUpdatedAt?: string;
+    author?: AuthorInfo[];
+    folderPath?: string;
+  }>;
+}
+
+export interface CategoriesData {
+  [categoryKey: string]: {
+    translations: Record<string, string>;
+    articles: Array<{
+      title: string;
+      path: string;
+      locale?: string;
+      tags?: string[];
+      createdAt?: string;
+      lastUpdatedAt?: string;
+      author?: AuthorInfo[];
+      folderPath?: string;
+    }>;
+  };
 }
 
 // ============================================================================
@@ -616,10 +662,15 @@ export class VmdUtil {
   private navigation: NavigationNode[] = [];
   // Whether in remote Git mode
   private isRemoteGitMode = false;
+  // Current category name (empty for flat mode)
+  private category: string;
+  // Loaded categories-translator.json config (category mode only)
+  private categoriesConfig: Record<string, Record<string, string>> = {};
 
-  constructor(projectRoot: string) {
+  constructor(projectRoot: string, category: string = '') {
     this.projectRoot = projectRoot;
     this.isRemoteGitMode = !CONTENT_SOURCE_CONFIG.USE_LOCAL_MARKDOWN;
+    this.category = category;
   }
 
   // ==========================================================================
@@ -870,7 +921,7 @@ export class VmdUtil {
   }
 
   public resolveDate(value: string, filePath: string, type: 'earliest' | 'latest'): string {
-    if (value !== '@git') return value;
+    if (value !== 'git') return value;
 
     try {
       const format = '%Y-%m-%d';
@@ -889,56 +940,75 @@ export class VmdUtil {
     return new Date().toISOString().split('T')[0];
   }
 
-  public resolveAuthor(value: string, filePath?: string): string {
-    if (!value.includes('@git')) return value;
+  public resolveAuthor(value: string, filePath?: string): AuthorInfo[] {
+    const parseAuthorEntry = (entry: string): AuthorInfo => {
+      const parts = entry.split('->').map(p => p.trim());
+      if (parts.length >= 2) {
+        const name = parts[0];
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        const urlRegex = /^https?:\/\/.+/;
+        let email: string | undefined;
+        let url: string | undefined;
+        for (let i = 1; i < parts.length; i++) {
+          const part = parts[i];
+          if (emailRegex.test(part)) email = part;
+          else if (urlRegex.test(part)) url = part;
+        }
+        return { name, email, url };
+      }
+      return { name: entry.trim() };
+    };
 
-    // Remote mode: use .git in dev folder (downloaded repo)
-    // Local mode: use .git in current working directory (v0plex project)
-    const gitCwd = this.isRemoteGitMode ? path.join(this.projectRoot, 'dev') : process.cwd();
+    const resolveGitAuthors = (): AuthorInfo[] => {
+      // Remote mode: use .git in dev folder (downloaded repo)
+      // Local mode: use .git in current working directory (v0plex project)
+      const gitCwd = this.isRemoteGitMode ? path.join(this.projectRoot, 'dev') : process.cwd();
+      const authors: AuthorInfo[] = [];
+      try {
+        if (filePath) {
+          const relativePath = path.relative(gitCwd, filePath);
+          const result = execSync(
+            `git log --follow --format="%an->%ae" -- "${relativePath}"`,
+            { encoding: 'utf8', stdio: 'pipe', cwd: gitCwd }
+          ).trim();
 
-    // Get Git user info
-    let gitAuthorString = 'Unknown Author';
-    try {
-      if (filePath) {
-        const relativePath = path.relative(gitCwd, filePath);
-        const result = execSync(
-          `git log --follow --format="%an->%ae" -- "${relativePath}"`,
-          { encoding: 'utf8', stdio: 'pipe', cwd: gitCwd }
-        ).trim();
-
-        if (result) {
-          const lines = result.split('\n').filter(Boolean);
-          const seen = new Set<string>();
-          const uniqueAuthors: string[] = [];
-          for (const line of lines) {
-            const match = line.match(/^(.+)->(.+)$/);
-            if (match) {
-              const email = match[2].trim();
-              if (!seen.has(email)) {
-                seen.add(email);
-                uniqueAuthors.push(`${match[1].trim()}->${email}`);
+          if (result) {
+            const lines = result.split('\n').filter(Boolean);
+            const seen = new Set<string>();
+            for (const line of lines) {
+              const match = line.match(/^(.+)->(.+)$/);
+              if (match) {
+                const email = match[2].trim();
+                if (!seen.has(email)) {
+                  seen.add(email);
+                  authors.push({ name: match[1].trim(), email });
+                }
               }
             }
           }
-          if (uniqueAuthors.length > 0) {
-            gitAuthorString = uniqueAuthors.reverse().join(' | ');
-          }
         }
+
+        if (authors.length === 0) {
+          const name = execSync('git config user.name', { encoding: 'utf8', stdio: 'pipe', cwd: gitCwd }).trim();
+          const email = execSync('git config user.email', { encoding: 'utf8', stdio: 'pipe', cwd: gitCwd }).trim();
+          if (name && email) authors.push({ name, email });
+        }
+      } catch { /* Git not available */ }
+      return authors.length > 0 ? authors : [{ name: 'Unknown Author' }];
+    };
+
+    // Handle git
+    const gitAuthors = resolveGitAuthors();
+    const entries = value.split('|').map(a => a.trim()).filter(Boolean);
+    const result: AuthorInfo[] = [];
+    for (const entry of entries) {
+      if (entry === 'git') {
+        result.push(...gitAuthors);
+      } else {
+        result.push(parseAuthorEntry(entry));
       }
-
-      // Fallback to git config user if no history found
-      if (gitAuthorString === 'Unknown Author') {
-        const name = execSync('git config user.name', { encoding: 'utf8', stdio: 'pipe', cwd: gitCwd }).trim();
-        const email = execSync('git config user.email', { encoding: 'utf8', stdio: 'pipe', cwd: gitCwd }).trim();
-        if (name && email) gitAuthorString = `${name}->${email}`;
-      }
-    } catch { /* Git not available */ }
-
-    // Pure @git direct replacement
-    if (value === '@git') return gitAuthorString;
-
-    // Replace all @git placeholders
-    return value.split('|').map(a => a.trim()).map(a => a === '@git' ? gitAuthorString : a).join('|');
+    }
+    return result;
   }
 
   public scanForGitPlaceholders(inputPath: string): boolean {
@@ -949,7 +1019,7 @@ export class VmdUtil {
         if (stat.isDirectory() && !item.startsWith('.') && item !== 'node_modules') {
           if (scanDir(itemPath)) return true;
         } else if (stat.isFile() && (item.endsWith('.md') || item.endsWith('.mdx'))) {
-          if (/@git/.test(fs.readFileSync(itemPath, 'utf8'))) return true;
+          if (/git/.test(fs.readFileSync(itemPath, 'utf8'))) return true;
         }
       }
       return false;
@@ -958,7 +1028,7 @@ export class VmdUtil {
     try {
       const stats = fs.statSync(inputPath);
       if (stats.isDirectory()) return scanDir(inputPath);
-      if (stats.isFile()) return /@git/.test(fs.readFileSync(inputPath, 'utf8'));
+      if (stats.isFile()) return /git/.test(fs.readFileSync(inputPath, 'utf8'));
     } catch { /* Ignore errors */ }
     return false;
   }
@@ -1021,12 +1091,12 @@ export class VmdUtil {
 
     // Validate date format
     const dateRegex = /^\d{4}-\d{2}-\d{2}$/;
-    const gitRegex = /^@git$/;
+    const gitRegex = /^git$/;
     ['created_at', 'last_updated_at'].forEach(field => {
       const val = attributes[field];
       if (!dateRegex.test(val!) && !gitRegex.test(val!)) {
         throw this.createError(VmdErrorCode.FRONTMATTER_INVALID_VALUE,
-          { field, value: val, expected: 'YYYY-MM-DD or @git' }, { file: filePath }, { report: false });
+          { field, value: val, expected: 'YYYY-MM-DD or git' }, { file: filePath }, { report: false });
       }
     });
 
@@ -1045,15 +1115,15 @@ export class VmdUtil {
   }
 
   private validateAuthorFormat(author: string, filePath: string): void {
-    if (!author || author === '@git') return;
+    if (!author || author === 'git') return;
 
     const authors = author.split('|').map(a => a.trim()).filter(Boolean);
     if (authors.length === 0) {
       throw this.createError(VmdErrorCode.AUTHOR_LIST_EMPTY, {}, { file: filePath }, { report: false });
     }
 
-    // At most one @git
-    const gitCount = authors.filter(a => a === '@git').length;
+    // At most one git
+    const gitCount = authors.filter(a => a === 'git').length;
     if (gitCount > 1) {
       throw this.createError(VmdErrorCode.AUTHOR_MULTIPLE_GIT_PLACEHOLDER, {}, { file: filePath }, { report: false });
     }
@@ -1062,12 +1132,19 @@ export class VmdUtil {
     const urlRegex = /^https?:\/\/.+/;
 
     for (const entry of authors) {
-      if (entry === '@git') continue;
+      if (entry === 'git') continue;
 
       if (entry.includes('->')) {
-        const parts = entry.split('->');
-        if (parts.length !== 2 || (!urlRegex.test(entry) && !emailRegex.test(parts[1].trim()))) {
+        const parts = entry.split('->').map(p => p.trim());
+        if (parts.length < 2 || parts[0].length === 0) {
           throw this.createError(VmdErrorCode.AUTHOR_INVALID_ENTRY_FORMAT, { message: entry }, { file: filePath }, { report: false });
+        }
+        // Validate remaining parts are emails or URLs
+        for (let i = 1; i < parts.length; i++) {
+          const part = parts[i];
+          if (!emailRegex.test(part) && !urlRegex.test(part)) {
+            throw this.createError(VmdErrorCode.AUTHOR_INVALID_ENTRY_FORMAT, { message: entry }, { file: filePath }, { report: false });
+          }
         }
       }
     }
@@ -1106,9 +1183,8 @@ export class VmdUtil {
   //                generatePageComponent, buildCrossLanguageLinks, writeSiteData
   // ==========================================================================
 
-  public build(inputPath: string, markdownCompiler: any): boolean {
-    console.log(`Starting site build, input path: ${inputPath}`);
-    this.errors = [];
+  public buildCategory(inputPath: string, markdownCompiler: any): boolean {
+    console.log(`Starting category build, input path: ${inputPath}`);
 
     // Check if input path exists
     if (!fs.existsSync(inputPath)) {
@@ -1117,7 +1193,7 @@ export class VmdUtil {
       return false;
     }
 
-    // If @git placeholders exist, validate Git environment
+    // If git placeholders exist, validate Git environment
     if (this.scanForGitPlaceholders(inputPath)) {
       console.log('  Validating Git environment...');
       if (!this.checkGitAvailable(true)) return false;
@@ -1126,7 +1202,6 @@ export class VmdUtil {
 
     try {
       this.generatedTsxFiles.clear();
-      this.navigation = [];
 
       const stats = fs.statSync(inputPath);
       if (stats.isDirectory()) {
@@ -1135,25 +1210,12 @@ export class VmdUtil {
           this.getErrorStatus({ print: true });
           return false;
         }
-        // console.log(`[Build] Starting traverseDirectory from: ${inputPath}`);
-        // console.log(`[Build] Navigation before: ${JSON.stringify(this.navigation.map(n => n.title))}`);
-        this.traverseDirectory(inputPath, this.navigation, markdownCompiler);
-        // console.log(`[Build] Navigation after: ${JSON.stringify(this.navigation.map(n => ({title: n.title, type: n.type, locale: n.locale})))}`);
+        this.traverseDirectory(inputPath, this.navigation, markdownCompiler, undefined, '');
       } else {
         // Process single file
         this.processFile(inputPath, this.navigation, markdownCompiler);
       }
 
-      // Build cross-language links
-      this.buildCrossLanguageLinks();
-      // Write site data
-      this.writeSiteData();
-
-      const status = this.getErrorStatus({ print: true });
-      if (status.hasErrors) {
-        this.createError(VmdErrorCode.BUILD_ERROR, { details: `Build failed with ${status.count} error(s)` }, undefined, { report: true });
-        return false;
-      }
       return true;
     } catch (err) {
       if (err instanceof VmdError) this.errors.push(err);
@@ -1163,6 +1225,20 @@ export class VmdUtil {
     }
   }
 
+  public finalizeBuild(): boolean {
+    // Build cross-language links
+    this.buildCrossLanguageLinks();
+    // Write site data (includes taggedTitles and categoriesData)
+    this.writeSiteData();
+
+    const status = this.getErrorStatus({ print: true });
+    if (status.hasErrors) {
+      this.createError(VmdErrorCode.BUILD_ERROR, { details: `Build failed with ${status.count} error(s)` }, undefined, { report: true });
+      return false;
+    }
+    return true;
+  }
+
   private validateAndScanDirectory(inputPath: string): boolean {
     const validLocaleFolders = new Set(AVAILABLE_LANGUAGES.map(lang => lang.folder));
     const items = fs.readdirSync(inputPath);
@@ -1170,15 +1246,18 @@ export class VmdUtil {
       .filter(itemPath => fs.statSync(itemPath).isDirectory())
       .map(itemPath => path.basename(itemPath));
 
-    // Check for invalid language folders
-    const invalidFolders = subdirs.filter(folder =>
-      !validLocaleFolders.has(folder) && !BUILD_CONFIG.EXCLUDED_DIRS.includes(folder) && !folder.startsWith('.')
-    );
+    // In category mode, skip invalid folder check when inside a category subdir
+    const isInsideCategory = !!this.category;
+    if (!isInsideCategory) {
+      const invalidFolders = subdirs.filter(folder =>
+        !validLocaleFolders.has(folder) && !BUILD_CONFIG.EXCLUDED_DIRS.includes(folder) && !folder.startsWith('.')
+      );
 
-    if (invalidFolders.length > 0) {
-      this.createError(VmdErrorCode.BUILD_INVALID_LANGUAGE_FOLDER,
-        { path: inputPath, invalidFolders: invalidFolders.join(', '), validFolders: Array.from(validLocaleFolders).join(', ') }, undefined, { report: true });
-      return false;
+      if (invalidFolders.length > 0) {
+        this.createError(VmdErrorCode.BUILD_INVALID_LANGUAGE_FOLDER,
+          { path: inputPath, invalidFolders: invalidFolders.join(', '), validFolders: Array.from(validLocaleFolders).join(', ') }, undefined, { report: true });
+        return false;
+      }
     }
 
     // Scan images
@@ -1188,7 +1267,7 @@ export class VmdUtil {
     return true;
   }
 
-  private traverseDirectory(dir: string, navContainer: NavigationNode[], markdownCompiler: any, locale?: string): void {
+  private traverseDirectory(dir: string, navContainer: NavigationNode[], markdownCompiler: any, locale?: string, folderPath: string = ''): void {
     // console.log(`[Build] traverseDirectory called: dir=${dir}, locale=${locale || 'none'}`);
     const items = fs.readdirSync(dir);
     const validLocaleFolders = new Set(AVAILABLE_LANGUAGES.map(lang => lang.folder));
@@ -1218,17 +1297,19 @@ export class VmdUtil {
         // Language folder - only process if it's an enabled language
         if (!locale && validLocaleFolders.has(item)) {
           // console.log(`[Build] Processing language folder: ${item}`);
-          this.traverseDirectory(srcPath, navContainer, markdownCompiler, item);
+          this.traverseDirectory(srcPath, navContainer, markdownCompiler, item, folderPath);
         }
         // Folder with number prefix (group) - matches _01_ format
         else if (/^_(\d+)_/.test(item)) {
           // console.log(`[Build] Creating folder group: ${item} (cleaned: ${this.cleanTitle(item, true)})`);
+          const cleanedTitle = this.cleanTitle(item, true);
+          const newFolderPath = folderPath ? `${folderPath}/${cleanedTitle}` : cleanedTitle;
           const newNavGroup: NavigationNode = {
-            title: this.cleanTitle(item, true), type: 'folder', path: '', hash: '', hasCustomTsx: false,
+            title: cleanedTitle, type: 'folder', path: '', hash: '', hasCustomTsx: false,
             mdPath: '', tsxPath: '', codeFiles: [], images: [], tags: [], locale: locale, children: []
           };
           navContainer.push(newNavGroup);
-          this.traverseDirectory(srcPath, newNavGroup.children, markdownCompiler, locale);
+          this.traverseDirectory(srcPath, newNavGroup.children, markdownCompiler, locale, newFolderPath);
         }
         // Regular section (no number prefix)
         else {
@@ -1245,21 +1326,21 @@ export class VmdUtil {
           this.createError(VmdErrorCode.BUILD_INVALID_PREFIX_FORMAT, { name: item }, location, { report: true });
           return;
         }
-        this.processFile(srcPath, navContainer, markdownCompiler, locale);
+        this.processFile(srcPath, navContainer, markdownCompiler, locale, folderPath);
       }
     });
   }
 
-  private processFile(srcPath: string, navContainer: NavigationNode[], markdownCompiler: any, locale?: string): void {
+  private processFile(srcPath: string, navContainer: NavigationNode[], markdownCompiler: any, locale?: string, folderPath: string = ''): void {
     const ext = path.extname(srcPath).toLowerCase();
     if (ext === '.md' || ext === '.mdx') {
-      this.processMarkdownFile(srcPath, navContainer, markdownCompiler, locale);
+      this.processMarkdownFile(srcPath, navContainer, markdownCompiler, locale, folderPath);
     } else if (ext === '.tsx' && !this.generatedTsxFiles.has(path.basename(srcPath))) {
-      this.processTsxFile(srcPath, navContainer, locale);
+      this.processTsxFile(srcPath, navContainer, locale, folderPath);
     }
   }
 
-  private processMarkdownFile(srcPath: string, navContainer: NavigationNode[], markdownCompiler: any, locale?: string): void {
+  private processMarkdownFile(srcPath: string, navContainer: NavigationNode[], markdownCompiler: any, locale?: string, folderPath: string = ''): void {
     const ext = path.extname(srcPath).toLowerCase();
     const relativePath = path.relative(this.projectRoot, srcPath);
     const item = path.basename(srcPath);
@@ -1286,7 +1367,7 @@ export class VmdUtil {
       const tags = this.parseTags(attributes.tags);
       const createdAt = this.resolveDate(attributes.created_at as string, srcPath, 'earliest');
       const lastUpdatedAt = this.resolveDate(attributes.last_updated_at as string, srcPath, 'latest');
-      const resolvedAuthor = this.resolveAuthor(attributes.author as string, srcPath);
+      const resolvedAuthors = this.resolveAuthor(attributes.author as string, srcPath);
 
       let generatedFiles: string[] = [];
       let usedImages: { originalName: string; hashName: string }[] = [];
@@ -1309,7 +1390,8 @@ export class VmdUtil {
         const tsxContent = this.generatePageComponent(
           result.html.replace(/class="/g, 'className="'),
           `${SITE_CONFIG.URL_PREFIX}/${hash}`,
-          createdAt, lastUpdatedAt, resolvedAuthor
+          createdAt, lastUpdatedAt, resolvedAuthors,
+          locale, folderPath, tags
         );
         this.fileOperation('write', destFile, tsxContent);
         this.generatedTsxFiles.add(path.basename(srcPath, ext) + '.tsx');
@@ -1318,12 +1400,18 @@ export class VmdUtil {
       }
 
       // Add to navigation
+      const webPath = `/${BUILD_CONFIG.OUT_DIR}/${hash}`;
       navContainer.push({
-        title: pageTitle, type: 'page', path: `/${hash}`, hash: hash, hasCustomTsx: hasCustomTsx,
+        title: pageTitle, type: 'page', path: webPath, hash: hash, hasCustomTsx: hasCustomTsx,
         mdPath: relativePath, tsxPath: path.relative(this.projectRoot, destFile),
         codeFiles: hasCustomTsx ? [] : generatedFiles.map(f => ({ originalPath: '', hashPath: path.join(BUILD_CONFIG.VMD_CODE_DIR, f) })),
         images: hasCustomTsx ? [] : usedImages.map(img => ({ originalName: img.originalName, hashPath: path.join(BUILD_CONFIG.VMD_IMAGE_DIR, img.hashName) })),
-        tags: tags, locale: locale, children: []
+        tags: tags, locale: locale, children: [],
+        category: this.category,
+        createdAt: createdAt,
+        lastUpdatedAt: lastUpdatedAt,
+        author: resolvedAuthors,
+        folderPath: folderPath
       });
     } catch (err) {
       if (err instanceof VmdError) this.errors.push(err);
@@ -1331,7 +1419,7 @@ export class VmdUtil {
     }
   }
 
-  private processTsxFile(srcPath: string, navContainer: NavigationNode[], locale?: string): void {
+  private processTsxFile(srcPath: string, navContainer: NavigationNode[], locale?: string, folderPath: string = ''): void {
     const relativePath = path.relative(this.projectRoot, srcPath);
     const item = path.basename(srcPath);
 
@@ -1347,15 +1435,24 @@ export class VmdUtil {
     const destFile = path.join(pageOutDir, 'page.tsx');
     if (!this.fileOperation('write', destFile, content)) return;
 
+    const webPath = `/${BUILD_CONFIG.OUT_DIR}/${hash}`;
     navContainer.push({
-      title: this.cleanTitle(item), type: 'page', path: `/${hash}`, hash: hash, hasCustomTsx: true,
+      title: this.cleanTitle(item), type: 'page', path: webPath, hash: hash, hasCustomTsx: true,
       mdPath: '', tsxPath: path.relative(this.projectRoot, destFile),
-      codeFiles: [], images: [], tags: [], locale: locale, children: []
+      codeFiles: [], images: [], tags: [], locale: locale, children: [],
+      category: this.category,
+      folderPath: folderPath
     });
   }
 
-  private generatePageComponent(reactSafeHtml: string, editUrl: string, createdAt: string, lastUpdatedAt: string, author: string): string {
-    const pageDatesComponent = `<PageDates publishedAt="${createdAt}" updatedAt="${lastUpdatedAt}" author="${author}" />`;
+  private generatePageComponent(reactSafeHtml: string, editUrl: string, createdAt: string, lastUpdatedAt: string, authors: AuthorInfo[], locale?: string, folderPath?: string, tags: string[] = []): string {
+    const authorString = authors.map(a => {
+      if (a.email && a.url) return `${a.name}->${a.email}->${a.url}`;
+      if (a.email) return `${a.name}->${a.email}`;
+      if (a.url) return `${a.name}->${a.url}`;
+      return a.name;
+    }).join(' | ');
+    const pageDatesComponent = `<PageDates publishedAt="${createdAt}" updatedAt="${lastUpdatedAt}" author="${authorString}" />`;
     const h1Regex = /(<H1vmd[^>]*>[\s\S]*?<\/H1vmd>)/;
     // Extract article title from H1 tag for dynamic page title
     const h1Match = reactSafeHtml.match(/<H1vmd[^>]*>([\s\S]*?)<\/H1vmd>/);
@@ -1364,12 +1461,66 @@ export class VmdUtil {
     const titleScript = articleTitle
       ? `\n  useEffect(() => {\n    document.title = \`${safeTitle} | \${SITE_TITLE_BASE}\`;\n    return () => { document.title = SITE_TITLE_BASE; };\n  }, []);`
       : '';
-    // Insert date component after H1
-    const contentWithMeta = h1Regex.test(reactSafeHtml)
-      ? reactSafeHtml.replace(h1Regex, `$1\n${pageDatesComponent}`)
-      : pageDatesComponent + '\n' + reactSafeHtml;
 
-    return `"use client"\n\nimport React, { useEffect } from 'react';\nimport {\n  H1vmd, H2vmd, H3vmd, H4vmd, H5vmd, H6vmd,\n  Pvmd,\n  Boldvmd, Italicvmd, Bolditvmd, Strikevmd, Brvmd,\n  Ulvmd, Livmd,\n  Avmd, Imgvmd, Smallimgvmd,\n  Inlinecodevmd, Blockcodevmd,\n  Inlinemathvmd, Blockmathvmd,\n  Blockquotevmd,\n  Infovmd, Warningvmd, Successvmd, Titlevmd, Contentvmd,\n  Postvmd, Lftvmd, Rtvmd,\n  Olvmd,\n  Tablevmd, Tableheadvmd, Tablebodyvmd, Tablerowvmd, Tablecellvmd,\n  Tablegridvmd, Tablegridheadvmd, Tablegridbodyvmd, Tablegridrowvmd, Tablegridcellvmd\n} from '${BUILD_CONFIG.COMPONENT_IMPORT_PATH}';\nimport { VmdThemeProvider } from '@/components/vmd/vmd-theme-context';\nimport PageDates from '@/components/common/last-updated-at';\nimport EditThisPage from '@/components/common/edit-this-page';\nimport { SITE_TITLE_BASE } from '@/config/site.config';\n\nexport default function GeneratedPage() {${titleScript}\n  return (\n    <VmdThemeProvider>\n      <div className="v0plex-content" style={{ display: 'flex', flexDirection: 'column', minHeight: '100%' }}>\n        <div className="page-typography-content" style={{ flex: 1 }}>\n${contentWithMeta}\n        </div>\n        <div style={{ marginTop: 'auto', paddingTop: '0.5rem' }}>\n          <EditThisPage />\n        </div>\n      </div>\n    </VmdThemeProvider>\n  );\n}\n`;
+    // Build breadcrumb component from category + folderPath (omit article title as it's the page H1)
+    let breadcrumbComponent = '';
+    const breadcrumbItems: string[] = [];
+    if (this.category) {
+      let rawLabel: string;
+      const hasTranslation = this.categoriesConfig[this.category] && locale && this.categoriesConfig[this.category][locale];
+      if (hasTranslation) {
+        rawLabel = this.categoriesConfig[this.category][locale];
+      } else {
+        rawLabel = this.category;
+        // Strip language prefix (e.g. "en ", "zh ") if present
+        const enabledCodes = AVAILABLE_LANGUAGES.map(l => l.code).join('|');
+        const langPrefix = new RegExp(`^(${enabledCodes})\\s+`, 'i');
+        rawLabel = rawLabel.replace(langPrefix, '');
+        // Strip "catagories " prefix if present
+        rawLabel = rawLabel.replace(/^catagories\s+/i, '');
+      }
+      breadcrumbItems.push(rawLabel.trim());
+    }
+    if (folderPath) {
+      folderPath.split('/').forEach(p => { if (p.trim()) breadcrumbItems.push(p.trim()); });
+    }
+    if (breadcrumbItems.length > 0) {
+      const itemsString = breadcrumbItems.map(i => `"${i.replace(/"/g, '\\"')}"`).join(', ');
+      breadcrumbComponent = `<Breadcrumbvmd items={[${itemsString}]} />`;
+    }
+
+    // Build tag component from frontmatter tags
+    let tagComponent = '';
+    if (tags.length > 0) {
+      const tagItemsString = tags.map(t => `"${t.replace(/"/g, '\\"')}"`).join(', ');
+      const localeProp = locale ? ` locale="${locale}"` : '';
+      tagComponent = `<Tagvmd tags={[${tagItemsString}]}${localeProp} />`;
+    }
+
+    const headerParts: string[] = [];
+    if (breadcrumbComponent) headerParts.push(breadcrumbComponent);
+    if (tagComponent) headerParts.push(tagComponent);
+    const headerMeta = headerParts.join('\n');
+
+    // Build card content: breadcrumb + tags + page dates (H1 stays outside)
+    const cardParts: string[] = [];
+    if (breadcrumbComponent) cardParts.push(breadcrumbComponent);
+    if (tagComponent) cardParts.push(tagComponent);
+    cardParts.push(pageDatesComponent);
+    const cardInner = cardParts.join('\n');
+
+    const metaBlock = cardInner;
+    let contentWithMeta: string;
+    if (h1Regex.test(reactSafeHtml)) {
+      contentWithMeta = reactSafeHtml.replace(
+        h1Regex,
+        `$1\n${metaBlock}`
+      );
+    } else {
+      contentWithMeta = metaBlock + '\n' + reactSafeHtml;
+    }
+
+    return `"use client"\n\nimport React, { useEffect } from 'react';\nimport {\n  H1vmd, H2vmd, H3vmd, H4vmd, H5vmd, H6vmd,\n  Pvmd,\n  Boldvmd, Italicvmd, Bolditvmd, Strikevmd, Brvmd,\n  Ulvmd, Livmd,\n  Avmd, Imgvmd, Smallimgvmd,\n  Inlinecodevmd, Blockcodevmd,\n  Inlinemathvmd, Blockmathvmd,\n  Blockquotevmd,\n  Infovmd, Warningvmd, Successvmd, Titlevmd, Contentvmd,\n  Postvmd, Lftvmd, Rtvmd,\n  Olvmd,\n  Tablevmd, Tableheadvmd, Tablebodyvmd, Tablerowvmd, Tablecellvmd,\n  Tablegridvmd, Tablegridheadvmd, Tablegridbodyvmd, Tablegridrowvmd, Tablegridcellvmd,\n  Breadcrumbvmd,\n  Tagvmd,\n\n} from '${BUILD_CONFIG.COMPONENT_IMPORT_PATH}';\nimport { VmdThemeProvider } from '@/components/vmd/vmd-theme-context';\nimport PageDates from '@/components/common/last-updated-at';\nimport EditThisPage from '@/components/common/edit-this-page';\nimport { SITE_TITLE_BASE } from '@/config/site.config';\n\nexport default function GeneratedPage() {${titleScript}\n  return (\n    <VmdThemeProvider>\n      <div className="v0plex-content" style={{ display: 'flex', flexDirection: 'column', minHeight: '100%' }}>\n        <div className="page-typography-content" style={{ flex: 1 }}>\n${contentWithMeta}\n        </div>\n        <div style={{ marginTop: 'auto', paddingTop: '0.5rem' }}>\n          <EditThisPage />\n        </div>\n      </div>\n    </VmdThemeProvider>\n  );\n}\n`;
   }
 
   private buildCrossLanguageLinks(): void {
@@ -1427,15 +1578,131 @@ export class VmdUtil {
     const availableLocales = [...new Set(this.navigation.map(n => n.locale).filter((l): l is string => !!l))];
     const finalLocales = availableLocales.length > 0 ? availableLocales : AVAILABLE_LANGUAGES.map(l => l.code);
 
+    // Aggregate tags from all pages (simple map for backward compatibility)
+    const tagMap: Record<string, Array<{ title: string; path: string }>> = {};
+    // Full tagged titles data
+    const taggedTitles: TaggedTitles = {};
+    const collectTags = (nodes: NavigationNode[]) => {
+      for (const node of nodes) {
+        if (node.type === 'page' && node.tags && node.tags.length > 0 && node.path) {
+          for (const tag of node.tags) {
+            if (!tagMap[tag]) tagMap[tag] = [];
+            tagMap[tag].push({ title: node.title, path: node.path });
+            if (!taggedTitles[tag]) taggedTitles[tag] = [];
+            taggedTitles[tag].push({
+              title: node.title,
+              path: node.path,
+              locale: node.locale,
+              category: node.category,
+              createdAt: node.createdAt,
+              lastUpdatedAt: node.lastUpdatedAt,
+              author: node.author,
+              folderPath: node.folderPath,
+            });
+          }
+        }
+        if (node.children && node.children.length > 0) collectTags(node.children);
+      }
+    };
+    collectTags(this.navigation);
+
     const siteData: SiteData = {
       navigation: this.navigation, images: this.siteImages,
       availableLocales: finalLocales, defaultLocale: DEFAULT_LOCALE
     };
 
+    if (Object.keys(this.categoriesConfig).length > 0) {
+      siteData.categories = this.categoriesConfig;
+    }
+    if (Object.keys(tagMap).length > 0) {
+      siteData.tags = tagMap;
+    }
+    if (Object.keys(taggedTitles).length > 0) {
+      siteData.taggedTitles = taggedTitles;
+    }
+
+    // Build categories data and embed into siteData
+    const categoriesData = this.buildCategoriesData();
+    if (Object.keys(categoriesData).length > 0) {
+      siteData.categoriesData = categoriesData;
+    }
+
     const jsonDir = path.join(this.projectRoot, BUILD_CONFIG.PUBLIC_DIR, BUILD_CONFIG.VMD_JSON_DIR);
     this.fileOperation('ensureDir', jsonDir);
     this.fileOperation('write', path.join(jsonDir, BUILD_CONFIG.SITE_DATA_JSON), JSON.stringify(siteData, null, 2));
     // console.log(`Generated ${BUILD_CONFIG.SITE_DATA_JSON}, languages: ${finalLocales.join(', ')}`);
+  }
+
+  private buildCategoriesData(): CategoriesData {
+    const categoryData: CategoriesData = {};
+
+    // Initialize from categoriesConfig (translations only)
+    if (Object.keys(this.categoriesConfig).length > 0) {
+      for (const [catKey, translations] of Object.entries(this.categoriesConfig)) {
+        categoryData[catKey] = {
+          translations: { ...translations },
+          articles: [],
+        };
+      }
+    }
+
+    // Collect articles per category
+    // In flat mode, all articles go into a single "default" category
+    const isFlatMode = Object.keys(this.categoriesConfig).length === 0;
+    if (isFlatMode) {
+      categoryData['default'] = {
+        translations: { 'en': 'Default', 'zh': '默认' },
+        articles: [],
+      };
+      const collectFlatArticles = (nodes: NavigationNode[]) => {
+        for (const node of nodes) {
+          if (node.type === 'page' && node.path) {
+            categoryData['default'].articles.push({
+              title: node.title,
+              path: node.path,
+              locale: node.locale,
+              lastUpdatedAt: node.lastUpdatedAt,
+            });
+          }
+          if (node.children && node.children.length > 0) {
+            collectFlatArticles(node.children);
+          }
+        }
+      };
+      collectFlatArticles(this.navigation);
+    } else {
+      // In category mode, articles need to be grouped by category
+      // We use the category field from NavigationNode or deduce from path
+      const collectCategoryArticles = (nodes: NavigationNode[]) => {
+        for (const node of nodes) {
+          if (node.type === 'page' && node.path) {
+            const catKey = node.category || 'default';
+            if (!categoryData[catKey]) {
+              categoryData[catKey] = {
+                translations: this.categoriesConfig[catKey] || { 'en': catKey, 'zh': catKey },
+                articles: [],
+              };
+            }
+            categoryData[catKey].articles.push({
+              title: node.title,
+              path: node.path,
+              locale: node.locale,
+              tags: node.tags,
+              createdAt: node.createdAt,
+              lastUpdatedAt: node.lastUpdatedAt,
+              author: node.author,
+              folderPath: node.folderPath,
+            });
+          }
+          if (node.children && node.children.length > 0) {
+            collectCategoryArticles(node.children);
+          }
+        }
+      };
+      collectCategoryArticles(this.navigation);
+    }
+
+    return categoryData;
   }
 
   // ==========================================================================
@@ -1618,14 +1885,35 @@ export class VmdUtil {
     return true;
   }
 
-  private validateRemoteDevStructure(devFolderPath: string): boolean {
-    if (!fs.existsSync(devFolderPath)) {
-      this.createError(VmdErrorCode.DEV_FOLDER_NOT_FOUND, {}, { file: devFolderPath }, { report: true });
-      return false;
+  /**
+   * Detect whether a directory is flat (contains language folders directly)
+   * or category mode (contains category sub-folders, each with language folders).
+   */
+  public detectCategoryMode(dirPath: string): { isCategory: boolean; categories: string[] } {
+    const entries = fs.readdirSync(dirPath, { withFileTypes: true });
+    const dirs = entries.filter(e => e.isDirectory() && !e.name.startsWith('.') && e.name !== '.git');
+    const supportedLanguageFolders = new Set(AVAILABLE_LANGUAGES_SUPPORT.map(l => l.folder));
+
+    const categories: string[] = [];
+    for (const dir of dirs) {
+      const subPath = path.join(dirPath, dir.name);
+      const subEntries = fs.readdirSync(subPath, { withFileTypes: true });
+      const subDirs = subEntries.filter(e => e.isDirectory() && !e.name.startsWith('.'));
+      const hasLangFolder = subDirs.some(d => supportedLanguageFolders.has(d.name));
+      if (hasLangFolder) {
+        categories.push(dir.name);
+      }
     }
 
+    return { isCategory: categories.length > 0, categories };
+  }
+
+  /**
+   * Validate a flat directory structure (language folders + assets directly under root).
+   */
+  private validateFlatDevStructure(devFolderPath: string): boolean {
     const entries = fs.readdirSync(devFolderPath, { withFileTypes: true });
-    
+
     // All supported languages (valid language folders)
     const supportedLanguageFolders = new Set(AVAILABLE_LANGUAGES_SUPPORT.map(l => l.folder));
     // Only enabled languages are required
@@ -1692,6 +1980,143 @@ export class VmdUtil {
 
     console.log(`[Git] Directory structure validated, found language folders: ${folderNames.join(', ')}`);
     return true;
+  }
+
+  /**
+   * Read and validate categories-translator.json.
+   * In category mode, the input root must contain this file.
+   */
+  private readAndValidateCategoriesTranslator(inputRootPath: string, categoryNames: string[]): boolean {
+    const configPath = path.join(inputRootPath, BUILD_CONFIG.CATEGORIES_TRANSLATOR_JSON);
+    if (!fs.existsSync(configPath)) {
+      this.createError(
+        VmdErrorCode.DEV_FOLDER_INVALID_STRUCTURE,
+        { reason: `Missing ${BUILD_CONFIG.CATEGORIES_TRANSLATOR_JSON} in category mode` },
+        { file: inputRootPath },
+        { report: true }
+      );
+      return false;
+    }
+
+    let config: { languages?: string[]; categories?: Record<string, Record<string, string>> };
+    try {
+      const raw = fs.readFileSync(configPath, 'utf-8');
+      config = JSON.parse(raw);
+    } catch (err) {
+      this.createError(
+        VmdErrorCode.CONFIG_PARSE_ERROR,
+        { reason: `Failed to parse ${BUILD_CONFIG.CATEGORIES_TRANSLATOR_JSON}` },
+        { file: configPath },
+        { report: true }
+      );
+      return false;
+    }
+
+    // Validate languages array
+    if (!config.languages || !Array.isArray(config.languages) || config.languages.length === 0) {
+      this.createError(
+        VmdErrorCode.CONFIG_PARSE_ERROR,
+        { reason: `${BUILD_CONFIG.CATEGORIES_TRANSLATOR_JSON} must have a non-empty "languages" array` },
+        { file: configPath },
+        { report: true }
+      );
+      return false;
+    }
+
+    // Validate languages are supported
+    const supportedLocales = new Set<string>(AVAILABLE_LANGUAGES.map(l => l.code));
+    const invalidLangs = config.languages.filter(l => !supportedLocales.has(l));
+    if (invalidLangs.length > 0) {
+      this.createError(
+        VmdErrorCode.CONFIG_PARSE_ERROR,
+        { reason: `Invalid languages in ${BUILD_CONFIG.CATEGORIES_TRANSLATOR_JSON}`, languages: invalidLangs.join(', ') },
+        { file: configPath },
+        { report: true }
+      );
+      return false;
+    }
+
+    // Validate categories object
+    if (!config.categories || typeof config.categories !== 'object') {
+      this.createError(
+        VmdErrorCode.CONFIG_PARSE_ERROR,
+        { reason: `${BUILD_CONFIG.CATEGORIES_TRANSLATOR_JSON} must have a "categories" object` },
+        { file: configPath },
+        { report: true }
+      );
+      return false;
+    }
+
+    // Validate category keys (used as URL path segments)
+    const validCategoryKeyRegex = /^[a-z0-9_-]+$/;
+    for (const cat of Object.keys(config.categories)) {
+      if (!validCategoryKeyRegex.test(cat)) {
+        this.createError(
+          VmdErrorCode.CONFIG_INVALID_CATEGORY_KEY,
+          { key: cat, reason: `Category keys can only contain lowercase a-z, 0-9, hyphens (-), and underscores (_). No spaces or special characters allowed.` },
+          { file: configPath },
+          { report: true }
+        );
+        return false;
+      }
+    }
+
+    // Validate each detected category exists in config
+    for (const cat of categoryNames) {
+      if (!config.categories[cat]) {
+        this.createError(
+          VmdErrorCode.CONFIG_PARSE_ERROR,
+          { reason: `Category "${cat}" not found in ${BUILD_CONFIG.CATEGORIES_TRANSLATOR_JSON}` },
+          { file: configPath },
+          { report: true }
+        );
+        return false;
+      }
+      // Validate translations exist for all declared languages
+      for (const lang of config.languages) {
+        if (!config.categories[cat][lang]) {
+          this.createError(
+            VmdErrorCode.CONFIG_PARSE_ERROR,
+            { reason: `Missing translation for category "${cat}" in language "${lang}"` },
+            { file: configPath },
+            { report: true }
+          );
+          return false;
+        }
+      }
+    }
+
+    // Store valid config
+    this.categoriesConfig = config.categories;
+    console.log(`[Categories] Loaded ${BUILD_CONFIG.CATEGORIES_TRANSLATOR_JSON}: ${Object.keys(config.categories).join(', ')}`);
+    return true;
+  }
+
+  private validateRemoteDevStructure(devFolderPath: string): boolean {
+    if (!fs.existsSync(devFolderPath)) {
+      this.createError(VmdErrorCode.DEV_FOLDER_NOT_FOUND, {}, { file: devFolderPath }, { report: true });
+      return false;
+    }
+
+    const { isCategory, categories } = this.detectCategoryMode(devFolderPath);
+
+    if (isCategory) {
+      console.log(`[Git] Category mode detected: ${categories.join(', ')}`);
+      if (!this.readAndValidateCategoriesTranslator(devFolderPath, categories)) {
+        return false;
+      }
+      for (const category of categories) {
+        const categoryPath = path.join(devFolderPath, category);
+        console.log(`[Git] Validating category: ${category}`);
+        if (!this.validateFlatDevStructure(categoryPath)) {
+          return false;
+        }
+      }
+      console.log(`[Git] All categories validated: ${categories.join(', ')}`);
+      return true;
+    }
+
+    return this.validateFlatDevStructure(devFolderPath);
   }
 
   public validateDevFolderStructure(): boolean {
@@ -1762,7 +2187,25 @@ export class VmdUtil {
 
     // Check valid language folders
     const languageFolders = folders.filter(f => validLanguageFolders.has(f.name));
+
+    // If no direct language folders, check for category mode
     if (languageFolders.length === 0) {
+      const { isCategory, categories } = this.detectCategoryMode(devPath);
+      if (isCategory) {
+        console.log(`[Local] Category mode detected: ${categories.join(', ')}`);
+        if (!this.readAndValidateCategoriesTranslator(devPath, categories)) {
+          return false;
+        }
+        for (const category of categories) {
+          const categoryPath = path.join(devPath, category);
+          console.log(`[Local] Validating category: ${category}`);
+          if (!this.validateFlatDevStructure(categoryPath)) {
+            return false;
+          }
+        }
+        console.log(`[Local] All categories validated: ${categories.join(', ')}`);
+        return true;
+      }
       this.createError(VmdErrorCode.DEV_FOLDER_NO_LANGUAGE, {}, { file: devPath }, { report: true });
       return false;
     }
@@ -1792,41 +2235,126 @@ export class VmdUtil {
 
     // Validate or sync content
     if (CONTENT_SOURCE_CONFIG.USE_LOCAL_MARKDOWN) {
-      // Local mode: validate dev folder
       if (!this.validateDevFolder(fullInputPath)) {
         return false;
       }
     } else {
-      // Remote mode: sync from Git
       if (!this.syncFromGit()) {
         return false;
       }
     }
 
-    // Clean previous build
-    this.cleanBuildOutput();
-
     // Create Markdown compiler
     const { MarkdownCompiler } = require('./state_machine');
     const markdownCompiler = new MarkdownCompiler(this, this.projectRoot);
 
-    // Execute build
-    const success = this.build(fullInputPath, markdownCompiler);
+    // If a specific category is targeted (from CLI arg), only build that one
+    if (this.category) {
+      const catPath = path.join(fullInputPath, this.category);
+      if (!fs.existsSync(catPath)) {
+        this.createError(VmdErrorCode.BUILD_INVALID_PATH, { path: catPath }, undefined, { report: true });
+        this.getErrorStatus({ print: true });
+        return false;
+      }
 
-    // Remote mode: delete dev/.git folder after build
-    if (success && this.isRemoteGitMode) {
-      const devGitPath = path.join(this.projectRoot, 'dev', '.git');
-      if (fs.existsSync(devGitPath)) {
-        try {
-          fs.rmSync(devGitPath, { recursive: true, force: true });
-          console.log('[Git] Deleted dev/.git folder');
-        } catch (err) {
-          console.warn(`[Warning] Failed to delete dev/.git folder: ${err instanceof Error ? err.message : String(err)}`);
+      // Clean previous build
+      this.cleanBuildOutput();
+
+      this.navigation = [];
+      this.errors = [];
+
+      console.log(`[Build] Processing single category: ${this.category}`);
+      const success = this.buildCategory(catPath, markdownCompiler);
+      if (!success) {
+        this.getErrorStatus({ print: true });
+        return false;
+      }
+      const finalSuccess = this.finalizeBuild();
+
+      // Remote mode: delete dev/.git folder after build
+      if (finalSuccess && this.isRemoteGitMode) {
+        const devGitPath = path.join(this.projectRoot, 'dev', '.git');
+        if (fs.existsSync(devGitPath)) {
+          try {
+            fs.rmSync(devGitPath, { recursive: true, force: true });
+            console.log('[Git] Deleted dev/.git folder');
+          } catch (err) {
+            console.warn(`[Warning] Failed to delete dev/.git folder: ${err instanceof Error ? err.message : String(err)}`);
+          }
         }
       }
+
+      return finalSuccess;
     }
 
-    return success;
+    // Detect category mode
+    const { isCategory, categories } = this.detectCategoryMode(fullInputPath);
+
+    // Clean previous build (only once)
+    this.cleanBuildOutput();
+
+    this.navigation = [];
+    this.errors = [];
+
+    if (isCategory && categories.length > 0) {
+      // Category mode: validate translator config once
+      if (!this.readAndValidateCategoriesTranslator(fullInputPath, categories)) {
+        return false;
+      }
+
+      for (const cat of categories) {
+        console.log(`[Build] Processing category: ${cat}`);
+        this.category = cat;
+        const catPath = path.join(fullInputPath, cat);
+        const success = this.buildCategory(catPath, markdownCompiler);
+        if (!success) {
+          this.getErrorStatus({ print: true });
+          return false;
+        }
+      }
+
+      // Finalize once after all categories
+      const finalSuccess = this.finalizeBuild();
+
+      // Remote mode: delete dev/.git folder after build
+      if (finalSuccess && this.isRemoteGitMode) {
+        const devGitPath = path.join(this.projectRoot, 'dev', '.git');
+        if (fs.existsSync(devGitPath)) {
+          try {
+            fs.rmSync(devGitPath, { recursive: true, force: true });
+            console.log('[Git] Deleted dev/.git folder');
+          } catch (err) {
+            console.warn(`[Warning] Failed to delete dev/.git folder: ${err instanceof Error ? err.message : String(err)}`);
+          }
+        }
+      }
+
+      return finalSuccess;
+    } else {
+      // Flat mode
+      this.category = '';
+      const success = this.buildCategory(fullInputPath, markdownCompiler);
+      if (!success) {
+        this.getErrorStatus({ print: true });
+        return false;
+      }
+      const finalSuccess = this.finalizeBuild();
+
+      // Remote mode: delete dev/.git folder after build
+      if (finalSuccess && this.isRemoteGitMode) {
+        const devGitPath = path.join(this.projectRoot, 'dev', '.git');
+        if (fs.existsSync(devGitPath)) {
+          try {
+            fs.rmSync(devGitPath, { recursive: true, force: true });
+            console.log('[Git] Deleted dev/.git folder');
+          } catch (err) {
+            console.warn(`[Warning] Failed to delete dev/.git folder: ${err instanceof Error ? err.message : String(err)}`);
+          }
+        }
+      }
+
+      return finalSuccess;
+    }
   }
 }
 

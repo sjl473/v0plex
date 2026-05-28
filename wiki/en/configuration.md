@@ -151,15 +151,15 @@ In remote mode (`USE_LOCAL_MARKDOWN: false`), v0plex will by default delete the 
 
 v0plex retains the local mode `USE_LOCAL_MARKDOWN: false` but does not recommend using it. It is suggested to set `USE_LOCAL_MARKDOWN: true`, separating Markdown text content and TSX code content into two different repositories.
 
-### Handling the `@git` Placeholder in Markdown Frontmatter
+### Handling the `git` Placeholder in Markdown Frontmatter
 
-The two modes handle the `@git` placeholder differently. In local mode, `@git` uses the git history of the v0plex project itself. In remote mode, `@git` uses the git history of the content repository.
+The two modes handle the `git` placeholder differently. In local mode, `git` uses the git history of the v0plex project itself. In remote mode, `git` uses the git history of the content repository.
 
-- `created_at: @git` — Uses the date of the file's first git commit (earliest commit).
-- `last_updated_at: @git` — Uses the date of the file's most recent git modification (latest commit).
-- `author: @git` — Retrieves **all committers** of the file in git history, sorted by commit time from oldest to newest, and automatically deduplicates (using email as the unique identifier). If the file has no git commit history, it falls back to the current git configuration's `user.name` and `user.email`.
+- `created_at: git` — Uses the date of the file's first git commit (earliest commit).
+- `last_updated_at: git` — Uses the date of the file's most recent git modification (latest commit).
+- `author: git` — Retrieves **all committers** of the file in git history, sorted by commit time from oldest to newest, and automatically deduplicates (using email as the unique identifier). If the file has no git commit history, it falls back to the current git configuration's `user.name` and `user.email`.
 
-If users want to use `@git` to auto-fill dates and authors, they need to ensure that the corresponding git repository has the expected commit history.
+If users want to use `git` to auto-fill dates and authors, they need to ensure that the corresponding git repository has the expected commit history.
 
 ## Language Support
 

@@ -9,8 +9,8 @@ VMD 是 v0plex 的 Markdown 扩展语法，其与 markdown 保持大部分结构
 v0plex 会根据这个标题生成页面标题、导航项名称等信息，**用户使用v0plex** 只填写以下字段，不允许出现额外字段：
 
 - `title`：页面标题
-- `created_at`：页面创建日期，格式为 `YYYY-MM-DD` 或 `@git`
-- `last_updated_at`：最后更新日期，格式为 `YYYY-MM-DD` 或 `@git`
+- `created_at`：页面创建日期，格式为 `YYYY-MM-DD` 或 `git`
+- `last_updated_at`：最后更新日期，格式为 `YYYY-MM-DD` 或 `git`
 - `author`：作者信息
 - `tags`：标签列表，格式为 `[tag1, tag2]`
 - `has_custom_tsx`：是否使用自定义 React 组件，值为 `true` 或 `false`（字符串）
@@ -30,17 +30,17 @@ has_custom_tsx: false
 
 ### 自动填充日期和作者
 
-v0plex 可以实现自动维护日期和作者信息，`created_at: @git` 会查找文件首次被提交的日期（最早提交）。`last_updated_at: @git` 会查找文件最近一次被修改的日期（最新提交）。`author: @git` 会获取该文件在 git 历史中的所有提交者（按提交时间从旧到新排列，自动去重），格式为 `名字->邮箱`。
+v0plex 可以实现自动维护日期和作者信息，`created_at: git` 会查找文件首次被提交的日期（最早提交）。`last_updated_at: git` 会查找文件最近一次被修改的日期（最新提交）。`author: git` 会获取该文件在 git 历史中的所有提交者（按提交时间从旧到新排列，自动去重），格式为 `名字->邮箱`。
 
 ```yaml
 ---
-created_at: @git
-last_updated_at: @git
-author: @git
+created_at: git
+last_updated_at: git
+author: git
 ---
 ```
 
-使用 `@git` 占位符的前提是你的项目使用 git 进行版本控制，且文件已经被提交过。远程模式下，v0plex 会克隆你配置的内容仓库并读取其 git 历史。本地模式下，v0plex 使用当前项目的 git 历史。
+使用 `git` 占位符的前提是你的项目使用 git 进行版本控制，且文件已经被提交过。远程模式下，v0plex 会克隆你配置的内容仓库并读取其 git 历史。本地模式下，v0plex 使用当前项目的 git 历史。
 
 ### 如何在页面插入多个作者
 
@@ -48,8 +48,8 @@ author: @git
 
 - 纯名字：`张三`
 - 名字和邮箱（使用 `->` 连接）：`张三->zhangsan@example.com`
-- 使用 `@git` 占位符：`@git`
-- 混合形式：`张三 | 李四->lisi@example.com | @git`，即这代表着张三和李四加上该文件 git 历史中的所有提交者都会被展示在作者行。
+- 使用 `git` 占位符：`git`
+- 混合形式：`张三 | 李四->lisi@example.com | git`，即这代表着张三和李四加上该文件 git 历史中的所有提交者都会被展示在作者行。
 
 ### 标签（暂未实现完毕）
 
@@ -205,3 +205,54 @@ VMD 的表格需要使用 `<table>` 标签包裹标准 Markdown 表格语法。
 链接用 `[文字](URL)` 表示。图片用 `![替代文本](图片路径)` 表示。引用用 `>` 开头。分割线用三个或更多的 `-`、`*` 或 `_` 表示。
 
 转义字符用反斜杠 `\` 开头，用于显示特殊字符的字面值。
+
+## Category 模式
+
+当 `dev/` 下的内容按 category 分组时，每个 category 文件夹内必须包含标准的语言文件夹结构（`en/`、`zh/`...），并且必须在 `dev/` 根目录下放置一个 `categories-translator.json` 文件。
+
+### 目录结构示例
+
+```
+dev/
+├── categories-translator.json
+├── category_a/
+│   ├── assets/
+│   ├── en/
+│   └── zh/
+└── category_b/
+    ├── assets/
+    ├── en/
+    └── zh/
+```
+
+### categories-translator.json 格式
+
+```json
+{
+  "languages": ["en", "zh"],
+  "categories": {
+    "category_a": {
+      "en": "Category A",
+      "zh": "分类 A"
+    },
+    "category_b": {
+      "en": "Category B",
+      "zh": "分类 B"
+    }
+  }
+}
+```
+
+**校验规则：**
+
+- `languages`：必须为非空数组，每个语言代码必须是 v0plex 支持的语言。
+- `categories`：必须为对象，键为 category 文件夹名（也用作 URL 路径段），值为翻译对象。
+- **Category key 限制**：Category 键只能包含小写英文字母 `a-z`、数字 `0-9`、连字符 `-` 和下划线 `_`。不允许空格和其他特殊字符（因为键会作为 URL 的一部分）。
+- **翻译内容**：内层翻译可以使用任意语言、任意字符，不做限制。
+- `dev/` 中检测到的所有 category 文件夹，必须在 `categories` 中有对应的条目。
+- 每个 category 必须为 `languages` 中声明的所有语言提供翻译。
+- 缺失或格式错误的 `categories-translator.json` 会导致编译报错。
+
+### 编译输出
+
+在 category 模式下，`pnpm run build` 会为每个 category 执行一次独立编译，输出位于 `gh-page-output/<category>/` 下。每个 category 是一个完全独立的静态站点。

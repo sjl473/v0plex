@@ -9,22 +9,24 @@
 /* H1: productive-heading-07 */
 .h1 {
     font-size: 2.625rem;
-    font-weight: 300;
+    font-weight: 400;
     color: #161616;
     line-height: 1.199;
-    margin: 0 0 1.5rem 0;
+    margin: 0 0 1rem 0 !important;
     letter-spacing: 0;
 }
 
 @media (max-width: 1024px) {
     .h1 {
         font-size: 2rem;
+        margin: 0 0 0.75rem 0 !important;
     }
 }
 
 @media (max-width: 600px) {
     .h1 {
         font-size: 1.75rem;
+        margin: 0 0 0.5rem 0 !important;
     }
 }
 
@@ -51,7 +53,7 @@
 /* H4: productive-heading-02 */
 .h4 {
     font-size: 0.875rem;
-    font-weight: 600;
+    font-weight: 400;
     margin-top: 1.25rem;
     margin-bottom: 0.5rem;
     line-height: 1.28572;
@@ -61,7 +63,7 @@
 /* H5: productive-heading-01 */
 .h5 {
     font-size: 0.875rem;
-    font-weight: 600;
+    font-weight: 400;
     margin-top: 1rem;
     margin-bottom: 0.5rem;
     line-height: 1.125;
@@ -78,32 +80,6 @@
     margin-bottom: 0.5rem;
     line-height: 1.33333;
 }
-
-/* Section icon for headers h2-h6 — IBM Blue accent */
-.sectionIcon {
-    display: inline-flex !important;
-    align-items: center !important;
-    margin-right: 0.5rem !important;
-    color: var(--v0plex-link-primary) !important;
-    opacity: 0.9 !important;
-    vertical-align: baseline !important;
-    position: relative !important;
-    top: 0.15em !important;
-}
-
-.anchorIcon {
-    width: 1em;
-    height: 1em;
-    vertical-align: baseline;
-    opacity: 0.7;
-    flex-shrink: 0;
-}
-
-.anchorLink:hover {
-    opacity: 1;
-    color: var(--v0plex-link-primary);
-}
-
 
 .navItem.active:not(.hasChildren) {
     background: var(--v0plex-background-active);
@@ -135,15 +111,19 @@ div.navItem.active:not(.hasChildren) {
 
 .h1, .h2, .h3, .h4, .h5, .h6 {
     color: #002d9c !important;
-    font-weight: 600 !important;
+    font-weight: 400 !important;
 }
 
-:global([v0plex-theme="g100"]) .h1,
+:global([v0plex-theme="g100"]) .h1 {
+    color: #a6c8ff !important;
+    font-weight: 400 !important;
+}
+
 :global([v0plex-theme="g100"]) .h2,
 :global([v0plex-theme="g100"]) .h3,
 :global([v0plex-theme="g100"]) .h4,
 :global([v0plex-theme="g100"]) .h5,
 :global([v0plex-theme="g100"]) .h6 {
-    color: #a6c8ff !important;
-    font-weight: 600 !important;
+    color: #c6c6c6 !important;
+    font-weight: 400 !important;
 }

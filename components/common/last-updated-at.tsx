@@ -4,16 +4,16 @@ import {CalendarAdd, UpdateNow, Email, Link} from "@carbon/icons-react"
 import {useLanguage} from "./language-provider"
 import styles from "./last-updated-at.module.css"
 
-interface PageDatesProps {
-    publishedAt: string
-    updatedAt: string
-    author?: string
-}
-
 interface AuthorInfo {
     name: string
     email?: string
     url?: string
+}
+
+interface PageDatesProps {
+    publishedAt: string
+    updatedAt: string
+    author?: string | AuthorInfo[]
 }
 
 function getInitials(name: string): string {
@@ -79,9 +79,12 @@ function IconButton({href, icon: Icon, title}: {href: string; icon: typeof Email
 
 export default function PageDates({publishedAt, updatedAt, author}: PageDatesProps) {
     const {strings} = useLanguage()
-    const maintainers: AuthorInfo[] = author
-        ? author.split("|").map(a => a.trim()).filter(Boolean).map(parseAuthor)
-        : []
+    const maintainers: AuthorInfo[] = (() => {
+        if (!author) return []
+        if (Array.isArray(author)) return author
+        // Backward compatibility: parse string format "Name->email | Name2"
+        return author.split("|").map(a => a.trim()).filter(Boolean).map(parseAuthor)
+    })()
 
     return (
         <div className={styles.metadataContainer}>

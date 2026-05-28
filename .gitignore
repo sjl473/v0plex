@@ -11,6 +11,14 @@ public/vmdimage/
 public/vmdjson/
 gh-page-output/
 
+# --- frontpage generated outputs ---
+frontpage/dist/
+frontpage/.next/
+frontpage/src/data/articles.json
+frontpage/src/data/categories.json
+frontpage/src/data/category-names.json
+frontpage/src/data/tags.json
+
 # --- OS / editor ---
 .DS_Store
 .idea/
@@ -35,5 +43,5 @@ coverage/
 *.temp
 .cache/
 
+# Local dev content
 dev/
-scripts/deploy-to-gh-pages.sh
