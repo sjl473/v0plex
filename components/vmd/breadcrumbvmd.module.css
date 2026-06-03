@@ -1,75 +1,90 @@
 .breadcrumbWrapper {
     margin: 0 0 0.5rem 0;
     padding: 0;
+    display: flex;
+    align-items: center;
 }
 
 .breadcrumb,
 .breadcrumb :global(.cds--breadcrumb),
 .breadcrumb :global(.cds--breadcrumb--no-trailing-slash) {
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
     font-weight: 400;
-    line-height: 1.42857;
-    letter-spacing: 0.32px;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
     padding-left: 0 !important;
     margin-left: 0 !important;
     list-style: none !important;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
 }
 
 .breadcrumb :global(.cds--breadcrumb-item) {
-    margin-right: 0.25rem;
+    display: inline-flex;
+    align-items: center;
+    margin-right: 0.5rem;
     padding-left: 0 !important;
     margin-left: 0 !important;
 }
 
 .breadcrumb :global(.cds--breadcrumb-item::after) {
-    margin-left: 0.25rem;
-    font-size: 0.75rem;
+    content: "/";
+    margin-left: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    opacity: 1;
+}
+
+/* Light theme separator */
+.breadcrumb :global(.cds--breadcrumb-item::after) {
+    color: #8d8d8d !important;
+}
+
+/* Dark theme separator */
+:global([v0plex-theme="g100"]) .breadcrumb :global(.cds--breadcrumb-item::after) {
+    color: #a8a8a8 !important;
 }
 
 .breadcrumb :global(.cds--link) {
-    font-size: 0.75rem;
-    font-weight: 400;
+    font-size: 0.8125rem;
+    font-weight: 500;
     text-decoration: none;
-    cursor: default;
-    pointer-events: none;
+    transition: color 0.2s ease;
 }
 
-/* ================================================================
-   IBM Carbon Design Breadcrumb — Blue Link Style
-   ================================================================ */
-
-/* Light theme (White / Gray 10) --------------------------------- */
-/* Clickable breadcrumb items → IBM Blue */
+/* Light theme */
 .breadcrumb :global(.cds--breadcrumb-item) :global(.cds--link) {
-    color: #0f62fe !important;
+    color: var(--v0plex-text-secondary) !important;
 }
 
-/* Current (last) item → same blue as links (uniform color) */
+.breadcrumb :global(.cds--breadcrumb-item) :global(.cds--link):hover {
+    color: var(--v0plex-link-primary) !important;
+    text-decoration: underline;
+}
+
 .breadcrumb :global(.cds--breadcrumb-item--current),
 .breadcrumb :global(.cds--breadcrumb-item--current) :global(.cds--link),
 .breadcrumb :global([aria-current=page]) {
-    color: #0f62fe !important;
+    color: var(--v0plex-text-primary) !important;
+    font-weight: 600 !important;
 }
 
-/* Separator → secondary gray */
 .breadcrumb :global(.cds--breadcrumb-item::after) {
-    color: #525252 !important;
+    color: #8d8d8d !important;
 }
 
-/* Dark theme (Gray 100) ----------------------------------------- */
-/* Clickable breadcrumb items → light IBM Blue */
+/* Dark theme */
 :global([v0plex-theme="g100"]) .breadcrumb :global(.cds--breadcrumb-item) :global(.cds--link) {
-    color: #78a9ff !important;
+    color: var(--v0plex-text-secondary) !important;
 }
 
-/* Current (last) item → same light-blue as links (uniform color) */
+:global([v0plex-theme="g100"]) .breadcrumb :global(.cds--breadcrumb-item) :global(.cds--link):hover {
+    color: var(--v0plex-link-primary) !important;
+}
+
 :global([v0plex-theme="g100"]) .breadcrumb :global(.cds--breadcrumb-item--current),
 :global([v0plex-theme="g100"]) .breadcrumb :global(.cds--breadcrumb-item--current) :global(.cds--link),
 :global([v0plex-theme="g100"]) .breadcrumb :global([aria-current=page]) {
-    color: #78a9ff !important;
-}
-
-/* Separator → secondary gray */
-:global([v0plex-theme="g100"]) .breadcrumb :global(.cds--breadcrumb-item::after) {
-    color: #c6c6c6 !important;
+    color: var(--v0plex-text-primary) !important;
 }

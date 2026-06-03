@@ -418,6 +418,7 @@ export interface I18nStrings {
     clearSearch: string;
     allPosts: string;
     catalog: string;
+    index: string;
   };
   header: {
     siteTitle: string;
@@ -494,6 +495,7 @@ export const EN_STRINGS: I18nStrings = {
     clearSearch: 'Clear search',
     allPosts: 'All Posts',
     catalog: 'Catalog',
+    index: 'Index',
   },
   header: {
     siteTitle: 'v0plex',
@@ -570,6 +572,7 @@ export const ZH_STRINGS: I18nStrings = {
     clearSearch: '清除搜索',
     allPosts: '所有文章',
     catalog: '目录',
+    index: '首页',
   },
   header: {
     siteTitle: 'v0plex',
@@ -646,6 +649,7 @@ export const ES_STRINGS: I18nStrings = {
     clearSearch: 'Limpiar búsqueda',
     allPosts: 'Todas las publicaciones',
     catalog: 'Catálogo',
+    index: 'Inicio',
   },
   header: {
     siteTitle: 'v0plex',
@@ -722,6 +726,7 @@ export const FR_STRINGS: I18nStrings = {
     clearSearch: 'Effacer la recherche',
     allPosts: 'Tous les articles',
     catalog: 'Catalogue',
+    index: 'Accueil',
   },
   header: {
     siteTitle: 'v0plex',
@@ -798,6 +803,7 @@ export const DE_STRINGS: I18nStrings = {
     clearSearch: 'Suche löschen',
     allPosts: 'Alle Beiträge',
     catalog: 'Katalog',
+    index: 'Startseite',
   },
   header: {
     siteTitle: 'v0plex',
@@ -874,6 +880,7 @@ export const JA_STRINGS: I18nStrings = {
     clearSearch: '検索をクリア',
     allPosts: 'すべての記事',
     catalog: 'カタログ',
+    index: 'ホーム',
   },
   header: {
     siteTitle: 'v0plex',
@@ -950,6 +957,7 @@ export const KO_STRINGS: I18nStrings = {
     clearSearch: '검색 지우기',
     allPosts: '모든 게시물',
     catalog: '목차',
+    index: '홈',
   },
   header: {
     siteTitle: 'v0plex',
@@ -1026,6 +1034,7 @@ export const RU_STRINGS: I18nStrings = {
     clearSearch: 'Очистить поиск',
     allPosts: 'Все записи',
     catalog: 'Каталог',
+    index: 'Главная',
   },
   header: {
     siteTitle: 'v0plex',
@@ -1102,6 +1111,7 @@ export const PT_STRINGS: I18nStrings = {
     clearSearch: 'Limpar pesquisa',
     allPosts: 'Todas as publicações',
     catalog: 'Catálogo',
+    index: 'Início',
   },
   header: {
     siteTitle: 'v0plex',

@@ -250,36 +250,36 @@ body[data-theme="white"] .v0plex-filter-select .cds--checkbox:checked + .cds--ch
 /* 1) Tags / Pills — FilterBar & ArticleList unified */
 body[data-theme="g100"] .v0plex-filter-select .cds--tag--filter,
 body[data-theme="g100"] .v0plex-article-list .cds--tag--cool-gray {
-  background-color: #c6c6c6 !important; /* Gray 30 — IBM light gray */
-  color: #161616 !important;            /* Gray 100 */
+  background-color: #525252 !important; /* Gray 70 — Carbon dark interactive tag bg */
+  color: #f4f4f4 !important;            /* Gray 10 — Carbon dark interactive tag text */
   border-radius: 0.75rem !important;
 }
 body[data-theme="g100"] .v0plex-filter-select .cds--tag--filter .cds--tag__label,
 body[data-theme="g100"] .v0plex-article-list .cds--tag--cool-gray .cds--tag__label {
-  color: #161616 !important;
+  color: #f4f4f4 !important;
 }
 body[data-theme="g100"] .v0plex-filter-select .cds--tag--filter svg,
 body[data-theme="g100"] .v0plex-article-list .cds--tag--cool-gray svg {
-  fill: #161616 !important;
+  fill: #f4f4f4 !important;
 }
 body[data-theme="g100"] .v0plex-filter-select .cds--tag--filter:hover,
 body[data-theme="g100"] .v0plex-article-list .cds--tag--cool-gray:hover {
-  background-color: #a8a8a8 !important; /* Gray 40 */
+  background-color: #636363 !important; /* Gray 60 — hover state */
 }
 
 /* 2) Buttons (Select All / Deselect All) */
 body[data-theme="g100"] .v0plex-filter-btn.cds--btn--primary {
-  background-color: #c6c6c6 !important; /* Gray 30 — IBM light gray */
-  border-color: #c6c6c6 !important;
-  color: #161616 !important;            /* Gray 100 */
+  background-color: #0f62fe !important; /* IBM Blue 60 */
+  border-color: #0f62fe !important;
+  color: #ffffff !important;            /* White */
 }
 body[data-theme="g100"] .v0plex-filter-btn.cds--btn--primary:hover {
-  background-color: #a8a8a8 !important; /* Gray 40 */
-  border-color: #a8a8a8 !important;
+  background-color: #0353e9 !important; /* IBM Blue 70 */
+  border-color: #0353e9 !important;
 }
 body[data-theme="g100"] .v0plex-filter-btn.cds--btn--primary:focus {
-  border-color: #c6c6c6 !important;
-  box-shadow: inset 0 0 0 1px #161616, inset 0 0 0 2px #c6c6c6 !important;
+  border-color: #0f62fe !important;
+  box-shadow: inset 0 0 0 1px #ffffff, inset 0 0 0 2px #0f62fe !important;
 }
 body[data-theme="g100"] .v0plex-filter-btn.cds--btn--primary:disabled,
 body[data-theme="g100"] .v0plex-filter-btn.cds--btn--primary:disabled:hover {
@@ -291,10 +291,10 @@ body[data-theme="g100"] .v0plex-filter-btn.cds--btn--primary:disabled:hover {
 /* 3) FilterableMultiSelect dropdown checkboxes */
 body[data-theme="g100"] .v0plex-filter-select .cds--checkbox:checked + .cds--checkbox-label::before,
 body[data-theme="g100"] .v0plex-filter-select .cds--checkbox-label[data-contained-checkbox-state="true"]::before {
-  background-color: #c6c6c6 !important;
-  border-color: #c6c6c6 !important;
+  background-color: #0f62fe !important;
+  border-color: #0f62fe !important;
 }
 body[data-theme="g100"] .v0plex-filter-select .cds--checkbox:checked + .cds--checkbox-label::after {
-  border-bottom-color: #161616 !important;
-  border-left-color: #161616 !important;
+  border-bottom-color: #ffffff !important;
+  border-left-color: #ffffff !important;
 }

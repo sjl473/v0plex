@@ -210,7 +210,9 @@ export default function Sidebar({isMobileOpen, onCloseMobile, width, onResize}: 
     };
     collectPaths(navStructure);
 
-    // Determine current category from the active page in navStructure
+    // Determine current category from the active page in navStructure.
+    // For index pages (pathname === '/'), fall back to any page's category
+    // in navStructure so search scope remains correct in category mode.
     const currentCategory = (() => {
         const findCategory = (nodes: NavItem[]): string | undefined => {
             for (const node of nodes) {
@@ -224,7 +226,23 @@ export default function Sidebar({isMobileOpen, onCloseMobile, width, onResize}: 
             }
             return undefined;
         };
-        return findCategory(navStructure) || '';
+        const cat = findCategory(navStructure);
+        if (cat !== undefined) return cat;
+
+        // Fallback for index page: infer from the first page node in navStructure
+        const findAnyPageCategory = (nodes: NavItem[]): string | undefined => {
+            for (const node of nodes) {
+                if (node.type === 'page' && node.category) {
+                    return node.category;
+                }
+                if (node.children) {
+                    const childCat = findAnyPageCategory(node.children);
+                    if (childCat !== undefined) return childCat;
+                }
+            }
+            return undefined;
+        };
+        return findAnyPageCategory(navStructure) || '';
     })();
 
     // Search both lexeme words and page titles with TF-IDF scoring
@@ -503,6 +521,14 @@ export default function Sidebar({isMobileOpen, onCloseMobile, width, onResize}: 
                 <div className={styles.directoryStructure}>
                     <div className={styles.allArticlesHeader}>{strings.sidebar.allPosts || 'All Posts'}</div>
                     <div className={styles.directoryStructureContent}>
+                        <div
+                            className={`${styles.navItem} ${(pathname === '/' || (/^\/[^/]+\/\s*$/.test(pathname) && pathname.split('/').filter(Boolean).length === 1)) ? styles.active : ''}`}
+                            style={{paddingLeft: '0.3rem'}}
+                        >
+                            <Link href="/" className={styles.navItemLink} onClick={onCloseMobile}>
+                                <span className={styles.navItemText}>{strings.sidebar.index}</span>
+                            </Link>
+                        </div>
                         {navStructure.map((item) => renderNavItem(item))}
                     </div>
                 </div>

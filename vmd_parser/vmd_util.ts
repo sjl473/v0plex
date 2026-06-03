@@ -1503,21 +1503,17 @@ export class VmdUtil {
     const headerMeta = headerParts.join('\n');
 
     // Build card content: breadcrumb + tags + page dates (H1 stays outside)
-    const cardParts: string[] = [];
-    if (breadcrumbComponent) cardParts.push(breadcrumbComponent);
-    if (tagComponent) cardParts.push(tagComponent);
-    cardParts.push(pageDatesComponent);
-    const cardInner = cardParts.join('\n');
+    const breadcrumbPart = breadcrumbComponent ? `<div className="v0plex-breadcrumb-section">${breadcrumbComponent}</div>` : '';
+    const metadataPart = `<div className="v0plex-article-meta">${tagComponent}${pageDatesComponent}</div>`;
 
-    const metaBlock = cardInner;
     let contentWithMeta: string;
     if (h1Regex.test(reactSafeHtml)) {
       contentWithMeta = reactSafeHtml.replace(
         h1Regex,
-        `$1\n${metaBlock}`
+        `${breadcrumbPart}\n$1\n${metadataPart}`
       );
     } else {
-      contentWithMeta = metaBlock + '\n' + reactSafeHtml;
+      contentWithMeta = breadcrumbPart + '\n' + metadataPart + '\n' + reactSafeHtml;
     }
 
     return `"use client"\n\nimport React, { useEffect } from 'react';\nimport {\n  H1vmd, H2vmd, H3vmd, H4vmd, H5vmd, H6vmd,\n  Pvmd,\n  Boldvmd, Italicvmd, Bolditvmd, Strikevmd, Brvmd,\n  Ulvmd, Livmd,\n  Avmd, Imgvmd, Smallimgvmd,\n  Inlinecodevmd, Blockcodevmd,\n  Inlinemathvmd, Blockmathvmd,\n  Blockquotevmd,\n  Infovmd, Warningvmd, Successvmd, Titlevmd, Contentvmd,\n  Postvmd, Lftvmd, Rtvmd,\n  Olvmd,\n  Tablevmd, Tableheadvmd, Tablebodyvmd, Tablerowvmd, Tablecellvmd,\n  Tablegridvmd, Tablegridheadvmd, Tablegridbodyvmd, Tablegridrowvmd, Tablegridcellvmd,\n  Breadcrumbvmd,\n  Tagvmd,\n\n} from '${BUILD_CONFIG.COMPONENT_IMPORT_PATH}';\nimport { VmdThemeProvider } from '@/components/vmd/vmd-theme-context';\nimport PageDates from '@/components/common/last-updated-at';\nimport EditThisPage from '@/components/common/edit-this-page';\nimport { SITE_TITLE_BASE } from '@/config/site.config';\n\nexport default function GeneratedPage() {${titleScript}\n  return (\n    <VmdThemeProvider>\n      <div className="v0plex-content" style={{ display: 'flex', flexDirection: 'column', minHeight: '100%' }}>\n        <div className="page-typography-content" style={{ flex: 1 }}>\n${contentWithMeta}\n        </div>\n        <div style={{ marginTop: 'auto', paddingTop: '0.5rem' }}>\n          <EditThisPage />\n        </div>\n      </div>\n    </VmdThemeProvider>\n  );\n}\n`;

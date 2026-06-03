@@ -1,6 +1,7 @@
 "use client"
 
 import React from 'react';
+import { Tag } from '@carbon/icons-react';
 import { useLanguage } from '@/components/common/language-provider';
 import { getStrings } from '@/config/site.config';
 import type { Locale } from '@/config/site.config';
@@ -17,22 +18,15 @@ export function Tagvmd({ tags, locale }: TagvmdProps) {
     const { locale: contextLocale } = useLanguage();
     const effectiveLocale = locale || contextLocale;
     const strings = getStrings(effectiveLocale);
-    const label = strings.tagsLabel || 'Tags: ';
+    const label = strings.tagsLabel || 'Tags';
 
     return (
-        <div className={styles.tagWrapper}>
+        <div className={styles.tagLine}>
+            <span className={styles.tagIcon}>
+                <Tag size={10} />
+            </span>
             <span className={styles.tagLabel}>{label}</span>
-            {tags.map((tag, index) => (
-                <span
-                    key={index}
-                    className={styles.tag}
-                    role="button"
-                    aria-disabled="true"
-                    tabIndex={-1}
-                >
-                    {tag}
-                </span>
-            ))}
+            <span className={styles.tagValue}>{tags.join(', ')}</span>
         </div>
     );
 }
