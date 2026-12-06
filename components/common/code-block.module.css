@@ -1,0 +1,257 @@
+@media (max-width: 1024px) {
+    .syntaxHighlighter {
+        font-size: 0.75rem !important;
+        /* Ensure code block doesn't expand beyond container */
+        max-width: 100% !important;
+    }
+
+    .syntaxHighlighter pre {
+        white-space: pre !important;
+        /* Allow code block to scroll internally instead of expanding */
+        max-width: 100% !important;
+    }
+}
+
+.syntaxHighlighter {
+    margin: 0 !important;
+    padding: 1rem !important;
+    border-radius: 0 !important;
+    font-family: "IBM Plex Mono", monospace !important;
+    font-size: 0.875rem !important;
+    line-height: 1.5 !important;
+    border: none !important;
+    display: block !important;
+    overflow-x: auto !important;
+    white-space: pre !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: thin !important;
+}
+
+/* Custom scrollbar styles for code blocks - lighter colors for better visibility */
+.syntaxHighlighter::-webkit-scrollbar {
+    height: 8px;
+}
+
+.syntaxHighlighter::-webkit-scrollbar-track {
+    background: #262626;
+    border-radius: 4px;
+}
+
+.syntaxHighlighter::-webkit-scrollbar-thumb {
+    background: #8d8d8d;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.syntaxHighlighter::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Firefox scrollbar color */
+.syntaxHighlighter {
+    scrollbar-color: #8d8d8d #262626;
+}
+
+.syntaxHighlighter :global(.linenumber),
+.syntaxHighlighter :global(.react-syntax-highlighter-line-number) {
+    margin-right: 1rem !important;
+    min-width: 1.75rem !important;
+    text-align: right !important;
+    color: #6c6c6c !important;
+    opacity: 0.8 !important;
+    white-space: nowrap !important;
+}
+
+.syntaxHighlighter code,
+.syntaxHighlighter pre {
+    font-family: "IBM Plex Mono", monospace !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-style: normal !important;
+    white-space: pre !important;
+    word-break: keep-all !important;
+    word-wrap: normal !important;
+}
+
+
+.codeBlockContainer {
+    width: 100%;
+    margin: 1rem 0;
+    position: relative;
+    padding: 0;
+    font-size: 0;
+    line-height: 0;
+}
+
+@media (max-width: 1024px) {
+    .codeBlockContainer {
+        margin: 1rem 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .codeBlockContainer {
+        margin: 1rem 0;
+    }
+}
+
+.codeBlockWrapper {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0;
+    line-height: 0;
+}
+
+.codeBlockHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 1rem;
+    height: 2rem;
+    box-sizing: border-box;
+}
+
+.codeBlockLanguage {
+    font-size: 0.75rem;
+    font-weight: 400;
+    font-family: "IBM Plex Sans", sans-serif;
+    text-transform: capitalize;
+}
+
+.copyButton {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease;
+    width: 2rem;
+    height: 2rem;
+}
+
+
+.lightTheme .codeBlockWrapper {
+    background: #161616;
+}
+
+.lightTheme .codeBlockHeader {
+    background: #393939;
+    color: #f4f4f4;
+}
+
+.lightTheme .codeBlockLanguage {
+    color: #e0e0e0;
+}
+
+.lightTheme .copyButton {
+    color: #f4f4f4;
+}
+
+.lightTheme .copyButton:hover {
+    background-color: #4d4d4d;
+}
+
+.darkTheme .codeBlockWrapper {
+    background: #262626;
+}
+
+.darkTheme .codeBlockHeader {
+    background: #393939;
+    color: #f4f4f4;
+}
+
+.darkTheme .codeBlockLanguage {
+    color: #e0e0e0;
+}
+
+.darkTheme .copyButton {
+    color: #f4f4f4;
+}
+
+.darkTheme .copyButton:hover {
+    background-color: #353535;
+}
+
+.inlineCode {
+    padding: 0.1rem 0.25rem;
+    border-radius: 2px;
+    font-size: 0.75rem;
+    font-family: "IBM Plex Mono", monospace;
+    display: inline;
+    margin: 0;
+    line-height: inherit;
+    box-sizing: border-box;
+    vertical-align: baseline;
+}
+
+.lightTheme .inlineCode {
+    background: #f4f4f4;
+    color: #161616;
+}
+
+.darkTheme .inlineCode {
+    background: #262626;
+    color: #f4f4f4;
+}
+
+
+.syntaxHighlighter * {
+    font-style: normal !important;
+}
+
+
+.syntaxHighlighter pre {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-style: normal !important;
+}
+
+.syntaxHighlighter code,
+.syntaxHighlighter pre {
+    font-family: "IBM Plex Mono", monospace !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-style: normal !important;
+}
+
+.syntaxHighlighter [class*="line-numbers"] > span {
+    padding-left: 3.5rem !important;
+}
+
+.lightTheme .syntaxHighlighter {
+    background: #161616 !important;
+}
+
+.darkTheme .syntaxHighlighter {
+    background: #262626 !important;
+}
+
+.loadingContainer {
+    padding: 2rem;
+    text-align: center;
+    background: #21272a;
+    color: #c6c6c6;
+    font-family: "IBM Plex Mono", monospace;
+    font-style: normal;
+}
+
+.errorContainer {
+    padding: 0.5rem;
+    background: #500;
+    color: #f88;
+    border-radius: 3px;
+    font-family: "IBM Plex Mono", monospace;
+    font-style: normal;
+    font-size: 0.4375rem;
+}
+
+.filePath {
+    font-size: 0.4375rem;
+    opacity: 0.7;
+    margin-left: 0.3rem;
+    font-style: normal;
+}

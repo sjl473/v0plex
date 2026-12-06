@@ -1,0 +1,79 @@
+@layer reset, overrides;
+
+@layer reset {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--cds-background);
+    color: var(--cds-text-primary);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer overrides {
+  /* Remove sticky table header so it scrolls with content */
+  .cds--data-table thead,
+  .cds--data-table .cds--table-head {
+    position: static !important;
+  }
+
+  /* Prevent table header text wrapping */
+  .cds--data-table th,
+  .cds--table-header {
+    white-space: nowrap !important;
+  }
+
+  /* v0plex-article-section is queried cross-component by header.tsx */
+  .v0plex-article-section {
+    overflow-x: auto;
+  }
+
+  .v0plex-article-section .cds--data-table {
+    min-width: 720px;
+  }
+
+  /* Only customize scrollbars on larger screens. On phones, any
+     ::-webkit-scrollbar rule forces the "classic" scrollbar which
+     reserves an 8px gutter on the right (seen as a stray gap + the
+     thumb as a vertical line). Keeping phones on the native overlay
+     scrollbar makes the layout symmetrical again. */
+  @media (min-width: 42rem) {
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--cds-border-subtle-01);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--cds-border-strong-01);
+    }
+  }
+}
+
+/* ===== Page background (html/body) — OUTSIDE @layer =====
+   Carbon only defines --cds-background on the .cds--<theme> wrapper
+   (a child of body), so var(--cds-background) on html/body resolves
+   to nothing and falls back to #ffffff. That leaves a white scrollbar
+   gutter on the right and white overscroll at the bottom in dark mode.
+   Set the background explicitly per theme via data-theme (written on
+   both <html> and <body> by ThemeProvider), unlayered so it beats
+   Carbon's unlayered body rule. color-scheme themes native scrollbars
+   and the overscroll rubber-band to match. */
+html,
+body {
+  background-color: #ffffff;
+  color-scheme: light;
+}
+html[data-theme="g100"],
+body[data-theme="g100"] {
+  background-color: #161616;
+  color-scheme: dark;
+}

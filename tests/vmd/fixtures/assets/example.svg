@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">VMD syntax fixture image</title>
+  <desc id="desc">A simple placeholder used by the complete VMD syntax example.</desc>
+  <rect width="640" height="360" rx="24" fill="#edf5ff"/>
+  <rect x="32" y="32" width="576" height="296" rx="16" fill="#0f62fe"/>
+  <text x="320" y="174" text-anchor="middle" font-family="sans-serif" font-size="48" fill="#ffffff">VMD</text>
+  <text x="320" y="224" text-anchor="middle" font-family="sans-serif" font-size="22" fill="#d0e2ff">syntax fixture</text>
+</svg>

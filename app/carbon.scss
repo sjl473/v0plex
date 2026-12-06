@@ -1,0 +1,5 @@
+// Carbon's precompiled CSS loads IBM Plex from Akamai. Compile the same
+// styles without font faces; app/layout.tsx supplies the local Plex bundle.
+@use "@carbon/styles" with (
+  $css--font-face: false
+);

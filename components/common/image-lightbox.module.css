@@ -1,0 +1,162 @@
+.modalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    height: -webkit-fill-available;
+    height: 100dvh;
+    background-color: #161616;
+    z-index: 9000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.15s ease-out;
+    touch-action: none;
+    overscroll-behavior: none;
+}
+
+.modalContent {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 6rem;
+    box-sizing: border-box;
+    overflow: hidden;
+    touch-action: none;
+    overscroll-behavior: none;
+}
+
+.modalImage {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    user-select: none;
+}
+
+.modalToolbar {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    z-index: 9100;
+}
+
+.navArrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(22, 22, 22, 0.5);
+    color: #ffffff;
+    cursor: pointer;
+    z-index: 9050;
+    transition: background-color 0.15s ease, opacity 0.15s ease;
+    opacity: 0.7;
+}
+
+.navArrow:hover {
+    background-color: rgba(22, 22, 22, 0.8);
+    opacity: 1;
+}
+
+.navArrow:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+}
+
+.navArrowLeft {
+    left: 1rem;
+}
+
+.navArrowRight {
+    right: 1rem;
+}
+
+.modalToolbarBtn {
+    width: 3rem !important;
+    height: 3rem !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.modalToolbarBtn svg {
+    color: var(--vmd-icon-inverse, #e0e0e0) !important;
+    fill: var(--vmd-icon-inverse, #e0e0e0) !important;
+}
+
+.modalToolbarBtn:hover {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.modalCloseBtn,
+.modalCloseBtn svg {
+    color: var(--vmd-icon-inverse, #e0e0e0) !important;
+    fill: var(--vmd-icon-inverse, #e0e0e0) !important;
+    background-color: transparent !important;
+    transition: background-color 0.15s ease, transform 0.15s ease !important;
+}
+
+.modalCloseBtn:hover {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.modalCaption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 1rem 1.5rem;
+    background-color: rgba(22, 22, 22, 0.9);
+    color: #ffffff;
+    text-align: left;
+    z-index: 9200;
+    box-sizing: border-box;
+}
+
+.modalCaptionText {
+    color: #fff;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .modalToolbar {
+        right: 0;
+        top: 0;
+        width: 100%;
+        justify-content: flex-end;
+        background-color: rgba(22, 22, 22, 0.9);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .modalToolbarBtn {
+        width: 2.5rem !important;
+        height: 2.5rem !important;
+    }
+
+    .modalContent {
+        padding: 3.5rem 1rem 3.5rem 1rem;
+    }
+}

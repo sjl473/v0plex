@@ -1,0 +1,31 @@
+.editThisPageLink {
+    display: block;
+    text-align: left;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    padding: 0;
+    font-size: 0.8125rem;
+    font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+.editThisPageLink a {
+    color: var(--v0plex-link-primary);
+    text-decoration: underline;
+    text-underline-offset: 0.125em;
+    transition: color 0.11s;
+}
+
+.editThisPageLink a:hover {
+    color: var(--v0plex-link-primary-hover);
+}
+
+.returnIcon {
+    margin-left: 0.25em;
+    text-decoration: inherit;
+}
+
+@media (max-width: 768px) {
+    .editThisPageLink {
+        margin-bottom: 0.5rem;
+    }
+}

@@ -1,0 +1,60 @@
+# Local environment (only the documented template is tracked)
+.env
+.env.*
+!.env.example
+
+# Dependencies and package-manager state
+node_modules/
+.pnpm-store/
+.pnpm-local/
+.npmrc
+fake-vscode-offline-nm.tar.gz
+
+# Next.js, TypeScript, and exported-site output
+.next/
+dist/
+out/
+gh-page-output/
+next-env.d.ts
+*.tsbuildinfo
+
+# Generated VMD pages, assets, and IR intermediates
+app/page/
+app/page.tsx
+public/vmdcode/
+public/vmdimage/
+public/vmdjson/
+.vmd-ir/
+.vmd-cache/
+*.ir
+*.ir.json
+*.vmd.json
+
+# Frontpage data regenerated on every build
+frontpage/src/data/*.json
+
+# Synchronized content and download-generation artifacts
+dev/
+.cache/
+.venv-pandoc/
+tools/
+pandoc-*.pkg
+
+# Tests, logs, and temporary files
+coverage/
+.nyc_output/
+*.log
+*.tmp
+*.temp
+*.bak
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# OS, editor, and agent state
+.DS_Store
+.idea/
+.vscode/
+.kilo/
+.playwright-mcp/

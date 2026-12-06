@@ -1,0 +1,47 @@
+# v0plex .dockerignore - 减少构建上下文体积
+# Dockerfile 只 COPY docker/ scripts/，其余全部排除
+
+# --- 依赖与构建产物 ---
+node_modules/
+.next/
+frontpage/node_modules/
+frontpage/.next/
+frontpage/dist/
+
+# --- v0plex 运行时生成的目录 ---
+dev/
+gh-page-output/
+.vmd-ir/
+.vmd-cache/
+.venv-pandoc/
+tools/
+.cache/
+output/
+
+# --- 生成的页面与资源 ---
+app/page/
+app/page.tsx
+public/vmdcode/
+public/vmdimage/
+public/vmdjson/
+
+# --- frontpage 生成数据 ---
+frontpage/src/data/articles.json
+frontpage/src/data/categories.json
+frontpage/src/data/category-names.json
+frontpage/src/data/tags.json
+frontpage/src/data/site-config.json
+
+# --- 杂项 ---
+.DS_Store
+**/.git
+*.log
+*.tsbuildinfo
+*.tmp
+*.temp
+*.ir
+*.ir.json
+*.vmd.json
+.env
+.env.*
+!.env.example

@@ -1,0 +1,48 @@
+@layer overrides {
+  .articleList {
+    display: flex;
+    gap: 0.25rem;
+    flex-wrap: nowrap;
+  }
+
+  .pagination {
+    margin-top: 1rem;
+  }
+}
+
+/* ---------------------------------------------------------------
+   Unified color overrides — OUTSIDE any @layer so they win over
+   Carbon's @layer styles.  Using !important guarantees victory.
+   --------------------------------------------------------------- */
+
+/* ===== Light Theme (IBM Carbon Blue) ===== */
+body[data-theme="white"] .articleList :global(.cds--tag--cool-gray) {
+  background-color: #d0e2ff !important; /* Blue 20 */
+  color: #0043ce !important;            /* Blue 70 */
+  border-radius: 0.75rem !important;
+}
+body[data-theme="white"] .articleList :global(.cds--tag--cool-gray .cds--tag__label) {
+  color: #0043ce !important;
+}
+body[data-theme="white"] .articleList :global(.cds--tag--cool-gray svg) {
+  fill: #0043ce !important;
+}
+body[data-theme="white"] .articleList :global(.cds--tag--cool-gray:hover) {
+  background-color: #b8d3ff !important; /* Blue 30 */
+}
+
+/* ===== Dark Theme (IBM Carbon Gray) ===== */
+body[data-theme="g100"] .articleList :global(.cds--tag--cool-gray) {
+  background-color: #525252 !important; /* Gray 70 — Carbon dark interactive tag bg */
+  color: #f4f4f4 !important;            /* Gray 10 — Carbon dark interactive tag text */
+  border-radius: 0.75rem !important;
+}
+body[data-theme="g100"] .articleList :global(.cds--tag--cool-gray .cds--tag__label) {
+  color: #f4f4f4 !important;
+}
+body[data-theme="g100"] .articleList :global(.cds--tag--cool-gray svg) {
+  fill: #f4f4f4 !important;
+}
+body[data-theme="g100"] .articleList :global(.cds--tag--cool-gray:hover) {
+  background-color: #636363 !important; /* Gray 60 — hover state */
+}

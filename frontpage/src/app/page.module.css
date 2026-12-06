@@ -1,0 +1,11 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--cds-background);
+}
+
+.pageMain {
+  flex: 1;
+  padding: 4.5rem 0 3rem;
+}

@@ -1,0 +1,148 @@
+.container {
+    display: grid;
+    grid-template-columns: 4fr 1fr;
+    gap: 2rem;
+    width: 100%;
+    margin: 2.5rem 0;
+    align-items: start;
+    border-bottom: 1px solid var(--v0plex-border-subtle, #e0e0e0);
+    padding-bottom: 2.5rem;
+}
+
+.leftColumn {
+    min-width: 0;
+}
+
+.rightColumn {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.imageCounter {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background-color: var(--vmd-counter-bg, rgba(22, 22, 22, 0.8));
+    color: var(--vmd-counter-text, #ffffff);
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 400;
+    z-index: 15;
+    pointer-events: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Image Wrapper - Theme aware background using Carbon Design System */
+.imageWrapper {
+    position: relative;
+    width: 100%;
+    min-height: 150px;
+    background-color: var(--v0plex-background-hover, #f4f4f4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: background-color 0.15s ease;
+    border: 1px solid var(--v0plex-border-subtle, #e0e0e0);
+}
+
+.activeImage {
+    max-width: 100%;
+    max-height: 300px;
+    width: auto;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    cursor: pointer;
+}
+
+/* Navigation Arrows - IBM Carbon Design System */
+.navArrow {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    cursor: pointer;
+    z-index: 10;
+    opacity: 0;
+    transition: opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    background-color: var(--vmd-nav-bg, rgba(22, 22, 22, 0.5));
+    color: #ffffff;
+}
+
+.imageWrapper:hover .navArrow {
+    opacity: 1;
+}
+
+.navArrow:hover {
+    background-color: var(--vmd-nav-hover-bg, rgba(22, 22, 22, 0.8));
+    color: #ffffff;
+}
+
+/* Left arrow */
+.navArrowLeft {
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Right arrow */
+.navArrowRight {
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Up arrow */
+.navArrowUp {
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+}
+
+/* Down arrow */
+.navArrowDown {
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+}
+
+
+.caption {
+    margin-top: 0.5rem;
+    padding: 0.5rem 0;
+}
+
+.caption p {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 0.75rem !important;
+    line-height: 1.4;
+    color: var(--v0plex-text-secondary, #525252);
+    margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        margin: 1.5rem 0;
+        padding-bottom: 1.5rem;
+    }
+
+    .activeImage {
+        max-height: 400px;
+    }
+
+    .navArrow {
+        opacity: 0.7;
+        width: 2rem;
+        height: 2rem;
+    }
+}

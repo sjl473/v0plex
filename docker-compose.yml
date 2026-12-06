@@ -1,0 +1,50 @@
+# docker-compose.yml - v0plex build environment
+#
+# Based on docker/Dockerfile (Alpine edge + pandoc + typst + chromium + CJK fonts).
+# v0plex source is mounted as a volume for compilation.
+#
+# Content source mode is controlled by USE_LOCAL_GIT in .env:
+#   USE_LOCAL_GIT=false + GIT_REPO_URL=remote URL  -> git clone inside container (no bind mount)
+#   USE_LOCAL_GIT=true  + LOCAL_GIT_PATH=host path  -> bind mount local git repo
+#
+# All environment variables are read from .env — no defaults here.
+#
+# Usage (run from v0plex project root):
+#   sh docker/1-setup.sh       # build image + start container + install deps (stays running)
+#   sh docker/2-build.sh       # run pnpm run build inside the container
+#   sh docker/3-run.sh         # serve static site (http://localhost:3000)
+
+services:
+  v0plex:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: v0plex-builder:latest
+    container_name: v0plex-builder
+
+    # ---- volumes ----
+    volumes:
+      # 1. v0plex source (bind mount, host can see build output in real time)
+      - .:/v0plex
+
+      # 2. Local git content repo (only mounted when USE_LOCAL_GIT=true)
+      #    LOCAL_GIT_PATH = host path, LOCAL_GIT_MOUNT_TARGET = container path
+      #    Read by LOCAL_GIT_CONFIG.PATH in config/content-source.server.ts
+      - ${LOCAL_GIT_PATH}:${LOCAL_GIT_MOUNT_TARGET}:ro
+
+    # ---- runtime config ----
+    # command = sleep infinity: container stays running, does not auto-build.
+    # Build is triggered by docker/2-build.sh via docker exec.
+    working_dir: /v0plex
+    entrypoint: []
+    command: ["sleep", "infinity"]
+    ports:
+      - "3000:3000"
+    environment:
+      - CHROME_BIN=${CHROME_BIN}
+      - PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=${PUPPETEER_SKIP_CHROMIUM_DOWNLOAD}
+      - PORT=${PORT}
+      - USE_LOCAL_GIT=${USE_LOCAL_GIT}
+      - GIT_REPO_URL=${GIT_REPO_URL}
+      - GIT_BRANCH=${GIT_BRANCH}
+      - LOCAL_GIT_MOUNT_TARGET=${LOCAL_GIT_MOUNT_TARGET}

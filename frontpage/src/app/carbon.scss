@@ -1,0 +1,5 @@
+// Keep Carbon styling while excluding its Akamai-hosted font faces.
+// The layout imports @ibm/plex separately so all fonts are bundled locally.
+@use "@carbon/styles" with (
+  $css--font-face: false
+);

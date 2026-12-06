@@ -1,0 +1,54 @@
+.metadataContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    margin: 0;
+    padding: 0;
+}
+
+:global(.page-typography-content) .metaLine {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 0.8125rem !important;
+    line-height: 1.6 !important;
+    font-family: "IBM Plex Mono", "Menlo", "Courier New", monospace !important;
+    color: var(--v0plex-text-primary) !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+.icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+    color: var(--v0plex-text-secondary);
+    margin-right: 0.25rem;
+}
+
+.icon svg {
+    width: 10px !important;
+    height: 10px !important;
+    min-width: 10px;
+    min-height: 10px;
+    max-width: 10px;
+    max-height: 10px;
+}
+
+:global(.page-typography-content) .label {
+    font-size: 0.6875rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    color: var(--v0plex-text-secondary) !important;
+    margin-right: 0.375rem !important;
+}
+
+:global(.page-typography-content) .value {
+    font-size: 0.8125rem !important;
+    line-height: 1.6 !important;
+    font-family: "IBM Plex Mono", "Menlo", "Courier New", monospace !important;
+    color: var(--v0plex-text-primary) !important;
+}

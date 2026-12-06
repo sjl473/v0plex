@@ -1,0 +1,14 @@
+/* ---------------------------------------------------------------
+   Announcement — OUTSIDE any @layer.
+   Carbon's reset (ol { padding:0 }) is unlayered, so a layered rule
+   could never override it. Keeping this unlayered (and !important as a
+   belt-and-suspenders) lets the ol indent so its ::before numbers land
+   on the same left edge as the description paragraph above.
+   --------------------------------------------------------------- */
+.intro {
+  margin: 0 0 0.75rem;
+}
+
+.list {
+  padding-inline-start: 1.5rem !important;
+}

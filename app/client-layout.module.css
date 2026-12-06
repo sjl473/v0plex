@@ -1,0 +1,154 @@
+.container {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: var(--v0plex-background);
+    margin: 0;
+    padding: 0;
+    padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.layout {
+    display: flex;
+    flex: 1;
+    margin: 0;
+    padding: 0;
+    min-height: 0;
+    width: 100%;
+}
+
+.mainContent {
+    flex: 1;
+    background: var(--v0plex-background);
+    color: var(--v0plex-text-primary);
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 0;
+    padding-top: 0;
+    /* Force footer to bottom: ensure minimum height fills viewport minus header */
+    min-height: calc(100vh - 32px);
+    min-height: calc(100dvh - 32px - env(safe-area-inset-bottom, 0px));
+}
+
+.contentWrapper {
+    flex: 1;
+    max-width: 100%;
+    /* Hide overflow to prevent horizontal scroll */
+    overflow-x: hidden;
+    /* PC layout uses pc offset */
+    padding: 2rem 2rem 0 var(--content-left-offset-pc);
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 0;
+}
+
+/* Tablet layout: fluid width, no horizontal scroll */
+@media (max-width: 1024px) and (min-width: 601px) {
+    .contentWrapper {
+        /* Tablet layout uses tablet offset */
+        padding: 1.5rem 1.5rem 0 var(--content-left-offset-tablet);
+    }
+}
+
+.contentWrapper * {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Exception for table wrapper to allow horizontal scroll */
+.contentWrapper .table-responsive-wrapper,
+.contentWrapper .table-responsive-wrapper * {
+    max-width: none;
+}
+
+.contentWrapper p,
+.contentWrapper h1,
+.contentWrapper h2,
+.contentWrapper h3,
+.contentWrapper h4,
+.contentWrapper h5,
+.contentWrapper h6 {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+.contentWrapper table {
+    width: 100%;
+    max-width: 100%;
+    table-layout: fixed;
+}
+
+/* Exception for tables inside responsive wrapper */
+.contentWrapper .table-responsive-wrapper table {
+    width: auto;
+    max-width: none;
+    table-layout: auto;
+}
+
+.contentWrapper pre,
+.contentWrapper code {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+/* Tablet and iPad (601px–1024px): only left sidebar present */
+@media (max-width: 1024px) and (min-width: 601px) {
+    .mainContent {
+        margin-left: var(--sidebar-width) !important;
+        margin-right: 0 !important;
+        width: calc(100% - var(--sidebar-width)) !important;
+        max-width: calc(100% - var(--sidebar-width)) !important;
+        box-sizing: border-box;
+    }
+}
+
+/* PC (≥1025px): only the navigation sidebar is present */
+@media (min-width: 1025px) {
+    .mainContent {
+        margin-left: var(--sidebar-width) !important;
+        margin-right: 0 !important;
+        width: calc(100% - var(--sidebar-width)) !important;
+        max-width: calc(100% - var(--sidebar-width)) !important;
+        box-sizing: border-box;
+    }
+
+    .contentWrapper {
+        max-width: 100%; /* Default to full available width on PC */
+        margin-right: auto;
+    }
+}
+
+@media (min-width: 2500px) {
+    .contentWrapper {
+        max-width: 60%; /* Limit to 60% only for extreme zoom-out or ultra-wide screens */
+    }
+}
+
+@media (max-width: 600px) {
+    .mainContent {
+        margin-left: 0 !important;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .contentWrapper {
+        /* Mobile layout: match header padding */
+        padding: 1rem 1rem 0 var(--content-left-offset-mobile) !important;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+/* Lock body scroll when mobile sidebar is open */
+.lockScroll {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+}
