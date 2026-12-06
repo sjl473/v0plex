@@ -5,6 +5,8 @@ import {createContext, useContext, useEffect, useState} from "react"
 
 type Theme = "white" | "g100"
 
+const THEME_STORAGE_KEY = "v0plex-theme"
+
 interface ThemeContextType {
     theme: Theme
     toggleTheme: () => void
@@ -14,22 +16,16 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined)
 
 export function ThemeProvider({children}: { children: React.ReactNode }) {
-    const [theme, setTheme] = useState<Theme>("white")
+    const [theme, setTheme] = useState<Theme>("g100")
     const [mounted, setMounted] = useState(false)
 
     useEffect(() => {
         setMounted(true)
 
-
         try {
-            const savedTheme = localStorage.getItem("carbon-theme")
+            const savedTheme = localStorage.getItem(THEME_STORAGE_KEY) || localStorage.getItem("carbon-theme")
             if (savedTheme === "white" || savedTheme === "g100") {
                 setTheme(savedTheme)
-            } else {
-
-                if (window.matchMedia && window.matchMedia("(prefers-color-scheme: g100)").matches) {
-                    setTheme("g100")
-                }
             }
         } catch (error) {
         }
@@ -38,10 +34,9 @@ export function ThemeProvider({children}: { children: React.ReactNode }) {
     useEffect(() => {
         if (mounted) {
             try {
-
                 document.documentElement.setAttribute("v0plex-theme", theme)
                 document.body.setAttribute("v0plex-theme", theme)
-                localStorage.setItem("carbon-theme", theme)
+                localStorage.setItem(THEME_STORAGE_KEY, theme)
             } catch (error) {
             }
         }

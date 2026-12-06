@@ -21,8 +21,8 @@ export default function RootLayout({
                                    }: {
     children: React.ReactNode
 }) {
-    return (<html lang="en" suppressHydrationWarning>
-    <body>
+    return (<html lang="en" v0plex-theme="g100" suppressHydrationWarning>
+    <body v0plex-theme="g100">
     <ClientLayout>{children}</ClientLayout>
     </body>
     </html>)

@@ -24,6 +24,32 @@ interface ImageLightboxProps {
     onNavigate?: (index: number) => void;
 }
 
+interface Point {
+    x: number;
+    y: number;
+}
+
+interface PinchStart {
+    distance: number;
+    midpoint: Point;
+    zoom: number;
+    offset: Point;
+}
+
+const MIN_ZOOM = 1;
+const MAX_ZOOM = 4;
+
+function twoPointerGesture(points: Point[]) {
+    const [first, second] = points;
+    return {
+        distance: Math.max(1, Math.hypot(second.x - first.x, second.y - first.y)),
+        midpoint: {
+            x: (first.x + second.x) / 2,
+            y: (first.y + second.y) / 2,
+        },
+    };
+}
+
 function lockBodyScroll() {
     const scrollY = window.scrollY;
     document.body.style.position = 'fixed';
@@ -57,11 +83,14 @@ export default function ImageLightbox({
 }: ImageLightboxProps) {
     const { theme } = useTheme();
     const [mounted, setMounted] = useState(false);
-    const [zoom, setZoom] = useState(1);
-    const [offset, setOffset] = useState({ x: 0, y: 0 });
+    const [zoom, setZoom] = useState(MIN_ZOOM);
+    const [offset, setOffset] = useState<Point>({ x: 0, y: 0 });
     const [isDragging, setIsDragging] = useState(false);
-    const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
     const scrollYRef = useRef(0);
+    const pointersRef = useRef(new Map<number, Point>());
+    const dragStartRef = useRef<Point>({ x: 0, y: 0 });
+    const pinchStartRef = useRef<PinchStart | null>(null);
+    const offsetRef = useRef<Point>({ x: 0, y: 0 });
 
     const imageList = images ?? [{ src, alt, caption }];
     const hasMultiple = imageList.length > 1;
@@ -73,6 +102,19 @@ export default function ImageLightbox({
     const displayAlt = displayImage.alt;
     const displayCaption = displayImage.caption;
 
+    const updateOffset = useCallback((next: Point) => {
+        offsetRef.current = next;
+        setOffset(next);
+    }, []);
+
+    const resetZoom = useCallback(() => {
+        pointersRef.current.clear();
+        pinchStartRef.current = null;
+        setZoom(MIN_ZOOM);
+        updateOffset({ x: 0, y: 0 });
+        setIsDragging(false);
+    }, [updateOffset]);
+
     useEffect(() => {
         setMounted(true);
     }, []);
@@ -80,17 +122,9 @@ export default function ImageLightbox({
     useEffect(() => {
         if (!isOpen) return;
         scrollYRef.current = lockBodyScroll();
-        setZoom(1);
-        setOffset({ x: 0, y: 0 });
-        setIsDragging(false);
+        resetZoom();
         return () => unlockBodyScroll(scrollYRef.current);
-    }, [isOpen]);
-
-    const resetZoom = useCallback(() => {
-        setZoom(1);
-        setOffset({ x: 0, y: 0 });
-        setIsDragging(false);
-    }, []);
+    }, [isOpen, resetZoom]);
 
     const handlePrev = useCallback((e?: any) => {
         e?.stopPropagation?.();
@@ -125,45 +159,98 @@ export default function ImageLightbox({
 
     const handleZoomIn = useCallback((e?: any) => {
         e?.stopPropagation?.();
-        setZoom(prev => Math.min(prev + 0.5, 4));
+        setZoom(prev => Math.min(prev + 0.5, MAX_ZOOM));
     }, []);
 
     const handleZoomOut = useCallback((e?: any) => {
         e?.stopPropagation?.();
         setZoom(prev => {
-            const newZoom = Math.max(prev - 0.5, 1);
-            if (newZoom === 1) setOffset({ x: 0, y: 0 });
+            const newZoom = Math.max(prev - 0.5, MIN_ZOOM);
+            if (newZoom === MIN_ZOOM) updateOffset({ x: 0, y: 0 });
             return newZoom;
         });
-    }, []);
+    }, [updateOffset]);
 
     const handleResetZoom = useCallback((e?: any) => {
         e?.stopPropagation?.();
-        setZoom(1);
-        setOffset({ x: 0, y: 0 });
-    }, []);
+        resetZoom();
+    }, [resetZoom]);
 
-    const handleMouseDown = (e: React.MouseEvent) => {
-        if (zoom > 1) {
-            setIsDragging(true);
-            setDragStart({ x: e.clientX - offset.x, y: e.clientY - offset.y });
+    const handlePointerDown = (e: React.PointerEvent<HTMLImageElement>) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        e.preventDefault();
+        e.currentTarget.setPointerCapture(e.pointerId);
+        pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (pointersRef.current.size === 1) {
+            dragStartRef.current = {
+                x: e.clientX - offsetRef.current.x,
+                y: e.clientY - offsetRef.current.y,
+            };
+            setIsDragging(zoom > MIN_ZOOM);
+        } else if (pointersRef.current.size === 2) {
+            const gesture = twoPointerGesture([...pointersRef.current.values()]);
+            pinchStartRef.current = {
+                ...gesture,
+                zoom,
+                offset: offsetRef.current,
+            };
+            setIsDragging(false);
         }
     };
 
-    const handleMouseMove = (e: React.MouseEvent) => {
-        if (isDragging && zoom > 1) {
-            setOffset({
-                x: e.clientX - dragStart.x,
-                y: e.clientY - dragStart.y
+    const handlePointerMove = (e: React.PointerEvent<HTMLImageElement>) => {
+        if (!pointersRef.current.has(e.pointerId)) return;
+        e.preventDefault();
+        pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (pointersRef.current.size >= 2 && pinchStartRef.current) {
+            const gesture = twoPointerGesture([...pointersRef.current.values()]);
+            const pinch = pinchStartRef.current;
+            const nextZoom = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, pinch.zoom * gesture.distance / pinch.distance));
+            setZoom(nextZoom);
+            updateOffset(nextZoom === MIN_ZOOM ? { x: 0, y: 0 } : {
+                x: pinch.offset.x + gesture.midpoint.x - pinch.midpoint.x,
+                y: pinch.offset.y + gesture.midpoint.y - pinch.midpoint.y,
+            });
+            setIsDragging(false);
+            return;
+        }
+
+        if (pointersRef.current.size === 1 && isDragging && zoom > MIN_ZOOM) {
+            updateOffset({
+                x: e.clientX - dragStartRef.current.x,
+                y: e.clientY - dragStartRef.current.y,
             });
         }
     };
 
-    const handleMouseUp = () => {
-        setIsDragging(false);
+    const handlePointerEnd = (e: React.PointerEvent<HTMLImageElement>) => {
+        if (!pointersRef.current.has(e.pointerId)) return;
+        pointersRef.current.delete(e.pointerId);
+        if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+            e.currentTarget.releasePointerCapture(e.pointerId);
+        }
+
+        if (pointersRef.current.size === 0) {
+            pinchStartRef.current = null;
+            setIsDragging(false);
+            return;
+        }
+
+        if (pointersRef.current.size === 1) {
+            pinchStartRef.current = null;
+            const remaining = [...pointersRef.current.values()][0];
+            dragStartRef.current = {
+                x: remaining.x - offsetRef.current.x,
+                y: remaining.y - offsetRef.current.y,
+            };
+            setIsDragging(zoom > MIN_ZOOM);
+        }
     };
 
     const handleWheel = (e: React.WheelEvent) => {
+        e.preventDefault();
         if (e.deltaY < 0) {
             handleZoomIn();
         } else {
@@ -223,13 +310,13 @@ export default function ImageLightbox({
                     className={styles.modalImage}
                     style={{
                         transform: `translate(${offset.x}px, ${offset.y}px) scale(${zoom})`,
-                        cursor: zoom > 1 ? (isDragging ? 'grabbing' : 'grab') : 'default',
-                        transition: isDragging ? 'none' : 'transform 0.2s ease-out'
+                        cursor: zoom > MIN_ZOOM ? (isDragging ? 'grabbing' : 'grab') : 'default',
+                        transition: isDragging || pointersRef.current.size >= 2 ? 'none' : 'transform 0.2s ease-out'
                     }}
-                    onMouseDown={handleMouseDown}
-                    onMouseMove={handleMouseMove}
-                    onMouseUp={handleMouseUp}
-                    onMouseLeave={handleMouseUp}
+                    onPointerDown={handlePointerDown}
+                    onPointerMove={handlePointerMove}
+                    onPointerUp={handlePointerEnd}
+                    onPointerCancel={handlePointerEnd}
                     onDoubleClick={handleResetZoom}
                     draggable={false}
                 />

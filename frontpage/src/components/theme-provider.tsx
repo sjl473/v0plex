@@ -8,8 +8,10 @@ interface ThemeContextValue {
   toggleTheme: () => void;
 }
 
+const THEME_STORAGE_KEY = "v0plex-theme";
+
 const ThemeContext = createContext<ThemeContextValue>({
-  theme: "white",
+  theme: "g100",
   toggleTheme: () => {},
 });
 
@@ -18,30 +20,23 @@ export function useCarbonTheme() {
 }
 
 export function CarbonThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<"white" | "g100">("white");
+  const [theme, setTheme] = useState<"white" | "g100">("g100");
 
   useEffect(() => {
-    const saved = typeof window !== "undefined" ? localStorage.getItem("cds-theme") : null;
+    const saved = localStorage.getItem(THEME_STORAGE_KEY) || localStorage.getItem("cds-theme");
     if (saved === "g100" || saved === "white") {
       setTheme(saved);
     }
   }, []);
 
   useEffect(() => {
-    if (typeof document !== "undefined") {
-      document.documentElement.setAttribute("data-theme", theme);
-      document.body.setAttribute("data-theme", theme);
-    }
+    document.documentElement.setAttribute("data-theme", theme);
+    document.body.setAttribute("data-theme", theme);
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
   }, [theme]);
 
   const toggleTheme = useCallback(() => {
-    setTheme((prev) => {
-      const next = prev === "white" ? "g100" : "white";
-      if (typeof window !== "undefined") {
-        localStorage.setItem("cds-theme", next);
-      }
-      return next;
-    });
+    setTheme((prev) => prev === "white" ? "g100" : "white");
   }, []);
 
   return (

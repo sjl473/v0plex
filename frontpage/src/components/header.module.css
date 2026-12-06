@@ -18,9 +18,10 @@
   align-items: center;
   justify-content: space-between;
   width: 100%;
+  max-width: 99rem;
   height: 100%;
-  padding-left: var(--header-pad-left, 2rem);
-  padding-right: var(--header-pad-right, 2rem);
+  margin-inline: auto;
+  padding-inline: calc(var(--cds-grid-margin) + var(--cds-grid-gutter) / 2);
   box-sizing: border-box;
 }
 
@@ -71,11 +72,4 @@
 .headerBtn:focus {
   outline: 2px solid #f4f4f4;
   outline-offset: -2px;
-}
-
-@media (max-width: 40rem) {
-  .headerInner {
-    padding-left: var(--header-pad-left, 1rem);
-    padding-right: var(--header-pad-right, 1rem);
-  }
 }
