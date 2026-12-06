@@ -68,7 +68,15 @@ export function generateSearchStrings(projectRoot: string): void {
 
     const raw = fs.readFileSync(absoluteMdPath, 'utf-8');
     const body = parseFrontmatterDocument(raw).body;
-    const normalized = extractSearchText(parseVmd(body));
+    let normalized: string;
+    try {
+      normalized = extractSearchText(parseVmd(body));
+    } catch (error) {
+      // Match the rendered error page without preventing search or the frontpage build.
+      const message = error instanceof Error ? error.message : String(error);
+      console.warn(`[generate-search] Using compile error text for ${mdPath}: ${message}`);
+      normalized = `compile erro\n${message}`;
+    }
 
     fs.writeFileSync(path.join(stringsDir, `${hash}.txt`), normalized, 'utf-8');
     searchIndex.push({
