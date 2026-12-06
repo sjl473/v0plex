@@ -1,51 +1,36 @@
 "use client"
-import { useEffect, useRef } from "react"
-import { formatDate, interpolateString } from "@/config/site.config"
+
+import { useEffect, useState } from "react"
+import { SITE_AUTHOR } from "@/config/min-site.config"
+import { SITE_CONFIG } from "@/config/site.config"
 import { useStrings } from "./strings-provider"
 import styles from "./footer.module.css"
 
-interface FooterProps {
-    version?: string;
-    lastUpdated?: string;
-    copyright?: string;
-}
-
-export default function Footer({
-    version: versionProp,
-    lastUpdated: lastUpdatedProp,
-    copyright: copyrightProp
-}: FooterProps = {}) {
+export default function Footer() {
     const {strings} = useStrings()
-    const footerRef = useRef<HTMLElement>(null)
-    
-    const siteName = strings.footer.siteName
-    const version = versionProp || strings.footer.version
-    const copyright = copyrightProp || strings.footer.copyright
-    const copyrightSymbol = strings.footer.copyrightSymbol
-    const dateStr = formatDate(new Date())
-    const lastUpdated = lastUpdatedProp || dateStr
+    const [buildTime, setBuildTime] = useState('Loading...')
+
+    useEffect(() => {
+        setBuildTime(`${new Date(SITE_CONFIG.BUILD_DATE).toISOString().slice(0, 16).replace('T', ' ')} UTC`)
+    }, [])
 
     return (
-        <footer ref={footerRef} className={styles.footer}>
+        <footer className={styles.footer}>
             <div className={styles.dividerFull} />
             <div className={styles.main}>
                 <div className={styles.container}>
-                    <div className={styles.logo}>{siteName}</div>
+                    <div className={styles.logo}>{strings.footer.siteName}</div>
                     <div className={styles.rightContent}>
                         <div className={styles.metaRow}>
-                            <span className={styles.metaItem}>
-                                {strings.footer.versionLabel} {version}
-                            </span>
+                            <span className={styles.metaItem}>{SITE_AUTHOR.name}</span>
                         </div>
                         <div className={styles.metaRow}>
-                            <span className={styles.metaItem}>
-                                {interpolateString(strings.footer.lastUpdated, { date: lastUpdated })}
-                            </span>
+                            <a className={styles.metaItem} href={`mailto:${SITE_AUTHOR.email}`}>
+                                {SITE_AUTHOR.email}
+                            </a>
                         </div>
                         <div className={styles.metaRow}>
-                            <span className={styles.copyright}>
-                                {copyrightSymbol} {copyright}
-                            </span>
+                            <span className={styles.metaItem}>Last built: {buildTime}</span>
                         </div>
                     </div>
                 </div>

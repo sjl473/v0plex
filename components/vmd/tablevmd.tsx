@@ -34,32 +34,22 @@ export function Tablevmd({ children }: { children: ReactNode }) {
     }
   }, [children, page]);
 
-  // Extract rows from children
-  const rows = useMemo(() => {
-    const rowsArray: ReactNode[] = [];
-    React.Children.forEach(children, (child) => {
-      if (React.isValidElement(child) && child.type === Tablebodyvmd) {
-        const bodyProps = child.props as { children: ReactNode };
-        React.Children.forEach(bodyProps.children, (row) => {
-          if (React.isValidElement(row) && row.type === Tablerowvmd) {
-            rowsArray.push(row);
-          }
-        });
-      }
-    });
-    return rowsArray;
-  }, [children]);
+  // Canonical IR guarantees head followed by body. Do not compare component
+  // identities here: elements crossing the RSC/client boundary may be client
+  // references rather than the locally imported function objects.
+  const sections = useMemo(() => React.Children.toArray(children).filter(
+    (child): child is React.ReactElement => React.isValidElement(child)
+  ), [children]);
+  const head: ReactNode = sections[0] || null;
 
-  // Extract head from children
-  const head = useMemo(() => {
-    let headElement: ReactNode = null;
-    React.Children.forEach(children, (child) => {
-      if (React.isValidElement(child) && child.type === Tableheadvmd) {
-        headElement = child;
-      }
-    });
-    return headElement;
-  }, [children]);
+  const rows = useMemo(() => {
+    const body = sections[1];
+    if (!body) return [];
+    const bodyProps = body.props as { children: ReactNode };
+    return React.Children.toArray(bodyProps.children).filter(
+      (row): row is React.ReactElement => React.isValidElement(row)
+    );
+  }, [sections]);
 
   // Calculate paginated rows
   const totalRows = rows.length;

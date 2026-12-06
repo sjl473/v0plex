@@ -7,7 +7,7 @@ import { CONTENT_CONFIG_FILENAME, readContentConfig, type ContentConfig } from '
 import { syncContentRepository } from './content-sync';
 import { createVmdError, VmdError, VmdErrorCode, type ErrorLocation } from './errors';
 import { parseFrontmatterDocument } from './frontmatter';
-import { resolveDate, validateFrontmatter } from './metadata';
+import { resolveAuthors, resolveDate, validateFrontmatter } from './metadata';
 import { generatePage } from './page_generator';
 import { writeSiteData } from './site-data';
 import { SITE_TITLE_BASE, BUILD_CONFIG } from '../config/site.config';
@@ -148,7 +148,7 @@ export class VmdUtil extends AssetManager {
       const result = compiler.compile(body, attributes, relativePath, frontmatterLineCount);
       const createdAt = resolveDate(attributes.created_at || '', source, contentRoot, 'earliest');
       const lastUpdatedAt = resolveDate(attributes.last_updated_at || '', source, contentRoot, 'latest');
-      const authors = attributes.authors || [];
+      const authors = resolveAuthors(attributes.authors, source, contentRoot);
       const outputDirectory = path.join(
         this.projectRoot,
         BUILD_CONFIG.APP_DIR,

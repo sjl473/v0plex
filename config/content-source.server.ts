@@ -1,7 +1,4 @@
-/**
- * Build-time content source configuration. This module is server-only and must
- * never be imported by browser code. Only the selected source mode is required.
- */
+/** Build-time content source configuration. Server-only; never import from browser code. */
 function requireEnv(key: string): string {
   const value = process.env[key];
   if (!value) {
@@ -10,17 +7,23 @@ function requireEnv(key: string): string {
   return value;
 }
 
-const useLocalGit = requireEnv('USE_LOCAL_GIT') === 'true';
+const contentSource = process.env.CONTENT_SOURCE || 'git';
+if (contentSource !== 'local-folder' && contentSource !== 'git') {
+  throw new Error('[config] CONTENT_SOURCE must be "local-folder" or "git".');
+}
+const useRemoteGit = contentSource === 'git';
 
 export const CONTENT_SOURCE_CONFIG = {
+  CONTENT_SOURCE: contentSource,
   GIT_CONFIG: {
-    REPO_URL: useLocalGit ? (process.env.GIT_REPO_URL || '') : requireEnv('GIT_REPO_URL'),
-    BRANCH: useLocalGit ? (process.env.GIT_BRANCH || '') : requireEnv('GIT_BRANCH'),
+    REPO_URL: useRemoteGit ? requireEnv('GIT_REPO_URL') : '',
+    BRANCH: useRemoteGit ? requireEnv('GIT_BRANCH') : '',
   },
-  USE_LOCAL_GIT: useLocalGit,
-  LOCAL_GIT_CONFIG: {
-    // Host path in local development, bind-mount target in Docker.
-    PATH: useLocalGit ? requireEnv('LOCAL_GIT_MOUNT_TARGET') : (process.env.LOCAL_GIT_MOUNT_TARGET || ''),
+  LOCAL_FOLDER_CONFIG: {
+    // Docker stages Local folder content at /content; local exports read the host path.
+    PATH: !useRemoteGit
+      ? (process.env.V0PLEX_DOCKER === 'true' ? '/content' : requireEnv('LOCAL_FOLDER_PATH'))
+      : '',
   },
 } as const;
 

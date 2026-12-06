@@ -21,7 +21,7 @@ export default function RootLayout({
                                    }: {
     children: React.ReactNode
 }) {
-    return (<html lang="zh-CN" suppressHydrationWarning>
+    return (<html lang="en" suppressHydrationWarning>
     <body>
     <ClientLayout>{children}</ClientLayout>
     </body>

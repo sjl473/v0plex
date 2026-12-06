@@ -8,7 +8,7 @@ const VMD_COMPONENTS = [
   'H1vmd', 'H2vmd', 'H3vmd', 'H4vmd', 'H5vmd', 'H6vmd',
   'Pvmd', 'Boldvmd', 'Italicvmd', 'Bolditvmd', 'Strikevmd', 'Brvmd',
   'Ulvmd', 'Livmd', 'Olvmd', 'Avmd', 'Imgvmd', 'Smallimgvmd',
-  'Inlinecodevmd', 'Blockcodevmd', 'Inlinemathvmd', 'Blockmathvmd',
+  'Inlinecodevmd', 'Blockcodevmd', 'Inlinemathvmd', 'Blockmathvmd', 'Mermaidvmd',
   'Blockquotevmd', 'Infovmd', 'Warningvmd', 'Successvmd',
   'Postvmd', 'Lftvmd', 'Rtvmd',
   'Tablevmd', 'Tableheadvmd', 'Tablebodyvmd', 'Tablerowvmd', 'Tablecellvmd',

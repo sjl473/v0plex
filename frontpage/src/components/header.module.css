@@ -19,8 +19,8 @@
   justify-content: space-between;
   width: 100%;
   height: 100%;
-  padding-left: var(--header-pad-left, 1rem);
-  padding-right: var(--header-pad-right, 1rem);
+  padding-left: var(--header-pad-left, 2rem);
+  padding-right: var(--header-pad-right, 2rem);
   box-sizing: border-box;
 }
 
@@ -31,12 +31,14 @@
   text-decoration: none;
   display: inline-flex;
   align-items: center;
+  gap: 0.5rem;
   height: 48px;
+  font-weight: 600;
 }
 
 .headerLogo {
-  height: 72px;
-  width: 72px;
+  height: 24px;
+  width: 24px;
   object-fit: contain;
   display: block;
 }
@@ -69,4 +71,11 @@
 .headerBtn:focus {
   outline: 2px solid #f4f4f4;
   outline-offset: -2px;
+}
+
+@media (max-width: 40rem) {
+  .headerInner {
+    padding-left: var(--header-pad-left, 1rem);
+    padding-right: var(--header-pad-right, 1rem);
+  }
 }

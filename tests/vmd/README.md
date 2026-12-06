@@ -12,8 +12,7 @@ The test files live beside this README; compiler implementation stays in
 ## Fixtures
 
 - `fixtures/all-syntax.md`: canonical executable example for every VMD feature.
-- `fixtures/valid/`: long multi-feature documents used for compile, search,
-  download, and download-to-compile round trips.
+- `fixtures/valid/`: long multi-feature documents used for compile and search tests.
 - `fixtures/invalid/`: realistic invalid documents with expected error codes
   and source positions.
 - `fixtures/assets/`: local image assets used by the fixtures.

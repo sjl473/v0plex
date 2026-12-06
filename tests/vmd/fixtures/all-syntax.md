@@ -7,7 +7,7 @@ last_updated_at: 2026-01-01
 # VMD complete syntax example
 
 This is the executable reference for the single VMD grammar. Every construct
-in this file is exercised by compiler, search, and download tests.
+in this file is exercised by compiler and search tests.
 
 ## Headings and paragraphs
 
@@ -19,7 +19,7 @@ in this file is exercised by compiler, search, and download tests.
 
 ###### Heading level 6
 
-Plain text with Unicode: 中文、日本語、한국어、emoji 🚀.
+Plain text with Unicode: Ελληνικά, 한국어, emoji 🚀.
 Entities such as &lt; and &amp; are decoded and emitted safely.
 Literal braces: {example} and {count: 42}.
 Escaped markers: \*not italic\* and \`not code\`.
@@ -51,6 +51,13 @@ This is also code, not a directive.
 :::
 <br>
 ![not an image](not-an-image.png)
+```
+
+## Mermaid
+
+```mermaid
+graph LR
+  A[Start] --> B[Offline render]
 ```
 
 ## Mathematics
@@ -150,10 +157,11 @@ The left side contains **bold**, *italic*, `inline code`, and $x + 1$.
 ## Mixed syntax
 
 :::info[Mixed syntax]
-A callout can contain a standard image:
+A callout supports inline `code` and inline math $x^2$; ordinary images remain
+outside.
+:::
 
 ![Mixed syntax image](./assets/example.svg)
-:::
 
 ## Feature composition
 
@@ -161,14 +169,11 @@ A callout can contain a standard image:
 
 [A linked thumbnail :thumb{src="./assets/example.svg" alt="Linked thumbnail"}](https://example.com)
 
-::::info[Callout with grid and thumbnail]
+::::info[Callout with thumbnail]
 A callout can mix a thumbnail :thumb{src="./assets/example.svg" alt="Callout thumbnail"},
-inline math $a + b$, and a grid table.
-
+inline math $a + b$, and `inline code`. The aligned table remains at root level.
+::::
 
 | Feature | Value |
 | :--- | ---: |
-| Nested grid | `code` and $x^2$ |
-
-
-::::
+| Root-level grid | `code` and $x^2$ |

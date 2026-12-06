@@ -1,47 +1,79 @@
-# v0plex .dockerignore - 减少构建上下文体积
-# Dockerfile 只 COPY docker/ scripts/，其余全部排除
-
-# --- 依赖与构建产物 ---
-node_modules/
-.next/
-frontpage/node_modules/
-frontpage/.next/
-frontpage/dist/
-
-# --- v0plex 运行时生成的目录 ---
-dev/
-gh-page-output/
-.vmd-ir/
-.vmd-cache/
-.venv-pandoc/
-tools/
-.cache/
-output/
-
-# --- 生成的页面与资源 ---
-app/page/
-app/page.tsx
-public/vmdcode/
-public/vmdimage/
-public/vmdjson/
-
-# --- frontpage 生成数据 ---
-frontpage/src/data/articles.json
-frontpage/src/data/categories.json
-frontpage/src/data/category-names.json
-frontpage/src/data/tags.json
-frontpage/src/data/site-config.json
-
-# --- 杂项 ---
+# Version control and editor state
+.git
+.idea
+.vscode
 .DS_Store
-**/.git
+
+# Host dependencies and package-manager state
+node_modules
+.pnpm-store
+.pnpm-local
+.npmrc
+
+# Local environment (injected with docker exec --env-file instead)
+.env
+
+# Tests and coverage are never copied into the builder
+/tests
+coverage
+.nyc_output
+
+# Files reset between individual category builds.
+# CLEAN_CATEGORY_BEGIN
+/.next
+/app/page
+/app/page.tsx
+/public/vmdcode
+/public/vmdimage
+/public/vmdjson
+# CLEAN_CATEGORY_END
+
+# Generated files removed by config/clean-generated.ts.
+# CLEAN_INTERMEDIATES_BEGIN
+/.next
+/dist
+/out
+/next-env.d.ts
+/tsconfig.tsbuildinfo
+/frontpage/.next
+/frontpage/dist
+/frontpage/out
+/frontpage/next-env.d.ts
+/frontpage/tsconfig.tsbuildinfo
+/dev
+/app/page
+/app/page.tsx
+/public/vmdcode
+/public/vmdimage
+/public/vmdjson
+/frontpage/src/data/articles.json
+/frontpage/src/data/category-names.json
+/.vmd-ir
+/.vmd-cache
+/.cache
+# CLEAN_INTERMEDIATES_END
+
+# Deployable output is removed only when includeOutput is true.
+# CLEAN_OUTPUT_BEGIN
+/gh-page-output
+/vmd-archive.zip
+# CLEAN_OUTPUT_END
+
+# Other build output and host-specific files
+output
+/v0plex-offline.tar.gz
+/v0plex-offline.tar.gz.tmp
+
+# The local pnpm entry is independent from the Docker workflow
+/pnpm
+
+# Logs, temporary files, and IR intermediates
 *.log
-*.tsbuildinfo
 *.tmp
 *.temp
+*.bak
 *.ir
 *.ir.json
 *.vmd.json
-.env
-.env.*
-!.env.example
+__pycache__
+*.py[cod]

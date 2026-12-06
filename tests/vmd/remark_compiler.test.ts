@@ -32,6 +32,21 @@ test('callout normalizes to positioned canonical IR with one label-based title',
   assert.equal(info.position.end.line, 3);
 });
 
+test('callouts allow inline code, inline math, and small thumbnails', () => {
+  const { util } = createAssetDouble();
+  const result = compileWithRemark([
+    ':::info[Inline only]',
+    'Text with `inlineCode()`, $x^2$, and :thumb{src="small.png" alt="Small"}.',
+    ':::',
+    ''
+  ].join('\n'), { util });
+  assert.match(result.html, /<Infovmd title="Inline only">/);
+  assert.match(result.html, /<Inlinecodevmd/);
+  assert.match(result.html, /<Inlinemathvmd/);
+  assert.match(result.html, /<Smallimgvmd/);
+  assert.doesNotMatch(result.html, /<Blockcodevmd|<Blockmathvmd|<Imgvmd|<Tablevmd|<Tablegridvmd|<Postvmd/);
+});
+
 test('standard Markdown renders without treating braces as expressions', () => {
   const { util } = createAssetDouble();
   const result = compileWithRemark(
@@ -130,6 +145,21 @@ test('code and emphasis-like text are opaque leaves', () => {
   assert.ok([...code.values()].includes('**x **'));
   assert.ok([...code.values()].includes(':::info\n**y **\n:::\n<info>'));
   assert.doesNotMatch(result.html, /<Infovmd>/);
+});
+
+test('mermaid fences select the interactive backend and preserve source code', () => {
+  const { util, code } = createAssetDouble();
+  const result = compileWithRemark([
+    '```mermaid',
+    'graph TD',
+    '  A[Start] --> B[Offline]',
+    '```',
+    ''
+  ].join('\n'), { util });
+  assert.match(result.html, /<Mermaidvmd code=\{"graph TD\\n  A\[Start\] --> B\[Offline\]"\}><\/Mermaidvmd>/);
+  assert.doesNotMatch(result.html, /<Blockcodevmd/);
+  assert.ok([...code.values()].includes('graph TD\n  A[Start] --> B[Offline]'));
+  assert.equal(result.generatedFiles.length, 1);
 });
 
 test('escaped backticks, valid code spans, and closed tilde fences are accepted', () => {

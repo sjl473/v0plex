@@ -24,6 +24,12 @@
     text-decoration: inherit;
 }
 
+.disabled {
+    color: var(--v0plex-text-secondary);
+    cursor: default;
+    opacity: 0.65;
+}
+
 @media (max-width: 768px) {
     .editThisPageLink {
         margin-bottom: 0.5rem;

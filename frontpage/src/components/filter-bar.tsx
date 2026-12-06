@@ -57,7 +57,7 @@ export function FilterBar({
         <FilterableMultiSelect
           className={styles.filterSelect}
           id="category-filter"
-          titleText="分类"
+          titleText="Category"
           items={categoryItems}
           selectedItems={selectedCategoryItems}
           itemToString={(item: any) => (item ? item.label : "")}
@@ -72,7 +72,7 @@ export function FilterBar({
         <FilterableMultiSelect
           className={styles.filterSelect}
           id="tag-filter"
-          titleText="标签"
+          titleText="Tags"
           items={tagItems}
           selectedItems={selectedTagItems}
           itemToString={(item: any) => (item ? item.label : "")}
@@ -95,7 +95,7 @@ export function FilterBar({
             selectedTags.length === tags.length
           }
         >
-          全选
+          Select all
         </Button>
         <Button
           className={styles.filterBtn}
@@ -105,7 +105,7 @@ export function FilterBar({
           onClick={onDeselectAll}
           disabled={selectedCategories.length === 0 && selectedTags.length === 0}
         >
-          取消全选
+          Clear all
         </Button>
       </div>
     </div>

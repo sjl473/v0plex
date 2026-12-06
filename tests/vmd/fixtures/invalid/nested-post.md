@@ -6,8 +6,8 @@ last_updated_at: 2026-04-05
 
 # Invalid nested Post
 
-A callout may contain tables, images, and other callouts, but it may not contain
-a Post layout.
+A callout may contain inline content, other callouts, and thumbnails, but it may
+not contain tables, ordinary images, or a Post layout.
 
 :::::info[Outer callout]
 The opening text is valid and includes **bold**, `code`, and $x^2$.

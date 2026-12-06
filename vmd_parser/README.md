@@ -2,7 +2,7 @@
 
 VMD has one input grammar: **CommonMark + GFM + math + a closed set of
 Markdown directives**. HTML and JSX are not VMD input syntax. The same grammar
-is used by site compilation, search extraction, and download generation.
+is used by site compilation and search extraction.
 
 ## Content repository layout
 
@@ -13,13 +13,13 @@ small tag labels:
 ```yaml
 categories:
   manuals:
-    name: "操作手册"
+    name: "Operations Manual"
     path: "content/manuals"
     articles:
       - path: "getting-started/overview.md"
-        tags: ["入门", "概览"]
+        tags: ["Getting started", "Overview"]
       - path: "getting-started/installation.md"
-        tags: ["入门", "安装"]
+        tags: ["Getting started", "Installation"]
 ```
 
 No language directories, numeric-prefix sorting, frontmatter tags, or implicit
@@ -33,7 +33,7 @@ Markdown and directives
   → Remark/mdast
   → Normalize + semantic validation
   → Canonical VMD IR (version 1)
-  → React markup | search text | download Markdown
+  → React markup | search text
 ```
 
 `vmd_ir.ts` defines the versioned IR and all semantic checks. Nodes retain
@@ -62,6 +62,18 @@ Success content with the default title.
 :::
 ```
 
+Callout bodies may contain paragraphs, lists, blockquotes, other callouts,
+inline code, inline math, and `:thumb` small images. The following constructs
+are forbidden recursively, including inside lists, quotes, and nested callouts:
+
+- tables (E4015);
+- fenced code blocks (E4016);
+- block-level math (E4017);
+- ordinary Markdown images and image references (E4018);
+- `post`, `left`, and `right` containers (E3006).
+
+Only `:thumb` is the image exception. Inline code and inline math remain valid.
+
 ### Tables
 
 Tables use native GFM only. No directive wrapper or type marker is needed:
@@ -79,6 +91,24 @@ corresponding `align` styles. Row count does not affect this choice.
 
 A table must have one blank line before and after it. Missing blank lines are
 reported as E4108.
+
+### Mermaid diagrams
+
+A fenced code block whose language is `mermaid` selects the interactive Mermaid
+backend instead of the ordinary code highlighter:
+
+````md
+```mermaid
+graph LR
+  A[Start] --> B[Offline render]
+```
+````
+
+The browser renders SVG with the local Mermaid bundle. The toolbar supports
+image-style zoom, copying the original Mermaid code, downloading the rendered
+SVG, and downloading a PNG with the current light or dark background. Mermaid source remains
+available to the search backend. Callout restrictions are unchanged:
+Mermaid fences are code blocks and are therefore forbidden inside callouts.
 
 ### Thumbnails
 
@@ -138,8 +168,7 @@ end of a line). There is no separate HTML break syntax.
 - `page_generator.ts`: Babel AST → Next.js Server Component + metadata.
 - `remark_compiler.ts`: single directive parser and React backend.
 - `vmd_ir.ts`: canonical IR, normalization, and semantic validation.
-- `remark_document.ts`: shared IR visitors for search, image rewriting, and
-  Markdown serialization.
+- `remark_document.ts`: shared IR visitor for search text extraction.
 - `frontmatter.ts`: shared `gray-matter` frontmatter parsing.
 - `../tests/vmd/fixtures/all-syntax.md`: executable reference for every supported feature.
 
@@ -152,15 +181,15 @@ text inside code is never parsed as VMD or rewritten as an asset.
 syntax example and conformance fixture. It includes frontmatter, all supported
 components, code/math edge cases, native and grid tables, post layout, links,
 images, lists, breaks, and mixed content. The same file is
-executed against the compiler, search extractor, and download serializer.
+executed against the compiler and search extractor.
 
 ## Complex fixtures
 
 `tests/vmd/fixtures/valid/` contains long technical, research, and deeply nested documents.
 `tests/vmd/fixtures/invalid/` contains realistic documents with valid content before and
 after a targeted failure. `complex_fixtures.test.ts` runs every valid document
-through compilation, search, download, and download-to-compile round trips;
-invalid documents assert error codes plus exact file, line, and column.
+through compilation and search; invalid documents assert error codes plus exact
+file, line, and column.
 
 ## Error coverage
 

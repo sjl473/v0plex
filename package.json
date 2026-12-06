@@ -1,13 +1,10 @@
 {
-  "name": "my-v0-project",
+  "name": "v0plex",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "pnpm@10.34.9",
   "scripts": {
-    "vmd:gen": "tsx vmd_parser/main.ts dev",
-    "test:vmd": "tsx --env-file=.env --test tests/vmd/*.test.ts",
-    "build": "tsx scripts/2-build-categories.ts",
-    "clean:generated": "tsx scripts/clean-generated.ts --output",
-    "serve": "serve gh-page-output"
+    "export": "tsx config/build.ts"
   },
   "dependencies": {
     "@babel/generator": "^8.1.5",
@@ -21,12 +18,11 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@types/unist": "^3.0.3",
+    "fflate": "^0.8.3",
     "gray-matter": "^4.0.3",
     "lucide-react": "^0.471.0",
     "mdast-util-directive": "^3.2.1",
-    "mdast-util-gfm": "^3.1.0",
-    "mdast-util-math": "^3.0.0",
-    "mdast-util-to-markdown": "^2.2.6",
+    "mermaid": "^12.4.1",
     "next": "^15.1.4",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
@@ -41,11 +37,8 @@
   },
   "devDependencies": {
     "@babel/parser": "^8.1.5",
-    "autoprefixer": "^10.4.20",
-    "postcss": "^8.5.0",
     "sass": "^1.99.0",
     "serve": "^14.2.6",
-    "tailwindcss": "^3.4.17",
     "typescript": "^5.7.3"
   }
 }

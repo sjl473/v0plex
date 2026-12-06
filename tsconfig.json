@@ -33,10 +33,9 @@
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts",
-    "gh-page-output/types/**/*.ts",
+    "gh-page-output/**/types/**/*.ts",
     "next-env.d.ts",
-    "types/**/*.d.ts",
-    "gh-page-output/3228f3/types/**/*.ts"
+    "types/**/*.d.ts"
   ],
   "exclude": [
     "node_modules",

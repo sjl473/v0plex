@@ -1,116 +1,110 @@
 # v0plex
 
-基于 Next.js + React + TypeScript + Carbon Design System 构建的文档站点生成器。
-
-## 快速开始
+## 1. 配置
 
 ```bash
-sh docker/1-setup.sh   # 构建镜像 + 启动容器 + 安装依赖（容器保持运行）
-sh docker/2-build.sh   # 在容器内执行 pnpm run build
-sh docker/3-run.sh     # 运行静态站点（http://localhost:3000）
+cp .env.example .env
 ```
 
-> 首次运行前请将 `.env.example` 复制为 `.env` 并配置本地内容源；`.env` 已被 Git 忽略。
+编辑 `.env`，选择一种内容来源：
 
-构建成功后会自动清除编译、VMD 和 frontpage 中间产物，只保留用于部署的 `gh-page-output/`。预览或发布完成后执行 `pnpm clean:generated`，即可连静态输出一起删除。清理只删除可重新生成的 `dev/` 同步副本，不会删除 `.env` 或 `.env` 配置的外部内容仓库。
+```dotenv
+# 远程 Git
+CONTENT_SOURCE=git
+GIT_REPO_URL=https://github.com/sjl473/v0plex-markdown.git
+GIT_BRANCH=main
 
-## 本地开发环境（VSCode 智能提示）
+# 或者 Local folder
+CONTENT_SOURCE=local-folder
+LOCAL_FOLDER_PATH=/absolute/path/to/docs
+```
 
-将两个 `node_modules/`（根目录 + frontpage）打包成单个 tarball，跨机器转移后还原，
-让 VSCode 解析所有导入、不报错。无需联网、无需包管理器。
+`.env` 会被 Git 跟踪，不要写入密码或密钥。
+
+元数据规则：`git`、`default` 和字段省略都要求 Markdown 文件已有 Git 提交记录。`created_at` 取首次提交日期，`last_updated_at` 取最近提交日期，`authors` 取去重后的提交作者。没有 Git 历史会构建失败。显式日期或作者数组会覆盖 Git：
+
+```yaml
+created_at: git
+last_updated_at: git
+authors: git
+```
+
+可选：在 `config/min-site.config.ts` 中设置编辑链接前缀：
+
+```ts
+export const EDIT_THIS_PAGE_URL = 'https://git.example.com/team/docs/edit/main';
+```
+
+## 2. 使用 Docker 构建并导出
+
+按顺序执行。镜像名和容器名为必填参数，每个项目实例使用不同名称：
 
 ```bash
-./scripts/fake-vscode-offline-nm.sh pack      # 源机器：打包两个 node_modules -> fake-vscode-offline-nm.tar.gz
-./scripts/fake-vscode-offline-nm.sh restore   # 目标机器：解压还原两个 node_modules
+# 构建镜像 v0plex-eximbank-builder:latest，并启动容器 v0plex-eximbank-builder。
+# 这一步只安装依赖，不编译网站。
+./docker/v0plex build v0plex-eximbank-builder:latest v0plex-eximbank-builder
+
+# 在容器 v0plex-eximbank-builder 内编译网站。
+./docker/v0plex compile v0plex-eximbank-builder
+
+# 将网站复制到宿主机 gh-page-output/。
+./docker/v0plex export v0plex-eximbank-builder
 ```
 
-- `pack`：把 `node_modules/` + `frontpage/node_modules/` 打进一个 `fake-vscode-offline-nm.tar.gz`
-  （pnpm 符号链接原样保留，硬链接变为独立副本）。
-- `restore`：先清空两个 `node_modules/`，解压还原，并创建 `.next/types/routes.d.ts`
-  占位文件避免 VSCode 报 TS6053。
-- 平台特定的原生二进制（esbuild/sharp）随包携带但无害——TS 语言服务器只读 `.d.ts`/`.js`，
-  从不执行它们，跨架构（如 macOS arm64 → x86 Linux）lint 结果一致。
-
-## 内容源配置（`.env`）
-
-| 变量 | 说明 |
-|------|------|
-| `USE_LOCAL_GIT=false` | 远程 git 模式（默认），构建时容器内 `git clone $GIT_REPO_URL` |
-| `USE_LOCAL_GIT=true` | 本地 git 仓库模式，bind mount `LOCAL_GIT_PATH`（离线可用） |
-| `LOCAL_GIT_PATH` | 宿主机本地仓库路径（仅 local 模式） |
-| `LOCAL_GIT_MOUNT_TARGET` | 由 `config/content-source.server.ts` 读取的内容路径（仅 local 模式必需） |
-| `GIT_REPO_URL` | 远程仓库地址（仅 remote 模式必需） |
-| `GIT_BRANCH` | 远程仓库分支（仅 remote 模式必需） |
-
-## 断网镜像
-
-将已安装好全部依赖的容器打包成 tar 文件，拷贝到断网机器上使用。
-
-打包永远是这三步，跟模式无关：
+如需同时生成 `vmd-archive.zip`：
 
 ```bash
-# 源码仓库：https://git.example.com/clpm/v0plex.git
-cd /path/to/v0plex
-sh docker/1-setup.sh
-docker commit v0plex-builder v0plex-offline:latest
-docker save v0plex-offline:latest -o v0plex-offline.tar
+./docker/v0plex compile v0plex-eximbank-builder --archive
+./docker/v0plex export v0plex-eximbank-builder
 ```
 
-### 远程 git 模式（默认）
+`build` 会临时使用宿主机代理，构建结束后自动取消代理设置。
 
-`.env`：`USE_LOCAL_GIT=false`，`GIT_REPO_URL=https://git.example.com/clpm/v0plex-markdown.git`。
-
-**离线安装（能连内网 git，别的外网连不了）：**
+## 3. 打包并恢复 Docker 容器
 
 ```bash
-docker load -i v0plex-offline.tar
+# 将容器 v0plex-eximbank-builder 打包为镜像 v0plex-eximbank-offline:latest。
+# 成功后替换 v0plex-offline.tar.gz。
+./docker/v0plex pack v0plex-eximbank-builder v0plex-eximbank-offline:latest
 
-docker run -d --name v0plex-offline \
-  -v /path/to/v0plex:/v0plex \
-  -p 3000:3000 \
-  -e CHROME_BIN=/usr/bin/chromium \
-  -e GIT_REPO_URL=https://git.example.com/clpm/v0plex-markdown.git \
-  -e GIT_BRANCH=main \
-  v0plex-offline:latest sleep infinity
-
-sh docker/2-build.sh v0plex-offline
-sh docker/3-run.sh v0plex-offline
+# 从 v0plex-offline.tar.gz 恢复镜像 v0plex-eximbank-offline:latest。
+# 再从该镜像创建容器 v0plex-eximbank-builder。
+./docker/v0plex load v0plex-eximbank-offline:latest v0plex-eximbank-builder
 ```
 
-> 只需拷贝两样东西：`v0plex-offline.tar`、`/path/to/v0plex`（源码）。
-> 源码可从 `https://git.example.com/clpm/v0plex.git` 克隆。
-> build 时自动 `git clone` markdown 内容到 `dev/`。
+## 4. 使用本地 pnpm 安装并导出
 
-### 本地 git 模式
-
-`.env`：`USE_LOCAL_GIT=true`，`LOCAL_GIT_PATH=/path/to/v0plex-markdown`。
-
-**离线安装（完全断网）：**
+要求：Node.js 26.x。未安装全局 pnpm 时，入口会自动使用 Corepack 或 `npx pnpm@10`。
 
 ```bash
-docker load -i v0plex-offline.tar
-
-docker run -d --name v0plex-offline \
-  -v /path/to/v0plex:/v0plex \
-  -v /path/to/v0plex-markdown:/v0plex-markdown:ro \
-  -p 3000:3000 \
-  -e CHROME_BIN=/usr/bin/chromium \
-  -e USE_LOCAL_GIT=true \
-  -e LOCAL_GIT_MOUNT_TARGET=/v0plex-markdown \
-  v0plex-offline:latest sleep infinity
-
-sh docker/2-build.sh v0plex-offline
-sh docker/3-run.sh v0plex-offline
+./pnpm/v0plex install
+./pnpm/v0plex export
 ```
 
-> 需要拷贝三样东西：`v0plex-offline.tar`、`/path/to/v0plex`（源码）、`/path/to/v0plex-markdown`（内容仓库）。
-> build 完全离线，markdown 通过 bind mount 挂载，不需要 git。
+如需同时生成 `vmd-archive.zip`：
 
-### 原理
+```bash
+./pnpm/v0plex export --archive
+```
 
-| 资源 | 位置 | docker commit 能否捕获 |
-|------|------|----------------------|
-| node_modules | `/opt/deps/`（容器可写层） | 能 |
-| .venv-pandoc | `/workspace/.venv-pandoc/`（镜像层） | 能 |
-| dev/（markdown 内容） | `/v0plex/dev/`（bind mount） | 不能 |
-| gh-page-output（构建产物） | `/v0plex/gh-page-output/`（bind mount） | 不能，需重新 build |
+## 5. 在本地预览静态网站
+
+完成 Docker 导出或本地 pnpm 导出后执行：
+
+```bash
+./pnpm/v0plex serve
+```
+
+打开 `http://localhost:3000`。
+
+使用其他端口：
+
+```bash
+PORT=3001 ./pnpm/v0plex serve
+```
+
+## 6. 运行测试
+
+```bash
+pnpm exec tsx --env-file=.env --test tests/vmd/*.test.ts
+```

@@ -24,18 +24,16 @@ The outer callout continues after the inner block. This paragraph must remain
 part of the outer callout rather than becoming a root paragraph.
 ::::
 
-## Callout with a grid and code
+## Grid, code, and a callout
 
-::::success[Grid composition]
-A code block may precede a table inside a callout:
+The code block and aligned table stay at document root:
 
 ```json
 {
-  "feature": "nested-grid",
+  "feature": "root-grid",
   "valid": true
 }
 ```
-
 
 | Input | Expected | Notes |
 | :--- | :---: | ---: |
@@ -43,7 +41,9 @@ A code block may precede a table inside a callout:
 | $x^2$ | $x \geq 0$ | Mathematical content |
 | `a\|b` | `code` | Escaped table pipe |
 
-
+::::success[Inline composition]
+The callout contains only `inline code` and inline math $x^2$. Fenced code and
+tables remain outside.
 ::::
 
 ## Deep post composition
@@ -100,9 +100,10 @@ the next line tests inline break rendering. Another sentence contains
 | C | Native table | `yes` |
 
 :::info[Final visible block]
-The final block is visible and contains a standard image:
+The final callout contains `inline code` and inline math $x+y$; the standard
+image is outside the callout below.
+:::
 
 ![Final handbook image](../assets/example.svg)
-:::
 
 [nesting]: https://example.com/nesting "Nesting guide"

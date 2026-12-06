@@ -1,18 +1,22 @@
 /**
- * min-site.config.ts - User-editable site settings.
- *
- * Edit this file instead of site.config.ts for common browser-safe changes:
- * default/enabled languages, edit URL, title, favicon. Content source settings
- * live in content-source.server.ts because they are only used during builds.
+ * User-editable site settings. Content source settings live separately in
+ * content-source.server.ts because they are only used during builds.
  */
 
+// Optional arbitrary edit-URL prefix, including any branch/route your platform needs.
+// Example: 'https://git.example.com/team/docs/edit/main'
 export const EDIT_THIS_PAGE_URL = '';
 
-export const SITE_TITLE_BASE = 'clpm-wiki';
+export const SITE_TITLE_BASE = 'v0plex';
+
+export const SITE_AUTHOR = {
+  name: 'sjl473',
+  email: 'sjl473@outlook.com',
+} as const;
 
 export const SITE_METADATA = {
   title: SITE_TITLE_BASE,
   icons: {
-    icon: '/eximbank-rect.svg',
+    icon: '/v0plex_avatar.svg',
   },
 } as const;

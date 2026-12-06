@@ -38,6 +38,10 @@ exercise validation that the directive parser cannot naturally produce.
 | E4012 | Blockquote in Left. Covered. |
 | E4013 | Not applicable: duplicate old whitespace-format check no longer exists. |
 | E4014 | Empty callout. Covered. |
+| E4015 | Table anywhere inside a callout, including nested containers. Covered with unit and long invalid fixtures. |
+| E4016 | Fenced code inside a callout; inline code remains valid. Covered. |
+| E4017 | Block math inside a callout; inline math remains valid. Covered. |
+| E4018 | Ordinary image or image reference inside a callout; `:thumb` remains the only image exception. Covered for direct and nested/reference inputs. Post inside a callout continues to use E3006. |
 
 ## Table errors
 

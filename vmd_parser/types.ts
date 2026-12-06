@@ -55,7 +55,7 @@ export interface AuthorInfo {
 
 export interface FrontMatterAttributes {
   title?: string;
-  authors?: AuthorInfo[];
+  authors?: AuthorInfo[] | 'git' | 'default';
   created_at?: string;
   last_updated_at?: string;
 }
@@ -77,6 +77,7 @@ export interface NavigationNode {
   path: string; // The web path /hash
   hash: string;
   mdPath: string; // Relative path to source
+  editUrl?: string; // Optional edit URL created from the configured prefix
   tsxPath: string; // Relative path to generated TSX
   codeFiles: { originalPath: string; hashPath: string }[];
   images: { originalName: string; hashPath: string }[];
@@ -99,10 +100,6 @@ export interface SiteData {
   tags?: Record<string, Array<{ title: string; path: string }>>;
   taggedTitles?: TaggedTitles;
   categoriesData?: CategoriesData;
-  // Per-category merged download artifacts (basePath-relative paths, e.g.
-  // "downloads/<slug>.pdf"). Injected by 6-generate-downloads.ts at build time;
-  // presence drives the sidebar download button.
-  downloads?: { pdf: string; docx: string; md: string; all: string };
 }
 
 export interface TaggedTitles {

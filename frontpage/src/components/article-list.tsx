@@ -43,11 +43,11 @@ export function ArticleList({
   }, [articles, safePage, pageSize]);
 
   const headers = [
-    { key: "title", header: "标题" },
-    { key: "category", header: "分类" },
-    { key: "tags", header: "标签" },
-    { key: "createdAt", header: "创建时间" },
-    { key: "lastUpdatedAt", header: "最后更新时间" },
+    { key: "title", header: "Title" },
+    { key: "category", header: "Category" },
+    { key: "tags", header: "Tags" },
+    { key: "createdAt", header: "Created" },
+    { key: "lastUpdatedAt", header: "Last updated" },
   ];
 
   const rows = useMemo(
@@ -88,8 +88,8 @@ export function ArticleList({
         }: any) => (
           <TableContainer
             {...getTableContainerProps()}
-            title="文章列表"
-            description={`共 ${articles.length} 篇文章`}
+            title="Articles"
+            description={`${articles.length} articles`}
           >
             <Table {...getTableProps()}>
               <TableHead>

@@ -63,10 +63,7 @@ When $a=1$, every step adds the same offset. Inline math such as $x_n=x_0+nb$
 can appear beside `constant_time_step` and **plain text**.
 :::
 
-::::warning[Nonlinear case]
-A warning may contain a grid and a thumbnail. The outer warning fence is
-longer than the nested grid fence.
-
+The nonlinear conditions remain in a root-level aligned table:
 
 | Condition | Interpretation | Status |
 | :--- | :---: | ---: |
@@ -74,9 +71,11 @@ longer than the nested grid fence.
 | $|a|>1$ | Expansion | `unbounded` |
 | $a=1$ | Arithmetic sequence | `linear` |
 
-
-The thumbnail :thumb{src="../assets/example.svg" alt="Model diagram"} is inline
-content rather than a table cell.
+::::warning[Nonlinear case]
+A warning may contain a thumbnail, `inline code`, and inline math such as
+$|a|>1$, but not a table or fenced code. The thumbnail
+:thumb{src="../assets/example.svg" alt="Model diagram"} is the allowed small-image
+exception.
 ::::
 
 ## Multi-image analysis
@@ -109,12 +108,11 @@ this continuation belongs to the same block.
 1. The parser preserves mathematical values.
 2. Code blocks remain literal input.
 3. Right-side images retain their order.
-4. Downloaded content can be parsed again.
+4. Search content can be extracted from the same tree.
 
 ### Unordered observations
 
 - The search backend indexes visible prose.
-- The download backend emits standard Markdown.
 - Thumbnails use the same asset visitor as ordinary images.
 - Reference definitions do not become visible paragraphs.
 

@@ -1,117 +1,110 @@
 # v0plex
 
-A documentation site generator built on Next.js + React + TypeScript + Carbon Design System.
-
-## Quick Start
+## 1. Configure
 
 ```bash
-sh docker/1-setup.sh   # build image + start container + install deps (stays running)
-sh docker/2-build.sh   # run pnpm run build inside the container
-sh docker/3-run.sh     # serve static site (http://localhost:3000)
+cp .env.example .env
 ```
 
-> Copy `.env.example` to `.env` and edit the local content source before first run. `.env` is gitignored.
+Edit `.env` and choose one content source:
 
-A successful build removes compiler/VMD/frontpage intermediates and keeps only `gh-page-output/` for deployment. After previewing or publishing it, run `pnpm clean:generated` to remove that output as well. Cleanup removes only the disposable `dev/` synchronization copy; it never deletes `.env` or the configured external content repository.
+```dotenv
+# Remote Git
+CONTENT_SOURCE=git
+GIT_REPO_URL=https://github.com/sjl473/v0plex-markdown.git
+GIT_BRANCH=main
 
-## Local Dev Setup (VSCode IntelliSense)
+# Or Local folder
+CONTENT_SOURCE=local-folder
+LOCAL_FOLDER_PATH=/absolute/path/to/docs
+```
 
-Pack both `node_modules/` (root + frontpage) into a single tarball, transfer to
-another machine, and restore — no network or package manager needed.
+Do not store secrets in `.env`; it is intentionally tracked.
+
+Metadata rules: `git`, `default`, and omitted fields all require a committed file in a Git repository. `created_at` uses the first commit, `last_updated_at` uses the latest commit, and `authors` uses unique commit authors. Missing Git history fails the export. Explicit dates or author arrays override Git:
+
+```yaml
+created_at: git
+last_updated_at: git
+authors: git
+```
+
+Optional: set an edit-link prefix in `config/min-site.config.ts`:
+
+```ts
+export const EDIT_THIS_PAGE_URL = 'https://git.example.com/team/docs/edit/main';
+```
+
+## 2. Build and export with Docker
+
+Run the commands in order. Image and container names are required; use unique names for each project instance:
 
 ```bash
-./scripts/fake-vscode-offline-nm.sh pack      # source machine: pack both node_modules -> fake-vscode-offline-nm.tar.gz
-./scripts/fake-vscode-offline-nm.sh restore   # target machine: extract -> both node_modules
+# Build image v0plex-eximbank-builder:latest and start container v0plex-eximbank-builder.
+# This installs dependencies but does not compile the website.
+./docker/v0plex build v0plex-eximbank-builder:latest v0plex-eximbank-builder
+
+# Compile the website inside container v0plex-eximbank-builder.
+./docker/v0plex compile v0plex-eximbank-builder
+
+# Copy the website to host gh-page-output/.
+./docker/v0plex export v0plex-eximbank-builder
 ```
 
-- `pack`: bundles `node_modules/` + `frontpage/node_modules/` into `fake-vscode-offline-nm.tar.gz`
-  (pnpm symlinks preserved, hardlinks become standalone copies).
-- `restore`: cleans both `node_modules/`, extracts the tarball, and creates a
-  `.next/types/routes.d.ts` placeholder to prevent TS6053 in VSCode.
-- Platform-specific native binaries (esbuild/sharp) are included but harmless —
-  the TS language server only reads `.d.ts`/`.js`, never executes them, so
-  cross-architecture (e.g. macOS arm64 → x86 Linux) lint results are identical.
-
-## Content Source Config (`.env`)
-
-| Variable | Description |
-|----------|-------------|
-| `USE_LOCAL_GIT=false` | Remote git mode (default), `git clone $GIT_REPO_URL` inside container during build |
-| `USE_LOCAL_GIT=true` | Local git repo mode, bind mount `LOCAL_GIT_PATH` (offline capable) |
-| `LOCAL_GIT_PATH` | Host path to local repo (local mode only) |
-| `LOCAL_GIT_MOUNT_TARGET` | Content path read by `config/content-source.server.ts` (required in local mode) |
-| `GIT_REPO_URL` | Remote repo URL (required in remote mode only) |
-| `GIT_BRANCH` | Remote repo branch (required in remote mode only) |
-
-## Offline Image
-
-Package a fully provisioned container into a tar file for use on disconnected machines.
-
-Packaging is always these three steps, regardless of mode:
+To include `vmd-archive.zip`:
 
 ```bash
-# Clone source: https://git.example.com/clpm/v0plex.git
-cd /path/to/v0plex
-sh docker/1-setup.sh
-docker commit v0plex-builder v0plex-offline:latest
-docker save v0plex-offline:latest -o v0plex-offline.tar
+./docker/v0plex compile v0plex-eximbank-builder --archive
+./docker/v0plex export v0plex-eximbank-builder
 ```
 
-### Remote git mode (default)
+The build step uses the host proxy settings temporarily and unsets them after the build.
 
-`.env`: `USE_LOCAL_GIT=false`, `GIT_REPO_URL=https://git.example.com/clpm/v0plex-markdown.git`.
-
-**Offline install (can reach internal git, no external network):**
+## 3. Pack and restore the Docker container
 
 ```bash
-docker load -i v0plex-offline.tar
+# Pack container v0plex-eximbank-builder as image v0plex-eximbank-offline:latest.
+# Replace v0plex-offline.tar.gz after a successful export.
+./docker/v0plex pack v0plex-eximbank-builder v0plex-eximbank-offline:latest
 
-docker run -d --name v0plex-offline \
-  -v /path/to/v0plex:/v0plex \
-  -p 3000:3000 \
-  -e CHROME_BIN=/usr/bin/chromium \
-  -e GIT_REPO_URL=https://git.example.com/clpm/v0plex-markdown.git \
-  -e GIT_BRANCH=main \
-  v0plex-offline:latest sleep infinity
-
-sh docker/2-build.sh v0plex-offline
-sh docker/3-run.sh v0plex-offline
+# Load v0plex-eximbank-offline:latest from v0plex-offline.tar.gz.
+# Recreate container v0plex-eximbank-builder from that image.
+./docker/v0plex load v0plex-eximbank-offline:latest v0plex-eximbank-builder
 ```
 
-> Copy two things: `v0plex-offline.tar`, `/path/to/v0plex` (source).
-> Source can be cloned from `https://git.example.com/clpm/v0plex.git`.
-> Build auto-clones markdown content to `dev/`.
+## 4. Install and export with local pnpm
 
-### Local git mode
-
-`.env`: `USE_LOCAL_GIT=true`, `LOCAL_GIT_PATH=/path/to/v0plex-markdown`.
-
-**Offline install (fully disconnected):**
+Requirements: Node.js 26.x. If global pnpm is missing, the entry uses Corepack or `npx pnpm@10` automatically.
 
 ```bash
-docker load -i v0plex-offline.tar
-
-docker run -d --name v0plex-offline \
-  -v /path/to/v0plex:/v0plex \
-  -v /path/to/v0plex-markdown:/v0plex-markdown:ro \
-  -p 3000:3000 \
-  -e CHROME_BIN=/usr/bin/chromium \
-  -e USE_LOCAL_GIT=true \
-  -e LOCAL_GIT_MOUNT_TARGET=/v0plex-markdown \
-  v0plex-offline:latest sleep infinity
-
-sh docker/2-build.sh v0plex-offline
-sh docker/3-run.sh v0plex-offline
+./pnpm/v0plex install
+./pnpm/v0plex export
 ```
 
-> Copy three things: `v0plex-offline.tar`, `/path/to/v0plex` (source), `/path/to/v0plex-markdown` (content repo).
-> Build is fully offline, markdown is bind-mounted, no git needed.
+To include `vmd-archive.zip`:
 
-### How it works
+```bash
+./pnpm/v0plex export --archive
+```
 
-| Resource | Location | docker commit captures? |
-|----------|----------|------------------------|
-| node_modules | `/opt/deps/` (container writable layer) | Yes |
-| .venv-pandoc | `/workspace/.venv-pandoc/` (image layer) | Yes |
-| dev/ (markdown content) | `/v0plex/dev/` (bind mount) | No |
-| gh-page-output (build output) | `/v0plex/gh-page-output/` (bind mount) | No, rebuild needed |
+## 5. Serve the static website locally
+
+After either Docker export or local pnpm export:
+
+```bash
+./pnpm/v0plex serve
+```
+
+Open `http://localhost:3000`.
+
+To use another port:
+
+```bash
+PORT=3001 ./pnpm/v0plex serve
+```
+
+## 6. Run tests
+
+```bash
+pnpm exec tsx --env-file=.env --test tests/vmd/*.test.ts
+```

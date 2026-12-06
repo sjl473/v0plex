@@ -1,20 +1,16 @@
-# Local environment (only the documented template is tracked)
-.env
-.env.*
-!.env.example
-
 # Dependencies and package-manager state
 node_modules/
 .pnpm-store/
 .pnpm-local/
 .npmrc
-fake-vscode-offline-nm.tar.gz
+v0plex-offline.tar.gz
 
 # Next.js, TypeScript, and exported-site output
 .next/
 dist/
 out/
 gh-page-output/
+vmd-archive.zip
 next-env.d.ts
 *.tsbuildinfo
 
@@ -33,12 +29,9 @@ public/vmdjson/
 # Frontpage data regenerated on every build
 frontpage/src/data/*.json
 
-# Synchronized content and download-generation artifacts
+# Synchronized content and build intermediates
 dev/
 .cache/
-.venv-pandoc/
-tools/
-pandoc-*.pkg
 
 # Tests, logs, and temporary files
 coverage/
@@ -58,3 +51,6 @@ __pycache__/
 .vscode/
 .kilo/
 .playwright-mcp/
+
+# Tests are excluded from new Git additions and from Docker builds
+/tests/

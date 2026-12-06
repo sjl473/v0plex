@@ -13,7 +13,7 @@ export function Tagvmd({ tags }: TagvmdProps) {
     const { strings } = useStrings();
     if (!tags || tags.length === 0) return null;
 
-    const label = strings.tagsLabel || '标签: ';
+    const label = strings.tagsLabel || 'Tags: ';
 
     return (
         <div className={styles.tagLine}>

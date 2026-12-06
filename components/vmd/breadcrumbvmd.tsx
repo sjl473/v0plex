@@ -11,7 +11,7 @@ interface BreadcrumbvmdProps {
 
 export function Breadcrumbvmd({ items }: BreadcrumbvmdProps) {
     const { strings } = useStrings();
-    const label = strings.breadcrumb?.label || '目录：';
+    const label = strings.breadcrumb?.label || 'Location:';
 
     if (!items || items.length === 0) return null;
 

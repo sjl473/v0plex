@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+# Local pnpm workflow: install dependencies or export the static site.
+set -euo pipefail
+
+PROJECT_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$PROJECT_ROOT"
+
+usage() {
+  cat <<'EOF'
+Usage:
+  ./pnpm/v0plex install              Install dependencies from pnpm-lock.yaml
+  ./pnpm/v0plex export [--archive]   Export the static site locally
+  ./pnpm/v0plex serve                Serve gh-page-output on PORT (default: 3000)
+EOF
+}
+
+if command -v pnpm >/dev/null 2>&1; then
+  PNPM_CMD=(pnpm)
+elif command -v corepack >/dev/null 2>&1; then
+  PNPM_CMD=(corepack pnpm)
+elif command -v npx >/dev/null 2>&1; then
+  PNPM_CMD=(npx --yes pnpm@10)
+else
+  echo "ERROR: Install pnpm 10, Corepack, or Node.js with npx." >&2
+  exit 1
+fi
+
+load_env() {
+  if [[ ! -f .env ]]; then
+    echo "ERROR: .env not found. Copy .env.example to .env and configure it." >&2
+    exit 1
+  fi
+  set -a
+  # shellcheck disable=SC1091
+  . ./.env
+  set +a
+}
+
+COMMAND="${1:-}"
+if [[ $# -gt 0 ]]; then shift; fi
+
+case "$COMMAND" in
+  install)
+    [[ $# -eq 0 ]] || { usage >&2; exit 1; }
+    if [[ -L node_modules && ! -e node_modules ]]; then
+      rm node_modules
+    fi
+    exec "${PNPM_CMD[@]}" install --frozen-lockfile
+    ;;
+  export)
+    load_env
+    if [[ $# -gt 1 || ( $# -eq 1 && "$1" != "--archive" ) ]]; then
+      usage >&2
+      exit 1
+    fi
+    if [[ "${1:-}" == "--archive" ]]; then
+      exec "${PNPM_CMD[@]}" run export -- --archive
+    fi
+    exec "${PNPM_CMD[@]}" run export
+    ;;
+  serve)
+    [[ $# -eq 0 ]] || { usage >&2; exit 1; }
+    if [[ ! -f gh-page-output/index.html ]]; then
+      echo "ERROR: gh-page-output/index.html not found. Run ./pnpm/v0plex export first." >&2
+      exit 1
+    fi
+    exec "${PNPM_CMD[@]}" exec serve gh-page-output -l "${PORT:-3000}"
+    ;;
+  help|-h|--help)
+    usage
+    ;;
+  *)
+    usage >&2
+    exit 1
+    ;;
+esac

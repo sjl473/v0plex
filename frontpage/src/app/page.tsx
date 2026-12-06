@@ -5,6 +5,7 @@ import { Header } from "@/components/header";
 import { FilterBar } from "@/components/filter-bar";
 import { ArticleList } from "@/components/article-list";
 import { Announcement } from "@/components/announcement";
+import { Footer } from "@/components/footer";
 import articlesData from "@/data/articles.json";
 import categoryNamesData from "@/data/category-names.json";
 import {
@@ -79,11 +80,13 @@ export default function HomePage() {
           <Column sm={4} md={8} lg={16}>
             <Stack gap={6}>
               <h1 className="cds--type-productive-heading-05">
-                CLPM-WIKI
+                V0PLEX
               </h1>
-              <p className="cds--type-body-long-01">{""}</p>
+              <p className="cds--type-body-long-01">
+                A Markdown documentation generator for independent, offline-ready category sites.
+              </p>
               <p className="cds--type-body-short-01">
-                {`共 ${allArticles.length} 篇文章，显示 ${filteredArticles.length} 篇`}
+                {`${allArticles.length} articles total, showing ${filteredArticles.length}`}
               </p>
             </Stack>
           </Column>
@@ -128,6 +131,7 @@ export default function HomePage() {
           </Column>
         </Grid>
       </main>
+      <Footer />
     </div>
   );
 }

@@ -39,6 +39,25 @@ test('Post IR has explicit left/right sections and no directive nodes', () => {
   assert.equal(post.right.children[0].type, 'paragraph');
 });
 
+test('complete fixture callouts exclude tables, block code/math, ordinary images, and Post', () => {
+  const source = fs.readFileSync(path.resolve(__dirname, 'fixtures/all-syntax.md'), 'utf8');
+  const root = parseVmd(parseFrontmatterDocument(source).body);
+  let calloutCount = 0;
+
+  const visit = (node: any, insideCallout: boolean): void => {
+    const callout = insideCallout || node.type === 'vmdCallout';
+    if (callout) {
+      assert.ok(!['vmdTable', 'code', 'math', 'image', 'imageReference', 'vmdPost'].includes(node.type),
+        `forbidden callout child: ${node.type}`);
+      if (node.type === 'vmdFigure') assert.equal(node.size, 'small');
+    }
+    if (node.type === 'vmdCallout') calloutCount++;
+    for (const child of vmdChildren(node)) visit(child, callout);
+  };
+  visit(root, false);
+  assert.ok(calloutCount >= 4);
+});
+
 test('canonical IR is versioned and the complete fixture has no directive nodes', () => {
   const source = fs.readFileSync(path.resolve(__dirname, 'fixtures/all-syntax.md'), 'utf8');
   const root = parseVmd(parseFrontmatterDocument(source).body);

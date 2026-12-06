@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ZoomIn, ZoomOut, Reset, Close, CaretLeft, CaretRight } from '@carbon/icons-react';
 import { Button } from '@carbon/react';
+import { useTheme } from './theme-provider';
 import styles from './image-lightbox.module.css';
 
 interface LightboxImage {
@@ -54,6 +55,7 @@ export default function ImageLightbox({
     currentIndex = 0,
     onNavigate
 }: ImageLightboxProps) {
+    const { theme } = useTheme();
     const [mounted, setMounted] = useState(false);
     const [zoom, setZoom] = useState(1);
     const [offset, setOffset] = useState({ x: 0, y: 0 });
@@ -173,7 +175,7 @@ export default function ImageLightbox({
 
     return createPortal(
         <div
-            className={styles.modalOverlay}
+            className={`${styles.modalOverlay} ${styles[`theme-${theme}`]}`}
             onClick={onClose}
             onWheel={handleWheel}
         >

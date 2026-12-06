@@ -28,7 +28,7 @@ may contain a [standard link](https://example.com/guide), a reference to
 - Keep code examples opaque.
   - Including `<info>` inside inline code.
   - Including `:::info` inside a fenced example.
-- Run search and download backends against the same tree.
+- Run rendering and search backends against the same tree.
 
 1. Parse frontmatter.
 2. Parse the document body.
@@ -82,13 +82,9 @@ wrapper:
 | Multiplication | `a * b` | $ab$ |
 | Exponentiation | `a ** 2` | $a^2$ |
 
-## Nested reference callout
+## Table and nested reference callout
 
-::::info[Nested table example]
-This callout contains text, a thumbnail
-:thumb{src="../assets/example.svg" alt="Nested thumbnail"}, and a grid table.
-The grid is a child, so the callout uses a longer fence.
-
+Tables live at document root rather than inside a callout:
 
 | Layer | Purpose | Inline example |
 | :--- | :--- | :--- |
@@ -96,7 +92,10 @@ The grid is a child, so the callout uses a longer fence.
 | Normalizer | Produce VMD IR | `normalizeVmdAst()` |
 | Backend | Emit output | `render()` |
 
-
+::::info[Nested reference callout]
+This callout contains text, a thumbnail
+:thumb{src="../assets/example.svg" alt="Nested thumbnail"}, `inline code`, and
+inline math $a+b$. Tables and fenced code remain outside the callout.
 ::::
 
 :::warning[Images are not table cells]
@@ -134,7 +133,7 @@ the next line remains in the same paragraph.
 
 :::success[Fixture complete]
 The valid fixture reaches this callout without errors. Search should index the
-visible text, while download serialization should retain standard Markdown.
+visible text without retaining Markdown markup.
 :::
 
 [spec]: https://example.com/spec "VMD specification"

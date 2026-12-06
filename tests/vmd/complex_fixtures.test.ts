@@ -4,7 +4,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { parseFrontmatterDocument } from '../../vmd_parser/frontmatter';
 import { compileWithRemark, parseVmd, parseVmdSyntax } from '../../vmd_parser/remark_compiler';
-import { extractSearchText, stripVmdCustomTags } from '../../vmd_parser/remark_document';
+import { extractSearchText } from '../../vmd_parser/remark_document';
 import { vmdChildren } from '../../vmd_parser/vmd_ir';
 import { VmdError, VmdErrorCode, type VmdUtil } from '../../vmd_parser/vmd_util';
 
@@ -85,13 +85,6 @@ for (const fixture of validCases) {
     assert.ok(search.includes(fixture.title));
     assert.ok(search.includes(fixture.visible));
 
-    const download = stripVmdCustomTags(body);
-    assert.ok(download.includes(fixture.visible));
-
-    // Download output must remain valid input to the same single grammar.
-    const roundTrip = compileWithRemark(download, { util: createAssets().util });
-    assert.ok(roundTrip.html.length > 0);
-
     const syntax = parseVmdSyntax(body);
     const ir = parseVmd(body);
     const assertTree = (node: any, normalized: boolean): void => {
@@ -159,6 +152,26 @@ const invalidCases: Array<{
     file: 'post-missing-right.md',
     code: VmdErrorCode.EXTENSION_POST_MISSING_TAGS,
     marker: '::::post'
+  },
+  {
+    file: 'callout-table.md',
+    code: VmdErrorCode.EXTENSION_CALLOUT_TABLE,
+    marker: '| Illegal | Table |'
+  },
+  {
+    file: 'callout-code-block.md',
+    code: VmdErrorCode.EXTENSION_CALLOUT_CODE_BLOCK,
+    marker: '```ts\nconst illegalInsideCallout'
+  },
+  {
+    file: 'callout-block-math.md',
+    code: VmdErrorCode.EXTENSION_CALLOUT_BLOCK_MATH,
+    marker: '$$\n\\int_0^1'
+  },
+  {
+    file: 'callout-image.md',
+    code: VmdErrorCode.EXTENSION_CALLOUT_IMAGE,
+    marker: '![Illegal callout image]'
   },
   {
     file: 'unclosed-inline-code.md',

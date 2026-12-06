@@ -17,6 +17,45 @@
     overscroll-behavior: none;
 }
 
+.theme-white {
+    --vmd-icon-inverse: #161616;
+    background-color: rgba(244, 244, 244, 0.98);
+}
+
+.theme-g100 {
+    --vmd-icon-inverse: #e0e0e0;
+    background-color: #161616;
+}
+
+.theme-white .modalCaption {
+    color: #161616;
+    background-color: rgba(244, 244, 244, 0.96);
+    border-top: 1px solid #c6c6c6;
+}
+
+.theme-white .modalCaptionText {
+    color: #161616;
+}
+
+.theme-white .navArrow {
+    color: #161616;
+    background-color: rgba(255, 255, 255, 0.8);
+    border: 1px solid #c6c6c6;
+}
+
+.theme-white .navArrow:hover {
+    background-color: #ffffff;
+}
+
+.theme-white .navArrow:focus-visible {
+    outline-color: #0f62fe;
+}
+
+.theme-white .modalToolbarBtn:hover,
+.theme-white .modalCloseBtn:hover {
+    background-color: #e0e0e0 !important;
+}
+
 .modalContent {
     position: relative;
     width: 100%;
@@ -149,6 +188,11 @@
         justify-content: flex-end;
         background-color: rgba(22, 22, 22, 0.9);
         border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .theme-white .modalToolbar {
+        background-color: rgba(244, 244, 244, 0.96);
+        border-bottom-color: #c6c6c6;
     }
 
     .modalToolbarBtn {

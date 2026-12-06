@@ -260,6 +260,11 @@ class RemarkRenderer {
     if (inline) {
       return `<Inlinecodevmd filePath="${hash}"></Inlinecodevmd>`;
     }
+    if (language?.trim().toLowerCase() === 'mermaid') {
+      // JSX attribute text collapses newlines. A JavaScript string literal keeps
+      // the multiline grammar intact through the Babel page-generation step.
+      return `<Mermaidvmd code={${JSON.stringify(text)}}></Mermaidvmd>\n`;
+    }
     return `<Blockcodevmd language="${escapeHtml(language || 'text')}" filePath="${hash}"></Blockcodevmd>\n`;
   }
 

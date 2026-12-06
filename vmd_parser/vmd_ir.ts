@@ -296,12 +296,26 @@ class Normalizer {
 
   private callout(node: VmdContainer, kind: VmdCalloutNode['kind']): VmdCalloutNode {
     const rejectProtected = (current: Node): void => {
-      if (isContainer(current) && ['post', 'left', 'right'].includes(current.name?.toLowerCase() || '')) {
+      if ((isContainer(current) && ['post', 'left', 'right'].includes(current.name?.toLowerCase() || '')) ||
+        current.type === 'vmdPost') {
         this.fail(
           VmdErrorCode.MARKDOWN_INVALID_TAG_NESTING,
-          { outerTag: kind, innerTag: current.name?.toLowerCase() },
+          { outerTag: kind, innerTag: isContainer(current) ? current.name?.toLowerCase() : 'post' },
           current
         );
+      }
+      if (current.type === 'table' || current.type === 'vmdTable') {
+        this.fail(VmdErrorCode.EXTENSION_CALLOUT_TABLE, { kind }, current);
+      }
+      if (current.type === 'code') {
+        this.fail(VmdErrorCode.EXTENSION_CALLOUT_CODE_BLOCK, { kind }, current);
+      }
+      if (current.type === 'math') {
+        this.fail(VmdErrorCode.EXTENSION_CALLOUT_BLOCK_MATH, { kind }, current);
+      }
+      if (current.type === 'image' || current.type === 'imageReference' ||
+        (current.type === 'vmdFigure' && (current as VmdFigureNode).size !== 'small')) {
+        this.fail(VmdErrorCode.EXTENSION_CALLOUT_IMAGE, { kind }, current);
       }
       for (const child of vmdChildren(current)) rejectProtected(child);
     };

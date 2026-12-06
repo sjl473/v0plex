@@ -11,7 +11,7 @@ function commit(root: string, date: string): void {
   execFileSync('git', ['commit', '-m', `update ${date}`], { cwd: root, env });
 }
 
-test('dates resolve manually, then from Markdown Git history, then the build date', () => {
+test('dates resolve manually or from Git history, while missing history fails', () => {
   const root = fs.mkdtempSync('/tmp/opencode/vmd-git-');
   execFileSync('git', ['init'], { cwd: root, stdio: 'ignore' });
   execFileSync('git', ['config', 'user.name', 'Fixture Author'], { cwd: root });
@@ -28,6 +28,5 @@ test('dates resolve manually, then from Markdown Git history, then the build dat
 
   const untracked = path.join(root, 'untracked.md');
   fs.writeFileSync(untracked, '# No history\n');
-  const fallback = resolveDate(undefined, untracked, root, 'latest');
-  assert.match(fallback, /^\d{4}-\d{2}-\d{2}$/);
+  assert.throws(() => resolveDate(undefined, untracked, root, 'latest'), /requires Git history/);
 });

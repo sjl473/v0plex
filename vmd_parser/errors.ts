@@ -19,7 +19,7 @@ export enum VmdErrorCode {
   CONFIG_MISSING_REPO_URL = 'V0002',
   CONFIG_INVALID_BRANCH_NAME = 'V0003',
   CONFIG_INVALID_CATEGORY_KEY = 'V0004',
-  CONFIG_MISSING_LOCAL_GIT_PATH = 'V0005',
+  CONFIG_MISSING_LOCAL_FOLDER_PATH = 'V0005',
 
   // Git operation errors (V1xxx)
   GIT_CLONE_FAILED = 'V1000',
@@ -68,6 +68,10 @@ export enum VmdErrorCode {
   EXTENSION_POST_LFT_BLOCKQUOTE = 'E4012',
   EXTENSION_POST_LFT_INVALID_SPACING_DUPLICATE = 'E4013',
   EXTENSION_EMPTY_CUSTOM_BLOCK = 'E4014',
+  EXTENSION_CALLOUT_TABLE = 'E4015',
+  EXTENSION_CALLOUT_CODE_BLOCK = 'E4016',
+  EXTENSION_CALLOUT_BLOCK_MATH = 'E4017',
+  EXTENSION_CALLOUT_IMAGE = 'E4018',
 
   // Table errors (E41xx) - tables cannot contain certain block elements
   TABLE_INVALID_CONTENT = 'E4100',
@@ -121,10 +125,10 @@ export const ErrorMessages: Record<VmdErrorCode, (details?: Record<string, any>)
 
   // Configuration errors
   [VmdErrorCode.CONFIG_PARSE_ERROR]: (d) => `Failed to parse configuration: ${d?.message || 'Unknown error'}`,
-  [VmdErrorCode.CONFIG_MISSING_REPO_URL]: (d) => `REPO_URL is required when USE_LOCAL_GIT is false. Please specify the git repository URL in config/min-site.config.ts`,
+  [VmdErrorCode.CONFIG_MISSING_REPO_URL]: (d) => `GIT_REPO_URL is required when CONTENT_SOURCE is git. Please specify the remote repository URL.`,
   [VmdErrorCode.CONFIG_INVALID_BRANCH_NAME]: (d) => `Branch name "${d?.branch}" contains invalid characters. Branch names can only contain letters, numbers, hyphens, underscores, dots, and slashes.`,
   [VmdErrorCode.CONFIG_INVALID_CATEGORY_KEY]: (d) => `Category key "${d?.key}" is invalid. Category keys can only contain letters (including Chinese), numbers (0-9), hyphens (-), and underscores (_). Spaces and URL-reserved characters are not allowed.`,
-  [VmdErrorCode.CONFIG_MISSING_LOCAL_GIT_PATH]: (d) => `LOCAL_GIT_CONFIG.PATH is required when USE_LOCAL_GIT is true. Please specify the absolute path to a local git repository folder in config/min-site.config.ts`,
+  [VmdErrorCode.CONFIG_MISSING_LOCAL_FOLDER_PATH]: (d) => `LOCAL_FOLDER_PATH is required when CONTENT_SOURCE is local-folder. Please specify the absolute path to the local content folder.`,
 
   // Git operation errors
   [VmdErrorCode.GIT_CLONE_FAILED]: (d) => `Failed to clone repository from ${d?.repoUrl || 'unknown address'}`,
@@ -190,6 +194,10 @@ export const ErrorMessages: Record<VmdErrorCode, (details?: Record<string, any>)
   [VmdErrorCode.EXTENSION_POST_LFT_BLOCKQUOTE]: (d) => `Blockquotes are not allowed inside <post> blocks${d?.line ? ` (at line ${d.line})` : ''}`,
   [VmdErrorCode.EXTENSION_POST_LFT_INVALID_SPACING_DUPLICATE]: (d) => `Invalid Post block spacing`,
   [VmdErrorCode.EXTENSION_EMPTY_CUSTOM_BLOCK]: (d) => `Empty custom block detected`,
+  [VmdErrorCode.EXTENSION_CALLOUT_TABLE]: (d) => `Tables are not allowed inside <${d?.kind || 'callout'}> callouts${d?.line ? ` (at line ${d.line})` : ''}`,
+  [VmdErrorCode.EXTENSION_CALLOUT_CODE_BLOCK]: (d) => `Code blocks are not allowed inside <${d?.kind || 'callout'}> callouts; only inline code is allowed${d?.line ? ` (at line ${d.line})` : ''}`,
+  [VmdErrorCode.EXTENSION_CALLOUT_BLOCK_MATH]: (d) => `Block-level math is not allowed inside <${d?.kind || 'callout'}> callouts; only inline math is allowed${d?.line ? ` (at line ${d.line})` : ''}`,
+  [VmdErrorCode.EXTENSION_CALLOUT_IMAGE]: (d) => `Images are not allowed inside <${d?.kind || 'callout'}> callouts; only :thumb small images are allowed${d?.line ? ` (at line ${d.line})` : ''}`,
 
   // Table errors
   [VmdErrorCode.TABLE_INVALID_CONTENT]: (d) => `Invalid table content`,

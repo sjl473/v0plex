@@ -5,33 +5,33 @@ import { parseContentConfig } from '../../vmd_parser/content-config';
 const source = `
 categories:
   manuals:
-    name: "操作手册 中文"
+    name: "Operations Manual"
     path: "content/manuals"
     articles:
       - path: "getting-started/installation.md"
-        tags: ["入门", "安装"]
+        tags: ["Getting started", "Installation"]
       - path: "getting-started/overview.md"
-        tags: ["概览"]
+        tags: ["Overview"]
   guides:
-    name: "使用指南"
+    name: "User Guides"
     path: "content/guides"
     articles:
       - path: "basics/intro.md"
-        tags: ["指南"]
+        tags: ["Guide"]
 `;
 
 test('YAML controls category order, article order, path mappings, and per-article tags', () => {
   const config = parseContentConfig(source);
   assert.deepEqual(Object.keys(config.categories), ['manuals', 'guides']);
-  assert.equal(config.categories.manuals.name, '操作手册 中文');
+  assert.equal(config.categories.manuals.name, 'Operations Manual');
   assert.equal(config.categories.manuals.path, 'content/manuals');
   assert.deepEqual(
     config.categories.manuals.articles.map(article => article.path),
     ['getting-started/installation.md', 'getting-started/overview.md']
   );
-  assert.deepEqual(config.categories.manuals.articles[0].tags, ['入门', '安装']);
-  assert.deepEqual(config.categories.manuals.articles[1].tags, ['概览']);
-  assert.deepEqual(config.categories.guides.articles[0].tags, ['指南']);
+  assert.deepEqual(config.categories.manuals.articles[0].tags, ['Getting started', 'Installation']);
+  assert.deepEqual(config.categories.manuals.articles[1].tags, ['Overview']);
+  assert.deepEqual(config.categories.guides.articles[0].tags, ['Guide']);
 });
 
 test('YAML config rejects absolute paths and path traversal', () => {
@@ -42,8 +42,8 @@ test('YAML config rejects absolute paths and path traversal', () => {
 test('YAML config rejects duplicate article paths and requires tag sequences', () => {
   const duplicated = source.replace('getting-started/overview.md', 'getting-started/installation.md');
   assert.throws(() => parseContentConfig(duplicated), /Duplicate article path/);
-  const missingTags = source.replace('tags: ["指南"]\n', '');
+  const missingTags = source.replace('tags: ["Guide"]\n', '');
   assert.throws(() => parseContentConfig(missingTags), /tags sequence/);
-  const emptyTags = source.replace('tags: ["指南"]', 'tags: []');
+  const emptyTags = source.replace('tags: ["Guide"]', 'tags: []');
   assert.equal(parseContentConfig(emptyTags).categories.guides.articles[0].tags.length, 0);
 });

@@ -11,10 +11,10 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "CLPM-WIKI",
-  description: "信贷相关知识速查网站",
+  title: "V0PLEX",
+  description: "A Markdown documentation site generator with independent category sites.",
   icons: {
-    icon: "/eximbank-rect.svg",
+    icon: "/v0plex_avatar.svg",
   },
 };
 
@@ -24,7 +24,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="zh">
+    <html lang="en">
       <body>
         <CarbonThemeProvider>
           {children}

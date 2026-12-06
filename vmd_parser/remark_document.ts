@@ -1,76 +1,9 @@
-import { toMarkdown } from 'mdast-util-to-markdown';
-import { gfmToMarkdown } from 'mdast-util-gfm';
-import { mathToMarkdown } from 'mdast-util-math';
-import { directiveToMarkdown } from 'mdast-util-directive';
-import type { Image, Root } from 'mdast';
-import type { Node, Parent } from 'unist';
-import { parseVmd } from './remark_compiler';
+import type { Root } from 'mdast';
+import type { Node } from 'unist';
 import {
   vmdChildren,
   type VmdFigureNode
 } from './vmd_ir';
-
-/** Remove VMD-only wrappers while retaining their standard Markdown children. */
-export function stripVmdWrappersInPlace(root: Root): Root {
-  const transform = (node: Node): Node[] => {
-    if (node.type === 'vmdCallout') {
-      return (node as Parent).children.flatMap(transform);
-    }
-    if (node.type === 'vmdTable' && 'table' in node) {
-      return [node.table as Node];
-    }
-    if (node.type === 'vmdFigure') {
-      const figure = node as VmdFigureNode;
-      const image: Image = {
-        type: 'image',
-        url: figure.url,
-        alt: figure.alt,
-        title: figure.title,
-        position: figure.position
-      };
-      return [image];
-    }
-    if (node.type === 'vmdPost' && 'left' in node && 'right' in node) {
-      return [
-        ...(node.left as Parent).children.flatMap(transform),
-        ...(node.right as Parent).children.flatMap(transform)
-      ];
-    }
-    if ('children' in node) {
-      (node as Parent).children = (node as Parent).children.flatMap(transform);
-    }
-    return [node];
-  };
-
-  root.children = root.children.flatMap(transform) as Root['children'];
-  return root;
-}
-
-/** Rewrite real image/figure nodes only; code values are never scanned. */
-export function rewriteImageUrlsInPlace(
-  root: Root,
-  rewrite: (url: string, image: Node) => string
-): Root {
-  const visit = (node: Node): void => {
-    if ((node.type === 'image' || node.type === 'vmdFigure') && 'url' in node && typeof node.url === 'string') {
-      node.url = rewrite(node.url, node);
-    }
-    for (const child of vmdChildren(node)) visit(child);
-  };
-  visit(root);
-  return root;
-}
-
-export function serializeVmdMarkdown(root: Root): string {
-  return toMarkdown(root, {
-    extensions: [gfmToMarkdown(), mathToMarkdown(), directiveToMarkdown()]
-  });
-}
-
-/** Compatibility helper for callers that still provide a Markdown string. */
-export function stripVmdCustomTags(markdown: string): string {
-  return serializeVmdMarkdown(stripVmdWrappersInPlace(parseVmd(markdown)));
-}
 
 function normalizeText(value: string): string {
   return value.replace(/\r\n/g, '\n').replace(/\s+/g, ' ').trim();

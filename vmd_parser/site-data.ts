@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { BUILD_CONFIG } from '../config/site.config';
+import { createEditUrl } from './edit-links';
 import type { CategoriesData, NavigationNode, SiteData, TaggedTitles } from './types';
 
 export interface SiteDataInput {
@@ -17,6 +18,8 @@ export function writeSiteData(projectRoot: string, input: SiteDataInput): void {
   const visit = (nodes: NavigationNode[]): void => {
     for (const node of nodes) {
       if (node.type === 'page') {
+        const editUrl = createEditUrl(node.mdPath);
+        if (editUrl) node.editUrl = editUrl;
         const category = node.category || 'default';
         (categoriesData[category] ||= { articles: [] }).articles.push({
           title: node.title,

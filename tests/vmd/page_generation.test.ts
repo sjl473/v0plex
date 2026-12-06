@@ -30,7 +30,7 @@ test('Babel generates a valid server page, metadata, and escaped article metadat
     categoryName: 'Documentation'
   });
 
-  assert.ok(page.includes('title: "Hello World ${literal} | clpm-wiki"'));
+  assert.ok(page.includes('title: "Hello World ${literal} | v0plex"'));
   assert.ok(page.includes('name: "Author \\"Quoted\\""'));
   assert.ok(page.includes('email: "author@example.com"'));
   assert.ok(page.includes('github: "https://github.com/example"'));
@@ -42,6 +42,21 @@ test('Babel generates a valid server page, metadata, and escaped article metadat
   const metadata = page.indexOf('v0plex-article-meta');
   assert.ok(h1 >= 0 && metadata > h1);
 
+  const source = ts.createSourceFile('page.tsx', page, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  assert.deepEqual((source as any).parseDiagnostics, []);
+});
+
+test('Mermaid code remains a multiline JavaScript string in generated TSX', () => {
+  const compiled = compileWithRemark('```mermaid\nflowchart TD\n  A[Start] --> B[Finish]\n```\n', { util: assets });
+  const page = generatePage({
+    content: compiled.html,
+    title: 'Diagram',
+    createdAt: '2026-01-01',
+    lastUpdatedAt: '2026-01-02',
+    authors: [],
+  });
+  assert.ok(page.includes('Mermaidvmd'));
+  assert.ok(page.includes('code={"flowchart TD\\n'));
   const source = ts.createSourceFile('page.tsx', page, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   assert.deepEqual((source as any).parseDiagnostics, []);
 });

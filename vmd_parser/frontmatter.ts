@@ -2,7 +2,7 @@ import matter from 'gray-matter';
 import type { FrontMatterAttributes, ParseResult } from './types';
 
 
-/** Single frontmatter implementation shared by compilation, search and downloads. */
+/** Single frontmatter implementation shared by compilation and search. */
 export function parseFrontmatterDocument(content: string): ParseResult {
   if (!content.startsWith('---')) {
     return { attributes: {}, body: content, frontmatterLineCount: 0 };

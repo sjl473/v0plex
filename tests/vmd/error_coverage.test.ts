@@ -150,6 +150,74 @@ test('E4014 empty callout is rejected', () => {
   expectCode(VmdErrorCode.EXTENSION_EMPTY_CUSTOM_BLOCK, ':::info\n:::\n');
 });
 
+test('E4015 callouts reject tables recursively', () => {
+  expectCode(VmdErrorCode.EXTENSION_CALLOUT_TABLE, [
+    ':::info',
+    '',
+    '| Forbidden | Table |',
+    '| --- | --- |',
+    '| x | y |',
+    '',
+    ':::',
+    ''
+  ].join('\n'));
+  expectCode(VmdErrorCode.EXTENSION_CALLOUT_TABLE, [
+    '::::info',
+    ':::warning',
+    '',
+    '| Nested | Table |',
+    '| --- | --- |',
+    '| x | y |',
+    '',
+    ':::',
+    '::::',
+    ''
+  ].join('\n'));
+});
+
+test('E4016 callouts reject fenced code but not inline code', () => {
+  expectCode(VmdErrorCode.EXTENSION_CALLOUT_CODE_BLOCK, [
+    ':::warning',
+    'Inline `code` is allowed.',
+    '',
+    '```ts',
+    'const forbidden = true',
+    '```',
+    ':::',
+    ''
+  ].join('\n'));
+});
+
+test('E4017 callouts reject block math but not inline math', () => {
+  expectCode(VmdErrorCode.EXTENSION_CALLOUT_BLOCK_MATH, [
+    ':::success',
+    'Inline $x^2$ is allowed.',
+    '',
+    '$$',
+    'x + y',
+    '$$',
+    ':::',
+    ''
+  ].join('\n'));
+});
+
+test('E4018 callouts reject ordinary images and image references recursively', () => {
+  expectCode(VmdErrorCode.EXTENSION_CALLOUT_IMAGE, [
+    ':::info',
+    '- ![Forbidden](image.png)',
+    ':::',
+    ''
+  ].join('\n'));
+  expectCode(VmdErrorCode.EXTENSION_CALLOUT_IMAGE, [
+    ':::info',
+    '![Forbidden reference][logo]',
+    ':::',
+    '',
+    '[logo]: image.png',
+    ''
+  ].join('\n'));
+});
+
 test('E4102 native table and grid reject regular images and thumbnails', () => {
   expectCode(VmdErrorCode.TABLE_DISALLOWED_IMAGE, '| A |\n| --- |\n| ![x](x.png) |\n');
   expectCode(VmdErrorCode.TABLE_DISALLOWED_IMAGE, [

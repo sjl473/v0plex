@@ -94,7 +94,7 @@ export const BUILD_CONFIG = {
 // Allowed frontmatter tag values
 export const TAGS_CONFIG = {
   tags: [
-    '操作手册'
+    'Documentation'
   ] as string[],
 } as const;
 
@@ -118,11 +118,6 @@ export interface SiteStrings {
   };
   footer: {
     siteName: string;
-    version: string;
-    versionLabel: string;
-    lastUpdated: string;
-    copyright: string;
-    copyrightSymbol: string;
   };
   pageNav: {
     home: string;
@@ -175,89 +170,84 @@ export interface SiteStrings {
   tagsLabel: string;
 }
 
-export const ZH_STRINGS: SiteStrings = {
+export const EN_STRINGS: SiteStrings = {
   sidebar: {
-    searchPlaceholder: '搜索内容...',
-    searchResults: '搜索结果',
-    noResults: '无搜索结果',
-    hits: '次匹配',
-    collapse: '收起',
-    expand: '展开',
-    clearSearch: '清除搜索',
-    allPosts: '所有文章',
-    catalog: '目录',
-    index: '首页',
+    searchPlaceholder: 'Search content...',
+    searchResults: 'Search results',
+    noResults: 'No search results',
+    hits: 'matches',
+    collapse: 'Collapse',
+    expand: 'Expand',
+    clearSearch: 'Clear search',
+    allPosts: 'All articles',
+    catalog: 'Contents',
+    index: 'Home',
   },
   header: {
-    siteTitle: 'clpm-wiki',
-    switchToDark: '切换深色模式',
-    switchToLight: '切换浅色模式',
+    siteTitle: 'v0plex',
+    switchToDark: 'Switch to dark mode',
+    switchToLight: 'Switch to light mode',
   },
   footer: {
-    siteName: 'clpm-wiki',
-    version: '0.2',
-    versionLabel: '版本',
-    lastUpdated: '{date}',
-    copyright: '2026 信科部开发一处',
-    copyrightSymbol: '©',
+    siteName: 'v0plex',
   },
   pageNav: {
-    home: '首页',
-    previousPage: '上一页',
-    nextPage: '下一页',
-    none: '无',
+    home: 'Home',
+    previousPage: 'Previous page',
+    nextPage: 'Next page',
+    none: 'None',
   },
   toc: {
-    onThisPage: '本页目录',
-    noHeadings: '无标题',
+    onThisPage: 'On this page',
+    noHeadings: 'No headings',
   },
   codeBlock: {
-    copyCode: '复制代码',
-    from: '来源',
+    copyCode: 'Copy code',
+    from: 'Source',
   },
   boxes: {
-    infoDefault: '注意: ',
-    warningDefault: '警告: ',
-    successDefault: '关于: ',
-    errorDefault: '错误',
+    infoDefault: 'Info: ',
+    warningDefault: 'Warning: ',
+    successDefault: 'Success: ',
+    errorDefault: 'Error: ',
   },
   code: {
-    loading: '加载代码中...',
-    error: '加载代码失败',
+    loading: 'Loading code...',
+    error: 'Failed to load code',
   },
   postModal: {
-    zoomBack: '缩小返回',
-    previousImage: '上一张图片',
-    nextImage: '下一张图片',
-    previous: '上一张',
-    next: '下一张',
+    zoomBack: 'Close zoom',
+    previousImage: 'Previous image',
+    nextImage: 'Next image',
+    previous: 'Previous',
+    next: 'Next',
   },
   pageMeta: {
-    created: '创建时间',
-    updated: '更新时间',
-    author: '作者: ',
-    timeLabel: '时间: ',
+    created: 'Created',
+    updated: 'Updated',
+    author: 'Author: ',
+    timeLabel: 'Date: ',
   },
   editThisPage: {
-    label: '下载此页面',
+    label: 'Edit this page',
   },
   tablePagination: {
-    itemsPerPage: '条数',
-    previous: '上一页',
-    next: '下一页',
+    itemsPerPage: 'Rows',
+    previous: 'Previous page',
+    next: 'Next page',
   },
   breadcrumb: {
-    label: '目录：',
+    label: 'Location:',
   },
-  tagsLabel: '标签: ',
+  tagsLabel: 'Tags: ',
 };
 
 export function getStrings(): SiteStrings {
-  return ZH_STRINGS;
+  return EN_STRINGS;
 }
 
 export function formatDate(date: Date): string {
-  return date.toLocaleDateString('zh-CN', {
+  return date.toLocaleDateString('en-US', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',

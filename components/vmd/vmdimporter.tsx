@@ -17,8 +17,9 @@ import {Smallimgvmd} from './smallimgvmd';
 // 4. Code
 import {Blockcodevmd, Inlinecodevmd} from './codevmd';
 
-// 5. Math
+// 5. Math and diagrams
 import {Blockmathvmd, Inlinemathvmd} from './mathvmd';
+import {Mermaidvmd} from './mermaidvmd';
 
 // 6. Blockquotes & Boxes
 import {Blockquotevmd} from './blockquotevmd';
@@ -64,6 +65,7 @@ export {
     Blockcodevmd,
     Inlinemathvmd,
     Blockmathvmd,
+    Mermaidvmd,
     Blockquotevmd,
     Infovmd,
     Warningvmd,
@@ -108,6 +110,7 @@ const VmdComponents = {
     Blockcodevmd,
     Inlinemathvmd,
     Blockmathvmd,
+    Mermaidvmd,
     Blockquotevmd,
     Infovmd,
     Warningvmd,

@@ -1,0 +1,221 @@
+#!/usr/bin/env bash
+# Docker workflow: build, compile, export, pack, and load.
+set -euo pipefail
+
+PROJECT_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$PROJECT_ROOT"
+
+BUILDER_IMAGE=""
+OFFLINE_IMAGE=""
+CONTAINER=""
+WORKSPACE="/workspace/v0plex"
+
+usage() {
+  cat <<'EOF'
+Usage:
+  ./docker/v0plex build <image> <container>
+  ./docker/v0plex compile <container> [--archive]
+  ./docker/v0plex export <container>
+  ./docker/v0plex pack <container> <offline-image>
+  ./docker/v0plex load <offline-image> <container>
+
+No default image or container name is used.
+EOF
+}
+
+require_docker() {
+  command -v docker >/dev/null 2>&1 || {
+    echo "ERROR: Docker is not installed." >&2
+    exit 1
+  }
+  docker info >/dev/null 2>&1 || {
+    echo "ERROR: Docker daemon is not available." >&2
+    exit 1
+  }
+}
+
+load_env() {
+  if [[ ! -f .env ]]; then
+    echo "ERROR: .env not found. Copy .env.example to .env and configure it." >&2
+    exit 1
+  fi
+  set -a
+  # shellcheck disable=SC1091
+  . ./.env
+  set +a
+}
+
+require_container() {
+  if ! docker container inspect "$CONTAINER" >/dev/null 2>&1; then
+    echo "ERROR: Container $CONTAINER not found. Run build or load first." >&2
+    exit 1
+  fi
+  if [[ "$(docker inspect -f '{{.State.Running}}' "$CONTAINER")" != "true" ]]; then
+    docker start "$CONTAINER" >/dev/null
+  fi
+}
+
+start_container() {
+  local image="$1"
+  docker rm -f "$CONTAINER" >/dev/null 2>&1 || true
+  echo "[docker] Starting container $CONTAINER from image $image..."
+  docker run -d --name "$CONTAINER" "$image" >/dev/null
+}
+
+build_image() {
+  local build_args=()
+  for key in HTTP_PROXY HTTPS_PROXY ALL_PROXY NO_PROXY http_proxy https_proxy all_proxy no_proxy; do
+    if [[ -n "${!key:-}" ]]; then
+      build_args+=(--build-arg "$key=${!key}")
+    fi
+  done
+
+  echo "[docker] Building image and installing dependencies with host proxy settings..."
+  # Host networking makes a localhost proxy on the host reachable during build.
+  docker build --network=host "${build_args[@]}" -f docker/Dockerfile -t "$BUILDER_IMAGE" .
+
+  # Proxy values are temporary build inputs, never container environment values.
+  unset HTTP_PROXY HTTPS_PROXY ALL_PROXY NO_PROXY http_proxy https_proxy all_proxy no_proxy
+  start_container "$BUILDER_IMAGE"
+  echo "[docker] Ready: $CONTAINER. No site compilation was performed."
+}
+
+stage_local_content() {
+  if [[ "${CONTENT_SOURCE:-git}" != "local-folder" ]]; then
+    return
+  fi
+  if [[ -z "${LOCAL_FOLDER_PATH:-}" || ! -d "$LOCAL_FOLDER_PATH" ]]; then
+    echo "ERROR: LOCAL_FOLDER_PATH must point to a local content folder." >&2
+    exit 1
+  fi
+
+  echo "[docker] Copying Local folder content..."
+  docker exec "$CONTAINER" sh -c 'rm -rf /content && mkdir -p /content'
+  docker cp "$LOCAL_FOLDER_PATH/." "$CONTAINER:/content/"
+}
+
+stage_source() {
+  echo "[docker] Copying source using .dockerignore..."
+  docker exec "$CONTAINER" sh -c "rm -rf '$WORKSPACE' && mkdir -p '$WORKSPACE'"
+  # Docker root patterns (/path) become tar member patterns (./path).
+  tar -C "$PROJECT_ROOT" --exclude-from=<(sed 's#^/#./#' .dockerignore) -cf - . | \
+    docker exec -i "$CONTAINER" tar -C "$WORKSPACE" -xf -
+  docker exec "$CONTAINER" ln -sfn /opt/deps/node_modules "$WORKSPACE/node_modules"
+}
+
+compile_site() {
+  load_env
+  require_container
+  stage_local_content
+  stage_source
+
+  echo "[docker] Compiling static site..."
+  if [[ "${1:-}" == "--archive" ]]; then
+    docker exec --env-file .env -e V0PLEX_DOCKER=true -w "$WORKSPACE" "$CONTAINER" \
+      sh -c 'echo verify-deps-before-run=false > .npmrc && pnpm run export -- --archive'
+  else
+    docker exec --env-file .env -e V0PLEX_DOCKER=true -w "$WORKSPACE" "$CONTAINER" \
+      sh -c 'echo verify-deps-before-run=false > .npmrc && pnpm run export'
+  fi
+  echo "[docker] Compilation complete inside $CONTAINER. Output has not been exported."
+}
+
+export_site() {
+  require_container
+  docker exec "$CONTAINER" test -f "$WORKSPACE/gh-page-output/index.html" || {
+    echo "ERROR: No compiled site found. Run compile first." >&2
+    exit 1
+  }
+
+  local output_tmp="$PROJECT_ROOT/gh-page-output.export.tmp"
+  local archive_tmp="$PROJECT_ROOT/vmd-archive.zip.export.tmp"
+  rm -rf "$output_tmp" "$archive_tmp"
+  mkdir -p "$output_tmp"
+  trap 'rm -rf "$output_tmp" "$archive_tmp"' EXIT
+
+  echo "[docker] Exporting static site..."
+  docker cp "$CONTAINER:$WORKSPACE/gh-page-output/." "$output_tmp/"
+  rm -rf "$PROJECT_ROOT/gh-page-output"
+  mv "$output_tmp" "$PROJECT_ROOT/gh-page-output"
+
+  if docker exec "$CONTAINER" test -f "$WORKSPACE/vmd-archive.zip"; then
+    docker cp "$CONTAINER:$WORKSPACE/vmd-archive.zip" "$archive_tmp"
+    mv "$archive_tmp" "$PROJECT_ROOT/vmd-archive.zip"
+  else
+    rm -f "$PROJECT_ROOT/vmd-archive.zip"
+  fi
+
+  trap - EXIT
+  echo "[docker] Exported: gh-page-output/"
+}
+
+pack_container() {
+  require_container
+  local archive_tmp="$PROJECT_ROOT/v0plex-offline.tar.gz.tmp"
+  rm -f "$archive_tmp"
+  trap 'rm -f "$archive_tmp"' EXIT
+
+  echo "[docker] Packing $CONTAINER..."
+  docker commit "$CONTAINER" "$OFFLINE_IMAGE" >/dev/null
+  docker save "$OFFLINE_IMAGE" | gzip > "$archive_tmp"
+  mv "$archive_tmp" "$PROJECT_ROOT/v0plex-offline.tar.gz"
+  trap - EXIT
+  echo "[docker] Replaced: v0plex-offline.tar.gz"
+}
+
+load_container() {
+  if [[ ! -f v0plex-offline.tar.gz ]]; then
+    echo "ERROR: v0plex-offline.tar.gz not found." >&2
+    exit 1
+  fi
+
+  echo "[docker] Loading offline image..."
+  docker load -i v0plex-offline.tar.gz
+  start_container "$OFFLINE_IMAGE"
+  echo "[docker] Restored: $CONTAINER"
+}
+
+COMMAND="${1:-}"
+if [[ $# -gt 0 ]]; then shift; fi
+require_docker
+
+case "$COMMAND" in
+  build)
+    [[ $# -eq 2 ]] || { usage >&2; exit 1; }
+    BUILDER_IMAGE="$1"
+    CONTAINER="$2"
+    build_image
+    ;;
+  compile)
+    if [[ $# -lt 1 || $# -gt 2 || ( $# -eq 2 && "$2" != "--archive" ) ]]; then
+      usage >&2
+      exit 1
+    fi
+    CONTAINER="$1"
+    compile_site "${2:-}"
+    ;;
+  export)
+    [[ $# -eq 1 ]] || { usage >&2; exit 1; }
+    CONTAINER="$1"
+    export_site
+    ;;
+  pack)
+    [[ $# -eq 2 ]] || { usage >&2; exit 1; }
+    CONTAINER="$1"
+    OFFLINE_IMAGE="$2"
+    pack_container
+    ;;
+  load)
+    [[ $# -eq 2 ]] || { usage >&2; exit 1; }
+    OFFLINE_IMAGE="$1"
+    CONTAINER="$2"
+    load_container
+    ;;
+  help|-h|--help)
+    usage
+    ;;
+  *)
+    usage >&2
+    exit 1
+    ;;
+esac
