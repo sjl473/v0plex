@@ -25,6 +25,8 @@ export interface PageGeneratorInput {
   folderPath?: string;
   tags?: string[];
   categoryName?: string;
+  /** Render a non-fatal article compilation error instead of article content. */
+  compileError?: string;
 }
 
 function attribute(name: string, value: string): t.JSXAttribute {
@@ -129,7 +131,10 @@ function importDefault(module: string, name: string): t.ImportDeclaration {
 
 /** Generate a Next.js Server Component and metadata through Babel's TSX AST. */
 export function generatePage(input: PageGeneratorInput): string {
-  const content = parseContent(input.content);
+  const source = input.compileError === undefined
+    ? input.content
+    : `<H1vmd>compile erro</H1vmd><pre>{${JSON.stringify(input.compileError)}}</pre>`;
+  const content = parseContent(source);
   const used = usedComponents(content);
 
 

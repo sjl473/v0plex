@@ -11,7 +11,7 @@ import { resolveAuthors, resolveDate, validateFrontmatter } from './metadata';
 import { generatePage } from './page_generator';
 import { writeSiteData } from './site-data';
 import { SITE_TITLE_BASE, BUILD_CONFIG } from '../config/site.config';
-import type { ImageReference, NavigationNode } from './types';
+import type { AuthorInfo, ImageReference, NavigationNode } from './types';
 
 export { createVmdError, isVmdError, VmdError, VmdErrorCode, wrapError, type ErrorLocation } from './errors';
 export type {
@@ -132,6 +132,16 @@ export class VmdUtil extends AssetManager {
   ): void {
     const source = path.resolve(categoryRoot, article.path);
     const relativePath = path.relative(this.projectRoot, source);
+    const fallbackDate = new Date().toISOString().slice(0, 10);
+    let title = path.basename(article.path).replace(/\.(md|mdx)$/i, '');
+    let content = '';
+    let createdAt = fallbackDate;
+    let lastUpdatedAt = fallbackDate;
+    let authors: AuthorInfo[] = [];
+    let generatedFiles: string[] = [];
+    let usedImages: ImageReference[] = [];
+    let compileError: string | undefined;
+
     try {
       if (!fs.existsSync(source) || !fs.statSync(source).isFile()) {
         throw new Error(`Article does not exist: ${source}`);
@@ -142,78 +152,93 @@ export class VmdUtil extends AssetManager {
       validateFrontmatter(attributes, relativePath);
       if (!body.trim().startsWith('# ')) throw new Error(`${relativePath}: article must start with H1`);
 
-      const title = attributes.title || path.basename(article.path).replace(/\.(md|mdx)$/i, '');
+      title = attributes.title || title;
       const { MarkdownCompiler } = require('./remark_compiler');
       const compiler = new MarkdownCompiler(this, this.projectRoot);
       const result = compiler.compile(body, attributes, relativePath, frontmatterLineCount);
-      const createdAt = resolveDate(attributes.created_at || '', source, contentRoot, 'earliest');
-      const lastUpdatedAt = resolveDate(attributes.last_updated_at || '', source, contentRoot, 'latest');
-      const authors = resolveAuthors(attributes.authors, source, contentRoot);
-      const outputDirectory = path.join(
-        this.projectRoot,
-        BUILD_CONFIG.APP_DIR,
-        BUILD_CONFIG.OUT_DIR,
-        path.basename(this.articleRoute(source))
-      );
-      fs.mkdirSync(outputDirectory, { recursive: true });
-      fs.writeFileSync(path.join(outputDirectory, 'page.tsx'), generatePage({
-        content: result.html,
-        title: result.title || title,
-        createdAt,
-        lastUpdatedAt,
-        authors,
-        folderPath: path.dirname(article.path) === '.' ? '' : path.dirname(article.path),
-        tags: article.tags,
-        categoryName: this.categories[this.category] || this.category
-      }));
-
-      const folders = article.path.split('/').slice(0, -1);
-      let navigation = this.navigation;
-      for (const folder of folders) {
-        let group = navigation.find(node => node.type === 'folder' && node.title === folder);
-        if (!group) {
-          group = {
-            title: folder,
-            type: 'folder',
-            path: '',
-            hash: '',
-            mdPath: '',
-            tsxPath: '',
-            codeFiles: [],
-            images: [],
-            tags: [],
-            children: []
-          };
-          navigation.push(group);
-        }
-        navigation = group.children;
-      }
-      navigation.push({
-        title,
-        type: 'page',
-        path: this.articleRoute(source),
-        hash: path.basename(this.articleRoute(source)),
-        mdPath: relativePath,
-        tsxPath: path.join(path.relative(this.projectRoot, outputDirectory), 'page.tsx'),
-        codeFiles: result.generatedFiles.map((file: string) => ({
-          originalPath: '',
-          hashPath: path.join(BUILD_CONFIG.VMD_CODE_DIR, file)
-        })),
-        images: result.usedImages.map((image: ImageReference) => ({
-          originalName: image.originalName,
-          hashPath: path.join(BUILD_CONFIG.VMD_IMAGE_DIR, image.hashName)
-        })),
-        tags: article.tags,
-        children: [],
-        category: this.category,
-        createdAt,
-        lastUpdatedAt,
-        author: authors,
-        folderPath: folders.join('/')
-      });
+      content = result.html;
+      title = result.title || title;
+      createdAt = resolveDate(attributes.created_at || '', source, contentRoot, 'earliest');
+      lastUpdatedAt = resolveDate(attributes.last_updated_at || '', source, contentRoot, 'latest');
+      authors = resolveAuthors(attributes.authors, source, contentRoot);
+      generatedFiles = result.generatedFiles;
+      usedImages = result.usedImages;
     } catch (error) {
-      this.record(error, VmdErrorCode.BUILD_ERROR, { file: relativePath });
+      // Article errors are visible on their own routes without stopping other pages.
+      const articleError = error instanceof VmdError
+        ? error
+        : createVmdError(
+            VmdErrorCode.BUILD_ERROR,
+            { details: error instanceof Error ? error.message : String(error) },
+            { file: relativePath }
+          );
+      compileError = articleError.format();
+      console.error(compileError);
     }
+
+    const outputDirectory = path.join(
+      this.projectRoot,
+      BUILD_CONFIG.APP_DIR,
+      BUILD_CONFIG.OUT_DIR,
+      path.basename(this.articleRoute(source))
+    );
+    fs.mkdirSync(outputDirectory, { recursive: true });
+    fs.writeFileSync(path.join(outputDirectory, 'page.tsx'), generatePage({
+      content,
+      title,
+      createdAt,
+      lastUpdatedAt,
+      authors,
+      folderPath: path.dirname(article.path) === '.' ? '' : path.dirname(article.path),
+      tags: article.tags,
+      categoryName: this.categories[this.category] || this.category,
+      compileError
+    }));
+
+    const folders = article.path.split('/').slice(0, -1);
+    let navigation = this.navigation;
+    for (const folder of folders) {
+      let group = navigation.find(node => node.type === 'folder' && node.title === folder);
+      if (!group) {
+        group = {
+          title: folder,
+          type: 'folder',
+          path: '',
+          hash: '',
+          mdPath: '',
+          tsxPath: '',
+          codeFiles: [],
+          images: [],
+          tags: [],
+          children: []
+        };
+        navigation.push(group);
+      }
+      navigation = group.children;
+    }
+    navigation.push({
+      title,
+      type: 'page',
+      path: this.articleRoute(source),
+      hash: path.basename(this.articleRoute(source)),
+      mdPath: relativePath,
+      tsxPath: path.join(path.relative(this.projectRoot, outputDirectory), 'page.tsx'),
+      codeFiles: generatedFiles.map((file: string) => ({
+        originalPath: '',
+        hashPath: path.join(BUILD_CONFIG.VMD_CODE_DIR, file)
+      })),
+      images: usedImages.map((image: ImageReference) => ({
+        originalName: image.originalName,
+        hashPath: path.join(BUILD_CONFIG.VMD_IMAGE_DIR, image.hashName)
+      })),
+      tags: article.tags,
+      children: [],
+      category: this.category,
+      createdAt,
+      lastUpdatedAt,
+      author: authors,
+      folderPath: folders.join('/')
+    });
   }
 
   private generateIndex(): void {
