@@ -82,7 +82,7 @@ export default function HomePage() {
               <h1 className="cds--type-productive-heading-05">
                 V0PLEX
               </h1>
-              <p className="cds--type-body-long-01">
+              <p className="cds--type-body-long-02">
                 A Markdown documentation generator for independent, offline-ready category sites.
               </p>
               <p className="cds--type-body-short-01">

@@ -6,7 +6,7 @@ import styles from "./announcement.module.css";
 export function Announcement() {
   return (
     <Theme>
-      <p className={`cds--type-body-long-01 ${styles.intro}`}>
+      <p className={`cds--type-body-long-02 ${styles.intro}`}>
         Build focused documentation sites from one Markdown grammar and one canonical IR.
       </p>
       <OrderedList className={styles.list}>

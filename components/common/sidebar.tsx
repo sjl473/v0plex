@@ -323,7 +323,7 @@ export default function Sidebar({isMobileOpen, onCloseMobile, width, onResize}: 
         const isActive = isActivePage(pathname, item)
         const isExpanded = shouldExpand(pathname, item, itemId, manuallyExpandedItems, manuallyCollapsedItems)
         const hasChildren = item.children && item.children.length > 0
-        const paddingLeft = `${0.3 + (level * 0.1)}rem`
+        const paddingLeft = `${0.5 + level}rem`
 
         return (<div key={itemId}>
             <div
@@ -405,7 +405,7 @@ export default function Sidebar({isMobileOpen, onCloseMobile, width, onResize}: 
                     <div className={styles.directoryStructureContent}>
                         <div
                             className={`${styles.navItem} ${(pathname === '/' || (/^\/[^/]+\/\s*$/.test(pathname) && pathname.split('/').filter(Boolean).length === 1)) ? styles.active : ''}`}
-                            style={{paddingLeft: '0.3rem'}}
+                            style={{paddingLeft: '0.5rem'}}
                         >
                             <Link href="/" className={styles.navItemLink} onClick={onCloseMobile}>
                                 <span className={styles.navItemText}>{strings.sidebar.index}</span>

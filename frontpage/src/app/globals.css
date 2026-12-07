@@ -1,5 +1,23 @@
 @layer reset, overrides;
 
+:root {
+  --layout-content-padding: 1rem;
+  --layout-max-width: 99rem;
+  --layout-header-height: 3rem;
+}
+
+@media (min-width: 42rem) {
+  :root {
+    --layout-content-padding: 2rem;
+  }
+}
+
+@media (min-width: 99rem) {
+  :root {
+    --layout-content-padding: 2.5rem;
+  }
+}
+
 @layer reset {
   html,
   body {

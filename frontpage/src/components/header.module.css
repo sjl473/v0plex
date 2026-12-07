@@ -4,7 +4,7 @@
   left: 0;
   right: 0;
   width: 100%;
-  height: 48px;
+  height: var(--layout-header-height);
   background-color: #161616;
   border-bottom: 1px solid #393939;
   z-index: 1000;
@@ -18,23 +18,11 @@
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  max-width: 99rem;
+  max-width: var(--layout-max-width);
   height: 100%;
   margin-inline: auto;
-  padding-inline: calc(var(--cds-grid-gutter) / 2);
+  padding-inline: var(--layout-content-padding);
   box-sizing: border-box;
-}
-
-@media (min-width: 42rem) {
-  .headerInner {
-    padding-inline: calc(1rem + var(--cds-grid-gutter) / 2);
-  }
-}
-
-@media (min-width: 99rem) {
-  .headerInner {
-    padding-inline: calc(1.5rem + var(--cds-grid-gutter) / 2);
-  }
 }
 
 .headerBrand,
@@ -45,7 +33,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  height: 48px;
+  height: var(--layout-header-height);
+  font-size: 0.875rem;
   font-weight: 600;
 }
 

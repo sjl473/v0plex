@@ -17,12 +17,14 @@ export function Footer() {
   }, []);
   return (
     <footer className={styles.footer}>
-      <span className={styles.brand}>v0plex</span>
-      <div className={styles.author}>
-        <span>
-          sjl473 · <a href="mailto:sjl473@outlook.com">sjl473@outlook.com</a>
-        </span>
-        <span>Last built: {buildTime}</span>
+      <div className={styles.footerInner}>
+        <span className={styles.brand}>v0plex</span>
+        <div className={styles.author}>
+          <span>
+            sjl473 · <a href="mailto:sjl473@outlook.com">sjl473@outlook.com</a>
+          </span>
+          <span>Last built: {buildTime}</span>
+        </div>
       </div>
     </footer>
   );

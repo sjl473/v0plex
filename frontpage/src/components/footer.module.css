@@ -1,17 +1,26 @@
 .footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
   width: 100%;
-  box-sizing: border-box;
-  padding: 1rem 2rem;
+  padding-block: 1rem;
   border-top: 1px solid var(--cds-border-subtle);
   color: var(--cds-text-secondary);
   font-size: 0.875rem;
+  box-sizing: border-box;
+}
+
+.footerInner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin-inline: auto;
+  padding-inline: var(--layout-content-padding);
+  box-sizing: border-box;
 }
 
 .brand {
+  flex-shrink: 0;
   color: var(--cds-text-primary);
   font-weight: 600;
 }
@@ -20,6 +29,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
+  min-width: 0;
   text-align: right;
 }
 
@@ -30,16 +40,4 @@
 
 .author a:hover {
   text-decoration: underline;
-}
-
-@media (max-width: 40rem) {
-  .footer {
-    align-items: flex-start;
-    flex-direction: column;
-    padding: 1rem;
-  }
-
-  .author {
-    text-align: left;
-  }
 }

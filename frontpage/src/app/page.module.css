@@ -9,3 +9,7 @@
   flex: 1;
   padding: 4.5rem 0 3rem;
 }
+
+.pageMain p {
+  max-width: 75ch;
+}

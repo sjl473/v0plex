@@ -13,7 +13,6 @@ import PageNavigation from "@/components/common/page-navigation";
 import { LAYOUT_CONFIG } from "@/config/site.config";
 
 const SIDEBAR_WIDTH = LAYOUT_CONFIG.SIDEBAR_WIDTH;
-const LEFT_CONTENT_OFFSET = LAYOUT_CONFIG.LEFT_CONTENT_OFFSET;
 
 export default function ClientLayout({
                                          children,
@@ -34,9 +33,6 @@ export default function ClientLayout({
     useEffect(() => {
         if (typeof document !== 'undefined') {
             document.documentElement.style.setProperty('--sidebar-width', `${SIDEBAR_WIDTH}px`)
-            document.documentElement.style.setProperty('--content-left-offset-pc', LEFT_CONTENT_OFFSET.pc)
-            document.documentElement.style.setProperty('--content-left-offset-tablet', LEFT_CONTENT_OFFSET.tablet)
-            document.documentElement.style.setProperty('--content-left-offset-mobile', LEFT_CONTENT_OFFSET.mobile)
         }
     }, [])
 

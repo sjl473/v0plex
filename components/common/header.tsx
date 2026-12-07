@@ -24,7 +24,7 @@ export default function Header({onToggleSidebar, isSidebarOpen}: CarbonHeaderPro
                 <span className={styles.hamburgerLine}></span>
             </button>
             <Link href="/" className={styles.logoLink} aria-label="v0plex home">
-                <img src="/v0plex_avatar.svg" alt="" width={20} height={20} className={styles.logoImg} />
+                <img src="/v0plex_avatar.svg" alt="" width={24} height={24} className={styles.logoImg} />
                 <span>v0plex</span>
             </Link>
         </div>

@@ -28,8 +28,8 @@
     margin-top: 0;
     padding-top: 0;
     /* Force footer to bottom: ensure minimum height fills viewport minus header */
-    min-height: calc(100vh - 32px);
-    min-height: calc(100dvh - 32px - env(safe-area-inset-bottom, 0px));
+    min-height: calc(100vh - var(--layout-header-height));
+    min-height: calc(100dvh - var(--layout-header-height) - env(safe-area-inset-bottom, 0px));
 }
 
 .contentWrapper {
@@ -38,7 +38,7 @@
     /* Hide overflow to prevent horizontal scroll */
     overflow-x: hidden;
     /* PC layout uses pc offset */
-    padding: 2rem 2rem 0 var(--content-left-offset-pc);
+    padding: 2rem var(--layout-content-padding) 0;
     word-wrap: break-word;
     overflow-wrap: break-word;
     box-sizing: border-box;
@@ -50,7 +50,7 @@
 @media (max-width: 1024px) and (min-width: 601px) {
     .contentWrapper {
         /* Tablet layout uses tablet offset */
-        padding: 1.5rem 1.5rem 0 var(--content-left-offset-tablet);
+        padding: 1.5rem var(--layout-content-padding) 0;
     }
 }
 
@@ -124,12 +124,6 @@
     }
 }
 
-@media (min-width: 2500px) {
-    .contentWrapper {
-        max-width: 60%; /* Limit to 60% only for extreme zoom-out or ultra-wide screens */
-    }
-}
-
 @media (max-width: 600px) {
     .mainContent {
         margin-left: 0 !important;
@@ -139,7 +133,7 @@
 
     .contentWrapper {
         /* Mobile layout: match header padding */
-        padding: 1rem 1rem 0 var(--content-left-offset-mobile) !important;
+        padding: 1rem var(--layout-content-padding) 0 !important;
         width: 100%;
         max-width: 100%;
         box-sizing: border-box;

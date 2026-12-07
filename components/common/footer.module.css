@@ -1,102 +1,59 @@
 .footer {
-    background: var(--bg-primary, #161616);
-    margin: 0;
-    padding: 0;
-    padding-bottom: env(safe-area-inset-bottom, 0);
-    width: 100%;
-    border-top: 1px solid var(--border-subtle, #393939);
-    margin-top: auto;
-    box-sizing: border-box;
-    flex-shrink: 0;
     position: relative;
+    flex-shrink: 0;
+    width: 100%;
+    margin: auto 0 0;
+    padding: 0 0 env(safe-area-inset-bottom, 0);
+    box-sizing: border-box;
+    background: var(--bg-primary, #161616);
+    border-top: 1px solid var(--border-subtle, #393939);
 }
 
-/* Full-width divider at top */
 .dividerFull {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    height: 1px;
-    background: var(--border-subtle, #393939);
+    display: none;
 }
 
 .main {
-    padding: 1rem 2rem 1rem var(--content-left-offset-pc);
-    margin: 0;
     width: 100%;
+    margin: 0;
+    padding: 1rem var(--layout-content-padding);
     box-sizing: border-box;
 }
 
-/* Tablet layout */
-@media (max-width: 1024px) and (min-width: 601px) {
-    .main {
-        padding: 1rem 1.5rem 1rem var(--content-left-offset-tablet);
-    }
-}
-
-/* Flex layout: logo left, everything else right */
 .container {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 2rem;
+    gap: 1rem;
     width: 100%;
 }
 
-/* Logo on the left */
 .logo {
-    font-family: 'IBM Plex Sans', "Helvetica Neue", Arial, sans-serif;
-    font-weight: 600;
-    font-size: 0.875rem;
-    color: var(--text-primary, #f4f4f4);
-    letter-spacing: 0;
     flex-shrink: 0;
+    color: var(--text-primary, #f4f4f4);
+    font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
     line-height: 1.25;
 }
 
-/* Right side content - all meta rows stacked */
 .rightContent {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
     gap: 0.25rem;
+    min-width: 0;
     text-align: right;
 }
 
-/* Each meta row */
 .metaRow {
+    max-width: 100%;
     font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
     font-size: 0.75rem;
     line-height: 1.25;
+    overflow-wrap: anywhere;
 }
 
 .metaItem {
-    color: #ffffff;
-}
-
-.copyright {
-    color: #a0a0a0;
-}
-
-/* Mobile: vertical stack */
-@media (max-width: 600px) {
-    .main {
-        padding: 1rem 1rem 1rem var(--content-left-offset-mobile);
-        box-sizing: border-box;
-    }
-
-    .container {
-        flex-direction: column;
-        gap: 0.75rem;
-        width: 100%;
-        box-sizing: border-box;
-    }
-
-    .rightContent {
-        align-items: flex-start;
-        text-align: left;
-        width: 100%;
-        box-sizing: border-box;
-    }
+    color: var(--text-primary, #f4f4f4);
 }
