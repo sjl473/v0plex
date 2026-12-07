@@ -2,7 +2,7 @@
 
 import {CalendarAdd, UpdateNow, User} from "@carbon/icons-react"
 import {useStrings} from "./strings-provider"
-import styles from "./last-updated-at.module.css"
+import styles from "./last-updated-at.module.scss"
 
 interface AuthorInfo {
     name: string

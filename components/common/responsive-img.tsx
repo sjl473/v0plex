@@ -2,7 +2,7 @@ import React, {useCallback, useState} from 'react'
 import Image from 'next/image'
 import {useTheme} from '@/components/common/theme-provider'
 import ImageLightbox from '@/components/common/image-lightbox'
-import styles from './responsive-img.module.css'
+import styles from './responsive-img.module.scss'
 
 interface ResponsiveImageProps {
     src: string

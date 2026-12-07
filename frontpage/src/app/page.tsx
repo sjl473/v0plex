@@ -14,7 +14,7 @@ import {
   Stack,
 } from "@carbon/react";
 import type { Article } from "@/types";
-import styles from "./page.module.css";
+import styles from "./page.module.scss";
 
 export default function HomePage() {
   const allArticles = articlesData as Article[];

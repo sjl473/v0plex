@@ -4,7 +4,7 @@ import React, {useEffect, useId, useRef, useState} from 'react';
 import {Check, Copy, Download, Image as ImageIcon, ZoomIn} from 'lucide-react';
 import ImageLightbox from '@/components/common/image-lightbox';
 import {useTheme} from '@/components/common/theme-provider';
-import styles from './mermaidvmd.module.css';
+import styles from './mermaidvmd.module.scss';
 
 interface MermaidvmdProps {
     code: string;

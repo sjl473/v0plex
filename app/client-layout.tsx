@@ -8,7 +8,7 @@ import {MathJaxProvider} from "@/components/common/mathjax-provider"
 import Header from "@/components/common/header"
 import Sidebar from "@/components/common/sidebar"
 import Footer from "@/components/common/footer"
-import styles from "./client-layout.module.css"
+import styles from "./client-layout.module.scss"
 import PageNavigation from "@/components/common/page-navigation";
 import { LAYOUT_CONFIG } from "@/config/site.config";
 

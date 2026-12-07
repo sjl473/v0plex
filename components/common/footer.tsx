@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import { SITE_AUTHOR } from "@/config/min-site.config"
 import { SITE_CONFIG } from "@/config/site.config"
 import { useStrings } from "./strings-provider"
-import styles from "./footer.module.css"
+import styles from "./footer.module.scss"
 
 export default function Footer() {
     const {strings} = useStrings()

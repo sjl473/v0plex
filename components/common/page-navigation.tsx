@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation"
 import Link from "next/link"
 import { useEffect, useRef, useState, useCallback } from "react"
 import { useStrings } from "@/components/common/strings-provider"
-import styles from "./page-navigation.module.css"
+import styles from "./page-navigation.module.scss"
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
 

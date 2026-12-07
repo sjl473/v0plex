@@ -13,7 +13,7 @@ import {
 } from '@carbon/react';
 import { useTheme } from '@/components/common/theme-provider';
 import { useStrings } from '@/components/common/strings-provider';
-import styles from './tablevmd.module.css';
+import styles from './tablevmd.module.scss';
 
 // Table container component with pagination
 export function Tablevmd({ children }: { children: ReactNode }) {

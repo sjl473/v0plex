@@ -54,12 +54,7 @@ export const SITE_DATA_FILENAME = 'site-data.json';
 export const TAGGED_TITLES_FILENAME = 'tagged-titles.json';
 
 export const LAYOUT_CONFIG = {
-  SIDEBAR_WIDTH: 416,
-LEFT_CONTENT_OFFSET: {
-  pc: '1.25rem',      // PC layout (≥1025px)
-  tablet: '1rem',     // Tablet layout (601px-1024px)
-  mobile: '1rem'      // Mobile layout (≤600px) - aligned with hamburger button
-}
+  SIDEBAR_WIDTH: 416
 } as const;
 
 export const SITE_CONFIG = {

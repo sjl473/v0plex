@@ -3,7 +3,7 @@
 import React from 'react';
 import { Breadcrumb, BreadcrumbItem } from '@carbon/react';
 import { useStrings } from '@/components/common/strings-provider';
-import styles from './breadcrumbvmd.module.css';
+import styles from './breadcrumbvmd.module.scss';
 
 interface BreadcrumbvmdProps {
     items: string[];

@@ -1,7 +1,7 @@
 "use client"
 
 import React from 'react';
-import styles from './hvmd.module.css';
+import styles from './hvmd.module.scss';
 
 interface HeaderProps {
     children: React.ReactNode;

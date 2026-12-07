@@ -87,11 +87,13 @@
    and the overscroll rubber-band to match. */
 html,
 body {
-  background-color: #ffffff;
+  --frontpage-background: #ffffff;
+  background-color: var(--frontpage-background);
   color-scheme: light;
 }
 html[data-theme="g100"],
 body[data-theme="g100"] {
-  background-color: #161616;
+  --frontpage-background: #262626;
+  background-color: var(--frontpage-background);
   color-scheme: dark;
 }

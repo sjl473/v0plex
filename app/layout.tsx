@@ -1,7 +1,7 @@
 import type {Metadata, Viewport} from 'next'
 import '@ibm/plex/css/ibm-plex.css'
 import './carbon.scss'
-import './globals.css'
+import './globals.scss'
 import ClientLayout from './client-layout'
 import { SITE_METADATA } from '@/config/site.config'
 

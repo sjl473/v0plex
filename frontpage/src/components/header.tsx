@@ -2,7 +2,7 @@
 
 import { Asleep, Light } from "@carbon/icons-react";
 import { useCarbonTheme } from "@/components/theme-provider";
-import styles from "./header.module.css";
+import styles from "./header.module.scss";
 
 export function Header() {
   const { theme, toggleTheme } = useCarbonTheme();

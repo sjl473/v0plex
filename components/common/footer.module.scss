@@ -1,3 +1,5 @@
+@use '../../styles/tokens' as t;
+
 .footer {
     position: relative;
     flex-shrink: 0;
@@ -5,7 +7,7 @@
     margin: auto 0 0;
     padding: 0 0 env(safe-area-inset-bottom, 0);
     box-sizing: border-box;
-    background: var(--bg-primary, #161616);
+    background: var(--v0plex-background);
     border-top: 1px solid var(--border-subtle, #393939);
 }
 
@@ -31,7 +33,7 @@
 .logo {
     flex-shrink: 0;
     color: var(--text-primary, #f4f4f4);
-    font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+    font-family: t.$font-sans;
     font-size: 0.875rem;
     font-weight: 600;
     line-height: 1.25;
@@ -48,7 +50,7 @@
 
 .metaRow {
     max-width: 100%;
-    font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+    font-family: t.$font-sans;
     font-size: 0.75rem;
     line-height: 1.25;
     overflow-wrap: anywhere;

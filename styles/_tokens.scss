@@ -1,0 +1,41 @@
+$font-sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+$font-mono: "IBM Plex Mono", "Menlo", "Courier New", monospace;
+
+$gray-0: #ffffff;
+$gray-10: #f4f4f4;
+$gray-20: #e0e0e0;
+$gray-30: #c6c6c6;
+$gray-50: #8d8d8d;
+$gray-60: #6f6f6f;
+$gray-70: #525252;
+$gray-80: #393939;
+$gray-90: #262626;
+$gray-100: #161616;
+$blue-60: #0f62fe;
+$blue-50: #4589ff;
+
+$header-height: 3rem;
+$content-max-width: 99rem;
+$paragraph-measure: 75ch;
+
+$breakpoint-md: 42rem;
+$breakpoint-lg: 66rem;
+$breakpoint-max: 99rem;
+
+@mixin root-scrollbar {
+  @media (min-width: $breakpoint-md) {
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--v0plex-scrollbar-track, $gray-90);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--v0plex-scrollbar-thumb, $gray-70);
+      border-radius: 4px;
+    }
+  }
+}

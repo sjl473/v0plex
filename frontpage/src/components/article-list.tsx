@@ -14,7 +14,7 @@ import {
   Pagination,
 } from "@carbon/react";
 import type { Article } from "@/types";
-import styles from "./article-list.module.css";
+import styles from "./article-list.module.scss";
 
 interface ArticleListProps {
   articles: Article[];

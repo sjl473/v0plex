@@ -6,7 +6,7 @@ import {
   Button,
 } from "@carbon/react";
 import { Restart, Erase } from "@carbon/icons-react";
-import styles from "./filter-bar.module.css";
+import styles from "./filter-bar.module.scss";
 
 interface FilterBarProps {
   categories: string[];

@@ -6,7 +6,7 @@ import {vscDarkPlus} from "react-syntax-highlighter/dist/esm/styles/prism"
 import {Checkmark, Copy} from "@carbon/icons-react"
 import {useTheme} from "@/components/common/theme-provider"
 import {useStrings} from "./strings-provider"
-import styles from "./code-block.module.css"
+import styles from "./code-block.module.scss"
 
 import typescript from 'react-syntax-highlighter/dist/esm/languages/prism/typescript'
 import javascript from 'react-syntax-highlighter/dist/esm/languages/prism/javascript'

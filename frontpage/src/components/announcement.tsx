@@ -1,7 +1,7 @@
 "use client";
 
 import { Theme, OrderedList, ListItem } from "@carbon/react";
-import styles from "./announcement.module.css";
+import styles from "./announcement.module.scss";
 
 export function Announcement() {
   return (

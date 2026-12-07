@@ -7,7 +7,7 @@ import {usePathname} from "next/navigation"
 import {Search, X} from "lucide-react"
 import {ChevronDown, ChevronRight} from "@carbon/icons-react"
 import {useStrings} from "@/components/common/strings-provider"
-import styles from "./sidebar.module.css"
+import styles from "./sidebar.module.scss"
 
 interface NavItem {
     title: string

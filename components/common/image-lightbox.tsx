@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom';
 import { ZoomIn, ZoomOut, Reset, Close, CaretLeft, CaretRight } from '@carbon/icons-react';
 import { Button } from '@carbon/react';
 import { useTheme } from './theme-provider';
-import styles from './image-lightbox.module.css';
+import styles from './image-lightbox.module.scss';
 
 interface LightboxImage {
     src: string;

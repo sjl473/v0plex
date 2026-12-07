@@ -1,7 +1,7 @@
 "use client"
 
 import React from "react"
-import styles from "./highlight-box.module.css"
+import styles from "./highlight-box.module.scss"
 import { useStrings } from "./strings-provider"
 import { Information, WarningAlt, CheckmarkFilled, ErrorFilled } from "@carbon/icons-react"
 

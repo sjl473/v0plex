@@ -3,7 +3,7 @@
 import NextLink from 'next/link';
 import React, {ReactNode} from 'react';
 import {useTheme} from "@/components/common/theme-provider";
-import styles from "./link.module.css";
+import styles from "./link.module.scss";
 
 interface LinkProps {
     href: string;

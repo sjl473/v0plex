@@ -1,7 +1,7 @@
 "use client"
 
 import React from 'react';
-import styles from './blockquote.module.css';
+import styles from './blockquote.module.scss';
 import {useVmdColorIndex} from './vmd-theme-context';
 
 export function Blockquotevmd({children}: { children: React.ReactNode }) {

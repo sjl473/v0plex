@@ -3,7 +3,7 @@
 import React from 'react';
 import { Tag } from '@carbon/icons-react';
 import { useStrings } from '@/components/common/strings-provider';
-import styles from './tagvmd.module.css';
+import styles from './tagvmd.module.scss';
 
 interface TagvmdProps {
     tags: string[];

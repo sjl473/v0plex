@@ -2,7 +2,7 @@
 
 import React, { useState, Children, ReactElement, useEffect, useCallback, useRef } from 'react';
 import { CaretLeft, CaretRight, CaretUp, CaretDown } from '@carbon/icons-react';
-import styles from './postvmd.module.css';
+import styles from './postvmd.module.scss';
 import { Pvmd } from './pvmd';
 import { useStrings } from '@/components/common/strings-provider';
 import ImageLightbox from '@/components/common/image-lightbox';

@@ -1,0 +1,76 @@
+.navigation {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--v0plex-background);
+}
+
+.navContainer {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.navLink {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0.75rem 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-sizing: border-box;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+
+  &:first-child {
+    padding-right: 1rem;
+    padding-left: var(--layout-content-padding);
+  }
+
+  &:last-child {
+    align-items: flex-end;
+    padding-right: var(--layout-content-padding);
+    padding-left: 1rem;
+    text-align: right;
+  }
+
+  &:hover {
+    background: var(--v0plex-background-hover);
+  }
+
+  @media (max-width: 600px) {
+    &:first-child {
+      padding-right: 0.5rem;
+    }
+
+    &:last-child {
+      padding-left: 0.5rem;
+    }
+  }
+}
+
+.disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.navLabel {
+  margin-bottom: 0.5rem;
+  color: var(--v0plex-text-secondary);
+  font-size: 0.75rem;
+}
+
+.navTitle {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--v0plex-text-primary);
+  font-size: 0.75rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

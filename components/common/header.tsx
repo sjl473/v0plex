@@ -5,7 +5,7 @@ import Link from "next/link"
 import {useTheme} from "./theme-provider"
 import {useStrings} from "./strings-provider"
 import {Asleep, Light, Home} from "@carbon/icons-react"
-import styles from "./header.module.css"
+import styles from "./header.module.scss"
 
 interface CarbonHeaderProps {
     onToggleSidebar?: () => void

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import styles from "./footer.module.css";
+import styles from "./footer.module.scss";
 
 const timestamp = process.env.NEXT_PUBLIC_BUILD_DATE;
 

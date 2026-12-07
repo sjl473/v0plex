@@ -1,3 +1,5 @@
+@use '../../styles/tokens' as t;
+
 .header {
     position: fixed;
     top: 0;
@@ -13,7 +15,7 @@
     max-height: var(--layout-header-height);
     padding-inline: var(--layout-content-padding);
     box-sizing: border-box;
-    background: #161616;
+    background: t.$gray-90;
     border-bottom: 1px solid #393939;
 }
 
@@ -91,7 +93,7 @@
     gap: 0.5rem;
     height: 100%;
     color: #f4f4f4;
-    font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+    font-family: t.$font-sans;
     font-size: 0.875rem;
     font-weight: 600;
     text-decoration: none;

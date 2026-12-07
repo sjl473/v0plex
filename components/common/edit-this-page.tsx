@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import styles from './edit-this-page.module.css';
+import styles from './edit-this-page.module.scss';
 import { useStrings } from './strings-provider';
 
 interface NavigationNode {
