@@ -57,13 +57,13 @@ export function Mermaidvmd({code}: MermaidvmdProps) {
                     htmlLabels: false,
                     theme: dark ? 'dark' : 'default',
                     themeVariables: {
-                        background: dark ? '#161616' : '#ffffff',
+                        background: dark ? '#262626' : '#ffffff',
                         primaryColor: dark ? '#393939' : '#edf5ff',
                         primaryTextColor: dark ? '#f4f4f4' : '#161616',
                         primaryBorderColor: dark ? '#78a9ff' : '#0f62fe',
                         lineColor: dark ? '#c6c6c6' : '#525252',
-                        secondaryColor: dark ? '#262626' : '#f4f4f4',
-                        tertiaryColor: dark ? '#262626' : '#ffffff',
+                        secondaryColor: dark ? '#393939' : '#f4f4f4',
+                        tertiaryColor: dark ? '#393939' : '#ffffff',
                         fontFamily: '"IBM Plex Sans", sans-serif',
                     },
                 });
@@ -144,7 +144,7 @@ export function Mermaidvmd({code}: MermaidvmdProps) {
             canvas.height = Math.max(1, Math.round(height * scale));
             const context = canvas.getContext('2d');
             if (!context) throw new Error('Canvas is unavailable');
-            context.fillStyle = dark ? '#161616' : '#ffffff';
+            context.fillStyle = dark ? '#262626' : '#ffffff';
             context.fillRect(0, 0, canvas.width, canvas.height);
             context.drawImage(image, 0, 0, canvas.width, canvas.height);
 

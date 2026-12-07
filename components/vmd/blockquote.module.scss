@@ -17,7 +17,7 @@
 
 /* Dark theme overrides */
 :global(html[v0plex-theme="g100"]) .blockquote {
-  background-color: #262626; /* Gray 90 */
+  background-color: #393939; /* Gray 80 */
   border-left-color: #4589ff;
 }
 
@@ -26,7 +26,7 @@
 }
 
 :global(html[v0plex-theme="g100"]) .blockquote:hover {
-  background-color: #333333;
+  background-color: #525252;
 }
 
 /* Quote content */
