@@ -2,7 +2,7 @@
 
 import React, {useEffect, useState} from "react"
 import {PrismLight as SyntaxHighlighter} from "react-syntax-highlighter"
-import {vscDarkPlus} from "react-syntax-highlighter/dist/esm/styles/prism"
+import {vscDarkPlus, vs} from "react-syntax-highlighter/dist/esm/styles/prism"
 import {Checkmark, Copy} from "@carbon/icons-react"
 import {useTheme} from "@/components/common/theme-provider"
 import {useStrings} from "./strings-provider"
@@ -67,7 +67,7 @@ export default function CodeBlock({
     const isDarkTheme = theme === "g100"
     const themeClass = isDarkTheme ? styles.darkTheme : styles.lightTheme
 
-    const codeStyle = isDarkTheme ? vscDarkPlus : vscDarkPlus
+    const codeStyle = isDarkTheme ? vscDarkPlus : vs
 
     // Normalize language aliases that should render as plain text without highlighting.
     const normalizedLanguage = language?.toLowerCase() === 'txt' ? 'text' : (language || 'text')

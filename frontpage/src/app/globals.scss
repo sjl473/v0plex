@@ -112,7 +112,10 @@ body[data-theme="g100"] {
 
 body[data-theme="g100"] .cds--data-table-container,
 body[data-theme="g100"] .cds--data-table td,
-body[data-theme="g100"] .cds--data-table th,
+body[data-theme="g100"] .cds--data-table th {
+  background-color: var(--frontpage-background);
+}
+
 body[data-theme="g100"] .cds--list-box__field,
 body[data-theme="g100"] .cds--list-box__menu {
   background-color: var(--frontpage-layer);
@@ -120,5 +123,5 @@ body[data-theme="g100"] .cds--list-box__menu {
 
 body[data-theme="g100"] .cds--data-table tbody tr:hover td,
 body[data-theme="g100"] .cds--list-box__menu-item:hover {
-  background-color: #4c4c4c;
+  background-color: #393939;
 }

@@ -135,24 +135,24 @@
 
 
 .lightTheme .codeBlockWrapper {
-    background: #161616;
+    background: #f4f4f4;
 }
 
 .lightTheme .codeBlockHeader {
-    background: #393939;
-    color: #f4f4f4;
+    background: #e0e0e0;
+    color: #161616;
 }
 
 .lightTheme .codeBlockLanguage {
-    color: #e0e0e0;
+    color: #525252;
 }
 
 .lightTheme .copyButton {
-    color: #f4f4f4;
+    color: #161616;
 }
 
 .lightTheme .copyButton:hover {
-    background-color: #525252;
+    background-color: #c6c6c6;
 }
 
 .darkTheme .codeBlockWrapper {
@@ -223,7 +223,8 @@
 }
 
 .lightTheme .syntaxHighlighter {
-    background: #161616 !important;
+    background: #f4f4f4 !important;
+    scrollbar-color: #a8a8a8 #f4f4f4;
 }
 
 .darkTheme .syntaxHighlighter {
