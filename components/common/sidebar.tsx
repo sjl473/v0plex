@@ -334,10 +334,11 @@ export default function Sidebar({isMobileOpen, onCloseMobile, width, onResize}: 
                     className={styles.navItemButton}
                     onClick={(e) => handleItemClick(item, itemId, e)}
                     aria-label={isExpanded ? strings.sidebar.collapse : strings.sidebar.expand}
+                    aria-expanded={isExpanded}
                 >
                     <span className={styles.navItemText}>{item.title}</span>
-                    <span className={styles.navItemChevron}>
-                {isExpanded ? <ChevronDown size={12}/> : <ChevronRight size={12}/>}
+                    <span className={styles.navItemChevron} aria-hidden="true">
+                {isExpanded ? <ChevronDown size={16}/> : <ChevronRight size={16}/>}
               </span>
                 </button>) : item.path ? (
                     <Link href={item.path} className={styles.navItemLink} onClick={onCloseMobile}>

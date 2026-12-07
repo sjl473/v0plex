@@ -61,7 +61,7 @@ export function Tablevmd({ children }: { children: ReactNode }) {
 
   return (
     <div className={styles.tableContainer}>
-      <Theme theme={theme}>
+      <Theme theme={theme} className={styles.tableTheme}>
         {/* Table container with separate scrollable area and pagination */}
         <div className={styles.tableOuterWrapper}>
           <div className={`${styles.tableResponsiveWrapper} table-responsive-wrapper`}>

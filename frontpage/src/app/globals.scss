@@ -89,6 +89,11 @@ html,
 body {
   --frontpage-background: #ffffff;
   --frontpage-layer: #ffffff;
+  --footer-background: #f4f4f4;
+  --footer-text: #161616;
+  --footer-secondary: #525252;
+  --footer-border: #e0e0e0;
+  --footer-link: #0f62fe;
   background-color: var(--frontpage-background);
   color-scheme: light;
 }
@@ -96,6 +101,11 @@ html[data-theme="g100"],
 body[data-theme="g100"] {
   --frontpage-background: #262626;
   --frontpage-layer: #393939;
+  --footer-background: #000000;
+  --footer-text: #f4f4f4;
+  --footer-secondary: #c6c6c6;
+  --footer-border: #393939;
+  --footer-link: #78a9ff;
   background-color: var(--frontpage-background);
   color-scheme: dark;
 }
