@@ -30,5 +30,5 @@ export function Blockmathvmd({formula}: MathProps) {
         }
     }, [formula, typeset]);
 
-    return <div ref={ref}>$${formula}$$</div>;
+    return <div ref={ref} className="vmd-centered-block math-formula-display">$${formula}$$</div>;
 }

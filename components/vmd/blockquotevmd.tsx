@@ -8,7 +8,7 @@ export function Blockquotevmd({children}: { children: React.ReactNode }) {
     const colorIndex = useVmdColorIndex();
     const colorClass = styles[`color${colorIndex}`];
 
-    return (<div className={`${styles.blockquote} ${colorClass}`}>
+    return (<div className={`vmd-centered-block ${styles.blockquote} ${colorClass}`}>
             {children}
         </div>);
 }

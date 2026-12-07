@@ -114,17 +114,17 @@ body[v0plex-theme="g100"] {
     --v0plex-scrollbar-thumb-hover: #6f6f6f;
 
 
-    --sidebar-bg: #262626;
-    --sidebar-search-bg: #2d2d2d;
-    --sidebar-search-input-bg: #3d3d3d;
-    --sidebar-search-input-hover: #4c4c4c;
-    --sidebar-search-border: #525252;
-    --sidebar-results-bg: #2d2d2d;
-    --sidebar-header-bg: #333333;
-    --sidebar-item-hover: #353535;
-    --sidebar-nav-hover: #404040;
-    --sidebar-item-selected-bg: #333333;
-    --sidebar-item-selected-border: #0f62fe;
+    --sidebar-bg: #161616;
+    --sidebar-search-bg: #262626;
+    --sidebar-search-input-bg: #262626;
+    --sidebar-search-input-hover: #2d2d2d;
+    --sidebar-search-border: #393939;
+    --sidebar-results-bg: #262626;
+    --sidebar-header-bg: #262626;
+    --sidebar-item-hover: #262626;
+    --sidebar-nav-hover: #262626;
+    --sidebar-item-selected-bg: #262626;
+    --sidebar-item-selected-border: #4589ff;
     
     /* VMD Image Gallery - Dark Theme */
     --vmd-overlay-background: rgba(0, 0, 0, 0.92);
@@ -516,6 +516,24 @@ footer {
     text-indent: 0 !important;
     padding-left: 0 !important;
     margin-left: 0 !important;
+}
+
+.page-typography-content > .vmd-centered-block {
+    width: min(75ch, calc(100% - 2rem));
+    margin-right: auto !important;
+    margin-left: auto !important;
+    box-sizing: border-box;
+}
+
+.page-typography-content > .math-formula-display {
+    width: fit-content;
+    max-width: calc(100% - 2rem);
+    text-align: center;
+}
+
+.math-formula-display mjx-container[display="true"] {
+    margin-right: auto !important;
+    margin-left: auto !important;
 }
 
 h1,

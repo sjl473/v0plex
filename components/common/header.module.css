@@ -86,7 +86,6 @@
 }
 
 .logoLink {
-    order: -1;
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -146,6 +145,7 @@
 
 @media (max-width: 600px) {
     .mobileMenuBtn {
+        order: -1;
         display: flex;
     }
 
