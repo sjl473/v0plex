@@ -42,7 +42,7 @@ export function HighlightBox({title, children, type = "Info"}: HighlightBoxProps
     const displayTitle = title || strings.boxes[type === "Info" ? "infoDefault" : type === "Warning" ? "warningDefault" : type === "Success" ? "successDefault" : "errorDefault"]
 
     return (
-        <div className={`vmd-centered-block ${styles.highlightBox} ${typeClass as string}`}>
+        <div className={`vmd-reading-block ${styles.highlightBox} ${typeClass as string}`}>
             <div className={styles.iconWrapper}>
                 <IconComponent size={20} className={iconClass} />
             </div>

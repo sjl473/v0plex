@@ -2,7 +2,7 @@
   width: 100%;
   margin: 0;
   padding: 0;
-  background: var(--v0plex-background);
+  background: var(--footer-background);
 }
 
 .navContainer {
@@ -21,7 +21,7 @@
   overflow: hidden;
   border: 0;
   border-radius: 0;
-  background: transparent;
+  background: var(--page-nav-button);
   box-sizing: border-box;
   text-decoration: none;
   transition: background-color 0.2s ease;
@@ -35,11 +35,12 @@
     align-items: flex-end;
     padding-right: var(--layout-content-padding);
     padding-left: 1rem;
+    border-left: 1px solid var(--footer-border);
     text-align: right;
   }
 
   &:hover {
-    background: var(--v0plex-background-hover);
+    background: var(--page-nav-button-hover);
   }
 
   @media (max-width: 600px) {
@@ -60,7 +61,7 @@
 
 .navLabel {
   margin-bottom: 0.5rem;
-  color: var(--v0plex-text-secondary);
+  color: var(--page-nav-secondary);
   font-size: 0.75rem;
 }
 
@@ -69,7 +70,7 @@
   width: 100%;
   min-width: 0;
   overflow: hidden;
-  color: var(--v0plex-text-primary);
+  color: var(--page-nav-text);
   font-size: 0.75rem;
   text-overflow: ellipsis;
   white-space: nowrap;

@@ -323,7 +323,7 @@ export default function Sidebar({isMobileOpen, onCloseMobile, width, onResize}: 
         const isActive = isActivePage(pathname, item)
         const isExpanded = shouldExpand(pathname, item, itemId, manuallyExpandedItems, manuallyCollapsedItems)
         const hasChildren = item.children && item.children.length > 0
-        const paddingLeft = `${0.5 + level}rem`
+        const paddingLeft = `${0.5 + level * 0.5}rem`
 
         return (<div key={itemId}>
             <div
