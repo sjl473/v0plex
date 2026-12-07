@@ -63,6 +63,7 @@ body[v0plex-theme='white'] {
   --sidebar-nav-hover: #d0d0d0;
   --sidebar-item-selected-bg: #{t.$gray-20};
   --sidebar-item-selected-border: #{t.$blue-60};
+  --sidebar-divider: #{t.$gray-20};
   --vmd-icon-inverse: #{t.$gray-20};
 
   background: t.$gray-10;
@@ -96,17 +97,18 @@ body[v0plex-theme='g100'] {
   --v0plex-scrollbar-track: #{t.$gray-90};
   --v0plex-scrollbar-thumb: #{t.$gray-60};
   --v0plex-scrollbar-thumb-hover: #{t.$gray-50};
-  --sidebar-bg: #{t.$gray-100};
-  --sidebar-search-bg: #{t.$gray-100};
-  --sidebar-search-input-bg: #{t.$gray-90};
-  --sidebar-search-input-hover: #{t.$gray-80};
+  --sidebar-bg: #{t.$gray-90};
+  --sidebar-search-bg: #{t.$gray-90};
+  --sidebar-search-input-bg: #{t.$gray-80};
+  --sidebar-search-input-hover: #4c4c4c;
   --sidebar-search-border: #{t.$gray-70};
-  --sidebar-results-bg: #{t.$gray-100};
-  --sidebar-header-bg: #{t.$gray-100};
+  --sidebar-results-bg: #{t.$gray-90};
+  --sidebar-header-bg: #{t.$gray-90};
   --sidebar-search-header-bg: #{t.$gray-70};
-  --sidebar-item-hover: #{t.$gray-90};
-  --sidebar-nav-hover: #{t.$gray-90};
+  --sidebar-item-hover: #{t.$gray-80};
+  --sidebar-nav-hover: #{t.$gray-80};
   --sidebar-item-selected-bg: #{t.$gray-70};
+  --sidebar-divider: #{t.$gray-80};
   --sidebar-item-selected-border: #{t.$blue-50};
   --vmd-overlay-background: rgb(0 0 0 / 92%);
   --vmd-counter-bg: rgb(82 82 82 / 60%);
@@ -162,6 +164,13 @@ body[v0plex-theme='g100'] {
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
+}
+
+.vmd-hr {
+  width: 100%;
+  margin: 2rem 0;
+  border: 0;
+  border-top: 1px solid var(--v0plex-border-subtle);
 }
 
 .page-typography-content {

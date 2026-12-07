@@ -205,7 +205,7 @@ class RemarkRenderer {
       case 'break':
         return '<Brvmd></Brvmd>';
       case 'thematicBreak':
-        return '';
+        return '<hr className="vmd-hr" />\n';
       case 'table':
         return this.renderTable(node as Table, false);
       case 'definition':

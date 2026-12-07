@@ -52,7 +52,7 @@ html[v0plex-theme="g100"] .sidebar::-webkit-scrollbar {
 }
 
 html[v0plex-theme="g100"] .sidebar::-webkit-scrollbar-track {
-    background: #161616;
+    background: #262626;
     border-radius: 3px;
 }
 
@@ -75,17 +75,17 @@ html[v0plex-theme="white"] .sidebar {
 }
 
 html[v0plex-theme="g100"] .sidebar {
-    scrollbar-color: #525252 #161616;
+    scrollbar-color: #525252 #262626;
 }
 
 .sidebar.mobileOpen {
 }
 
 .searchSection {
-    border-bottom: 0;
+    border-bottom: 1px solid var(--sidebar-divider);
     background: var(--sidebar-search-bg);
     margin: 0;
-    padding: 0.5rem;
+    padding: 0;
     flex-shrink: 0;
 }
 
@@ -96,7 +96,7 @@ html[v0plex-theme="g100"] .sidebar {
 
 .searchIcon {
     position: absolute;
-    left: 0.75rem;
+    left: 0.5rem;
     top: 50%;
     transform: translateY(-50%);
     color: var(--v0plex-icon-secondary);
@@ -145,7 +145,7 @@ html[v0plex-theme="g100"] .sidebar {
 
 .searchClearButton {
     position: absolute;
-    right: 0.75rem;
+    right: 0.5rem;
     top: 50%;
     transform: translateY(-50%);
     background: transparent;
@@ -193,7 +193,7 @@ html[v0plex-theme="g100"] .sidebar {
     flex-direction: column;
     max-height: 200px;
     overflow: hidden !important;
-    border-bottom: 0;
+    border-bottom: 1px solid var(--sidebar-divider);
     position: relative;
     z-index: 20;
     min-width: 0;
@@ -244,7 +244,7 @@ html[v0plex-theme="g100"] .searchResultsList::-webkit-scrollbar-thumb:hover {
     color: var(--v0plex-text-secondary);
     text-transform: uppercase;
     letter-spacing: 0.32px;
-    border-bottom: 0;
+    border-bottom: 1px solid var(--sidebar-divider);
     line-height: 1rem;
     background: var(--sidebar-search-header-bg);
     margin: 0;
@@ -260,6 +260,7 @@ html[v0plex-theme="g100"] .searchResultsList::-webkit-scrollbar-thumb:hover {
     display: flex;
     align-items: center;
     padding: 0.125rem 0.5rem;
+    border-bottom: 1px solid var(--sidebar-divider);
     cursor: pointer;
     font-size: 0.875rem;
     transition: all 0.11s cubic-bezier(0.2, 0, 0.38, 0.9);
@@ -376,7 +377,7 @@ html[v0plex-theme="g100"] .directoryStructureContent::-webkit-scrollbar-thumb:ho
     text-transform: uppercase;
     letter-spacing: 0.32px;
     border-top: 0;
-    border-bottom: 0;
+    border-bottom: 1px solid var(--sidebar-divider);
     margin-bottom: 0;
     line-height: 1rem;
     margin-top: 0;
@@ -393,6 +394,7 @@ html[v0plex-theme="g100"] .directoryStructureContent::-webkit-scrollbar-thumb:ho
     display: flex;
     align-items: center;
     padding: 0.125rem 0.5rem;
+    border-bottom: 1px solid var(--sidebar-divider);
     cursor: pointer;
     font-size: 0.875rem;
     transition: all 0.11s cubic-bezier(0.2, 0, 0.38, 0.9);
