@@ -57,13 +57,13 @@ html[v0plex-theme="g100"] .sidebar::-webkit-scrollbar-track {
 }
 
 html[v0plex-theme="g100"] .sidebar::-webkit-scrollbar-thumb {
-    background: #393939;
+    background: #525252;
     border-radius: 3px;
     transition: background-color 0.2s ease;
 }
 
 html[v0plex-theme="g100"] .sidebar::-webkit-scrollbar-thumb:hover {
-    background: #525252;
+    background: #6f6f6f;
 }
 
 .sidebar {
@@ -75,7 +75,7 @@ html[v0plex-theme="white"] .sidebar {
 }
 
 html[v0plex-theme="g100"] .sidebar {
-    scrollbar-color: #393939 #161616;
+    scrollbar-color: #525252 #262626;
 }
 
 .sidebar.mobileOpen {
@@ -229,11 +229,11 @@ html[v0plex-theme="g100"] .sidebar {
 }
 
 html[v0plex-theme="g100"] .searchResultsList::-webkit-scrollbar-thumb {
-    background: #393939;
+    background: #525252;
 }
 
 html[v0plex-theme="g100"] .searchResultsList::-webkit-scrollbar-thumb:hover {
-    background: #525252;
+    background: #6f6f6f;
 }
 
 .searchResultsHeader {
@@ -360,11 +360,11 @@ html[v0plex-theme="g100"] .searchResultsList::-webkit-scrollbar-thumb:hover {
 }
 
 html[v0plex-theme="g100"] .directoryStructureContent::-webkit-scrollbar-thumb {
-    background: #393939;
+    background: #525252;
 }
 
 html[v0plex-theme="g100"] .directoryStructureContent::-webkit-scrollbar-thumb:hover {
-    background: #525252;
+    background: #6f6f6f;
 }
 
 .allArticlesHeader {
