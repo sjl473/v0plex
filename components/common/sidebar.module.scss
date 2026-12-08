@@ -114,7 +114,7 @@ html[v0plex-theme="g100"] .sidebar {
     width: 100%;
     height: 2rem;
     background: var(--sidebar-search-input-bg);
-    border: 0;
+    border: 1px solid var(--sidebar-search-border);
     color: var(--v0plex-text-primary);
     padding: 0 2rem;
     font-size: 0.875rem;
@@ -377,7 +377,7 @@ html[v0plex-theme="g100"] .directoryStructureContent::-webkit-scrollbar-thumb:ho
     text-transform: uppercase;
     letter-spacing: 0.32px;
     border-top: 0;
-    border-bottom: 0;
+    border-bottom: 1px solid var(--sidebar-divider);
     margin-bottom: 0;
     line-height: 1rem;
     margin-top: 0;

@@ -1,76 +1,53 @@
 .header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  width: 100%;
-  height: var(--layout-header-height);
   background-color: var(--header-background);
-  border-bottom: 1px solid var(--header-border);
-  z-index: 1000;
-  display: flex;
-  align-items: center;
-  box-sizing: border-box;
-}
-
-.headerInner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  max-width: var(--layout-max-width);
-  height: 100%;
-  margin-inline: auto;
-  padding-inline: var(--layout-content-padding);
-  box-sizing: border-box;
-}
-
-.headerBrand,
-.headerBrand:hover,
-.headerBrand:focus {
+  border-bottom-color: var(--header-border);
   color: var(--header-text);
-  text-decoration: none;
-  display: inline-flex;
+}
+
+.headerBrand {
+  gap: 0.5rem;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--header-text);
+}
+
+.headerBrand > span {
+  display: flex;
   align-items: center;
   gap: 0.5rem;
-  height: var(--layout-header-height);
-  font-size: 0.875rem;
-  font-weight: 600;
+  min-width: 0;
 }
 
-.headerLogo {
-  height: 24px;
-  width: 24px;
-  object-fit: contain;
-  display: block;
+.headerBrand:focus-visible {
+  outline: 2px solid var(--header-text);
+  outline-offset: -2px;
+}
+
+.headerBrandText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .headerActions {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-  height: 100%;
+  color: var(--header-secondary-text);
 }
 
-.headerBtn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  background: var(--v0plex-transparent);
-  border: none;
+.header :global(.cds--header__action) {
   color: var(--header-text);
-  cursor: pointer;
-  transition: background-color 0.11s;
 }
 
-.headerBtn:hover {
+.header :global(.cds--header__action svg) {
+  fill: currentColor;
+}
+
+.header :global(.cds--header__action:hover) {
   background-color: var(--header-hover-background);
+  color: var(--header-text);
 }
 
-.headerBtn:focus {
-  outline: 2px solid var(--header-text);
-  outline-offset: -2px;
+.header :global(.cds--header__action:focus) {
+  border-color: var(--header-text);
+  outline: none;
 }

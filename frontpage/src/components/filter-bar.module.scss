@@ -121,3 +121,14 @@ body[data-theme="g100"] .filterSelect :global(.cds--checkbox:checked + .cds--che
   border-bottom-color: var(--frontpage-on-interactive) !important;
   border-left-color: var(--frontpage-on-interactive) !important;
 }
+
+/* Keep the close icon legible instead of using Carbon's light inverse hover. */
+body[data-theme] .filterSelect :global(.cds--tag--filter .cds--tag__close-icon:hover),
+body[data-theme] .filterSelect :global(.cds--tag--filter .cds--tag__close-icon:focus-visible) {
+  background-color: var(--frontpage-tag-hover) !important;
+  color: var(--frontpage-tag-close-icon) !important;
+}
+body[data-theme] .filterSelect :global(.cds--tag--filter .cds--tag__close-icon:hover svg),
+body[data-theme] .filterSelect :global(.cds--tag--filter .cds--tag__close-icon:focus-visible svg) {
+  fill: var(--frontpage-tag-close-icon) !important;
+}

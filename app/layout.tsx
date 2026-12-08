@@ -13,7 +13,6 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
     title: SITE_METADATA.title,
-    icons: SITE_METADATA.icons,
 }
 
 export default function RootLayout({

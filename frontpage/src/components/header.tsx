@@ -1,5 +1,11 @@
 "use client";
 
+import {
+  Header as CarbonHeader,
+  HeaderGlobalAction,
+  HeaderGlobalBar,
+  HeaderName,
+} from "@carbon/react";
 import { Asleep, Light } from "@carbon/icons-react";
 import { useCarbonTheme } from "@/components/theme-provider";
 import styles from "./header.module.scss";
@@ -10,30 +16,15 @@ export function Header() {
   const themeLabel = dark ? "Switch to light theme" : "Switch to dark theme";
 
   return (
-    <header className={styles.header}>
-      <div className={styles.headerInner}>
-        <a className={styles.headerBrand} href="/" aria-label="v0plex home">
-          <img
-            className={styles.headerLogo}
-            src="/v0plex_avatar.svg"
-            alt=""
-            width={24}
-            height={24}
-          />
-          <span>v0plex</span>
-        </a>
-        <div className={styles.headerActions}>
-          <button
-            type="button"
-            className={styles.headerBtn}
-            onClick={toggleTheme}
-            aria-label={themeLabel}
-            title={themeLabel}
-          >
-            {dark ? <Light size={16} /> : <Asleep size={16} />}
-          </button>
-        </div>
-      </div>
-    </header>
+    <CarbonHeader className={styles.header}>
+      <HeaderName href="/" prefix="" className={styles.headerBrand} aria-label="v0plex home">
+        <span className={styles.headerBrandText}>v0plex</span>
+      </HeaderName>
+      <HeaderGlobalBar className={styles.headerActions}>
+        <HeaderGlobalAction aria-label={themeLabel} onClick={toggleTheme}>
+          {dark ? <Light size={16} /> : <Asleep size={16} />}
+        </HeaderGlobalAction>
+      </HeaderGlobalBar>
+    </CarbonHeader>
   );
 }

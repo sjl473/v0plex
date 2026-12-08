@@ -99,9 +99,18 @@ body[data-theme="g100"] {
 }
 
 body[data-theme="g100"] .cds--data-table-container,
-body[data-theme="g100"] .cds--data-table td,
-body[data-theme="g100"] .cds--data-table th {
+body[data-theme="g100"] .cds--data-table td {
   background-color: var(--frontpage-background);
+}
+
+body[data-theme] .cds--data-table thead,
+body[data-theme] .cds--data-table th,
+body[data-theme] .cds--data-table th .cds--table-sort {
+  background-color: var(--frontpage-table-header) !important;
+  color: var(--v0plex-text-primary);
+}
+body[data-theme] .cds--data-table th .cds--table-sort:hover {
+  background-color: var(--frontpage-table-header-hover) !important;
 }
 
 body[data-theme="g100"] .cds--list-box__field,

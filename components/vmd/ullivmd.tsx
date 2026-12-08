@@ -1,8 +1,7 @@
 "use client"
 
 import React, {createContext, ReactNode, useContext} from 'react';
-import {ListItem, Theme, UnorderedList} from '@carbon/react';
-import {useTheme} from '@/components/common/theme-provider';
+import {ListItem, UnorderedList} from '@carbon/react';
 
 
 const ListNestingContext = createContext(false);
@@ -15,7 +14,6 @@ interface ListProps {
 export function Ulvmd({children, className}: ListProps) {
 
     const isNested = useContext(ListNestingContext);
-    const {theme} = useTheme();
 
 
     if (isNested) {
@@ -31,15 +29,13 @@ export function Ulvmd({children, className}: ListProps) {
     }
 
     return (<ListNestingContext.Provider value={true}>
-            <Theme theme={theme}>
-                <UnorderedList
-                    nested={false}
-                    isExpressive={false}
-                    className={className}
-                >
-                    {children}
-                </UnorderedList>
-            </Theme>
+            <UnorderedList
+                nested={false}
+                isExpressive={false}
+                className={className}
+            >
+                {children}
+            </UnorderedList>
         </ListNestingContext.Provider>);
 }
 

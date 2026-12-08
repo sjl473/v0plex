@@ -16,7 +16,4 @@ export const SITE_AUTHOR = {
 
 export const SITE_METADATA = {
   title: SITE_TITLE_BASE,
-  icons: {
-    icon: '/v0plex_avatar.svg',
-  },
 } as const;

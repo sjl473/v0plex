@@ -13,9 +13,6 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "V0PLEX",
   description: "A Markdown documentation site generator with independent category sites.",
-  icons: {
-    icon: "/v0plex_avatar.svg",
-  },
 };
 
 export default function RootLayout({

@@ -205,7 +205,108 @@
 .lightTheme .syntaxHighlighter,
 .darkTheme .syntaxHighlighter {
     background: var(--code-background) !important;
+    color: var(--code-syntax-content) !important;
     scrollbar-color: var(--code-scrollbar-firefox-thumb) var(--code-scrollbar-firefox-track);
+}
+
+.lightTheme .syntaxHighlighter code,
+.darkTheme .syntaxHighlighter code {
+    color: var(--code-syntax-content) !important;
+}
+
+/* Prism tokens use Carbon's white/g100 syntax colors. */
+.syntaxHighlighter :global(.token.comment),
+.syntaxHighlighter :global(.token.prolog),
+.syntaxHighlighter :global(.token.doctype),
+.syntaxHighlighter :global(.token.cdata) {
+    color: var(--code-syntax-comment) !important;
+}
+
+.syntaxHighlighter :global(.token.punctuation),
+.syntaxHighlighter :global(.token.interpolation-punctuation) {
+    color: var(--code-syntax-punctuation) !important;
+}
+
+.syntaxHighlighter :global(.token.operator),
+.syntaxHighlighter :global(.token.entity),
+.syntaxHighlighter :global(.token.url) {
+    color: var(--code-syntax-operator) !important;
+}
+
+.syntaxHighlighter :global(.token.property),
+.syntaxHighlighter :global(.token.attr-name) {
+    color: var(--code-syntax-property) !important;
+}
+
+.syntaxHighlighter :global(.token.tag),
+.syntaxHighlighter :global(.token.selector) {
+    color: var(--code-syntax-tag) !important;
+}
+
+.syntaxHighlighter :global(.token.boolean),
+.syntaxHighlighter :global(.token.number),
+.syntaxHighlighter :global(.token.unit),
+.syntaxHighlighter :global(.token.hexcode) {
+    color: var(--code-syntax-number) !important;
+}
+
+.syntaxHighlighter :global(.token.constant),
+.syntaxHighlighter :global(.token.symbol),
+.syntaxHighlighter :global(.token.color) {
+    color: var(--code-syntax-constant) !important;
+}
+
+.syntaxHighlighter :global(.token.string),
+.syntaxHighlighter :global(.token.char),
+.syntaxHighlighter :global(.token.attr-value),
+.syntaxHighlighter :global(.token.template-string) {
+    color: var(--code-syntax-string) !important;
+}
+
+.syntaxHighlighter :global(.token.inserted) {
+    background-color: var(--code-syntax-inserted) !important;
+    color: var(--code-syntax-content) !important;
+}
+
+.syntaxHighlighter :global(.token.deleted) {
+    background-color: var(--code-syntax-deleted) !important;
+    color: var(--code-syntax-content) !important;
+}
+
+.syntaxHighlighter :global(.token.atrule),
+.syntaxHighlighter :global(.token.keyword),
+.syntaxHighlighter :global(.token.important),
+.syntaxHighlighter :global(.token.rule) {
+    color: var(--code-syntax-keyword) !important;
+}
+
+.syntaxHighlighter :global(.token.function),
+.syntaxHighlighter :global(.token.method),
+.syntaxHighlighter :global(.token.function-variable) {
+    color: var(--code-syntax-function) !important;
+}
+
+.syntaxHighlighter :global(.token.class-name),
+.syntaxHighlighter :global(.token.maybe-class-name),
+.syntaxHighlighter :global(.token.known-class-name),
+.syntaxHighlighter :global(.token.builtin),
+.syntaxHighlighter :global(.token.namespace) {
+    color: var(--code-syntax-class) !important;
+}
+
+.syntaxHighlighter :global(.token.regex) {
+    color: var(--code-syntax-regexp) !important;
+}
+
+.syntaxHighlighter :global(.token.variable),
+.syntaxHighlighter :global(.token.parameter),
+.syntaxHighlighter :global(.token.interpolation) {
+    color: var(--code-syntax-variable) !important;
+}
+
+.syntaxHighlighter :global(.token.invalid),
+.syntaxHighlighter :global(.token.illegal) {
+    color: var(--code-syntax-invalid) !important;
 }
 
 .loadingContainer {

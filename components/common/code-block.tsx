@@ -2,7 +2,6 @@
 
 import React, {useEffect, useState} from "react"
 import {PrismLight as SyntaxHighlighter} from "react-syntax-highlighter"
-import {vscDarkPlus, vs} from "react-syntax-highlighter/dist/esm/styles/prism"
 import {Checkmark, Copy} from "@carbon/icons-react"
 import {useTheme} from "@/components/common/theme-provider"
 import {useStrings} from "./strings-provider"
@@ -55,6 +54,11 @@ interface CodeBlockProps {
     filePath?: string
 }
 
+// The runtime supports class-based highlighting, but the installed types omit this prop.
+const ThemedSyntaxHighlighter = SyntaxHighlighter as React.ComponentType<
+    React.ComponentProps<typeof SyntaxHighlighter> & { useInlineStyles?: boolean }
+>
+
 export default function CodeBlock({
                                        children, language = "text", inline = false, showLineNumbers = false, filePath
                                    }: CodeBlockProps) {
@@ -66,8 +70,6 @@ export default function CodeBlock({
     const {theme} = useTheme()
     const isDarkTheme = theme === "g100"
     const themeClass = isDarkTheme ? styles.darkTheme : styles.lightTheme
-
-    const codeStyle = isDarkTheme ? vscDarkPlus : vs
 
     // Normalize language aliases that should render as plain text without highlighting.
     const normalizedLanguage = language?.toLowerCase() === 'txt' ? 'text' : (language || 'text')
@@ -137,9 +139,9 @@ export default function CodeBlock({
                 </button>
             </div>
 
-            <SyntaxHighlighter
+            <ThemedSyntaxHighlighter
                 language={normalizedLanguage}
-                style={codeStyle}
+                useInlineStyles={false}
                 showLineNumbers={showLineNumbers}
                 wrapLongLines={true}
                 className={styles.syntaxHighlighter}
@@ -150,7 +152,7 @@ export default function CodeBlock({
                 }}
             >
                 {codeContent}
-            </SyntaxHighlighter>
+            </ThemedSyntaxHighlighter>
         </div>
     </div>)
 }

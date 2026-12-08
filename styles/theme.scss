@@ -1,4 +1,6 @@
+@use 'sass:map';
 @use '@carbon/styles/scss/colors' as carbon;
+@use '@carbon/styles/scss/themes' as carbon-themes;
 
 // Project color semantics. All concrete colors come from IBM Carbon.
 // Theme-independent component colors.
@@ -136,6 +138,24 @@ body[data-theme='white'] {
   --code-inline-text: #{carbon.$gray-100};
   --code-scrollbar-firefox-thumb: #{carbon.$gray-40};
   --code-scrollbar-firefox-track: #{carbon.$gray-10};
+  --code-syntax-content: #{map.get(carbon-themes.$white, syntax-content)};
+  --code-syntax-comment: #{map.get(carbon-themes.$white, syntax-comment)};
+  --code-syntax-keyword: #{map.get(carbon-themes.$white, syntax-keyword)};
+  --code-syntax-string: #{map.get(carbon-themes.$white, syntax-string)};
+  --code-syntax-number: #{map.get(carbon-themes.$white, syntax-number)};
+  --code-syntax-function: #{map.get(carbon-themes.$white, syntax-function)};
+  --code-syntax-operator: #{map.get(carbon-themes.$white, syntax-operator)};
+  --code-syntax-punctuation: #{map.get(carbon-themes.$white, syntax-punctuation)};
+  --code-syntax-tag: #{map.get(carbon-themes.$white, syntax-tag)};
+  --code-syntax-attribute: #{map.get(carbon-themes.$white, syntax-attribute)};
+  --code-syntax-class: #{map.get(carbon-themes.$white, syntax-class-name)};
+  --code-syntax-constant: #{map.get(carbon-themes.$white, syntax-constant)};
+  --code-syntax-variable: #{map.get(carbon-themes.$white, syntax-variable)};
+  --code-syntax-regexp: #{map.get(carbon-themes.$white, syntax-regexp)};
+  --code-syntax-property: #{map.get(carbon-themes.$white, syntax-property-name)};
+  --code-syntax-inserted: #{map.get(carbon-themes.$white, syntax-inserted)};
+  --code-syntax-deleted: #{map.get(carbon-themes.$white, syntax-deleted)};
+  --code-syntax-invalid: #{map.get(carbon-themes.$white, syntax-invalid)};
 
   --lightbox-background: #{rgba(carbon.$gray-10, 0.98)};
   --lightbox-icon: #{carbon.$gray-100};
@@ -156,8 +176,11 @@ body[data-theme='white'] {
   --frontpage-tag-background: #{carbon.$blue-20};
   --frontpage-tag-text: #{carbon.$blue-70};
   --frontpage-tag-hover: #{carbon.$blue-20-hover};
+  --frontpage-tag-close-icon: #{carbon.$blue-70};
   --frontpage-button-disabled-background: #{carbon.$gray-30};
   --frontpage-button-disabled-text: #{carbon.$gray-50};
+  --frontpage-table-header: #{map.get(carbon-themes.$white, layer-accent-01)};
+  --frontpage-table-header-hover: #{map.get(carbon-themes.$white, layer-selected-hover-01)};
   --frontpage-table-hover: #{carbon.$gray-80};
 }
 
@@ -258,6 +281,24 @@ body[data-theme='g100'] {
   --code-inline-text: #{carbon.$gray-10};
   --code-scrollbar-firefox-thumb: #{carbon.$gray-50};
   --code-scrollbar-firefox-track: #{carbon.$gray-90};
+  --code-syntax-content: #{map.get(carbon-themes.$g100, syntax-content)};
+  --code-syntax-comment: #{map.get(carbon-themes.$g100, syntax-comment)};
+  --code-syntax-keyword: #{map.get(carbon-themes.$g100, syntax-keyword)};
+  --code-syntax-string: #{map.get(carbon-themes.$g100, syntax-string)};
+  --code-syntax-number: #{map.get(carbon-themes.$g100, syntax-number)};
+  --code-syntax-function: #{map.get(carbon-themes.$g100, syntax-function)};
+  --code-syntax-operator: #{map.get(carbon-themes.$g100, syntax-operator)};
+  --code-syntax-punctuation: #{map.get(carbon-themes.$g100, syntax-punctuation)};
+  --code-syntax-tag: #{map.get(carbon-themes.$g100, syntax-tag)};
+  --code-syntax-attribute: #{map.get(carbon-themes.$g100, syntax-attribute)};
+  --code-syntax-class: #{map.get(carbon-themes.$g100, syntax-class-name)};
+  --code-syntax-constant: #{map.get(carbon-themes.$g100, syntax-constant)};
+  --code-syntax-variable: #{map.get(carbon-themes.$g100, syntax-variable)};
+  --code-syntax-regexp: #{map.get(carbon-themes.$g100, syntax-regexp)};
+  --code-syntax-property: #{map.get(carbon-themes.$g100, syntax-property-name)};
+  --code-syntax-inserted: #{map.get(carbon-themes.$g100, syntax-inserted)};
+  --code-syntax-deleted: #{map.get(carbon-themes.$g100, syntax-deleted)};
+  --code-syntax-invalid: #{map.get(carbon-themes.$g100, syntax-invalid)};
 
   --lightbox-background: #{carbon.$gray-100};
   --lightbox-icon: #{carbon.$gray-20};
@@ -278,8 +319,11 @@ body[data-theme='g100'] {
   --frontpage-tag-background: #{carbon.$gray-70};
   --frontpage-tag-text: #{carbon.$gray-10};
   --frontpage-tag-hover: #{carbon.$gray-70-hover};
+  --frontpage-tag-close-icon: #{carbon.$white};
   --frontpage-button-disabled-background: #{carbon.$gray-70};
   --frontpage-button-disabled-text: #{carbon.$gray-50};
+  --frontpage-table-header: #{map.get(carbon-themes.$g100, layer-accent-01)};
+  --frontpage-table-header-hover: #{map.get(carbon-themes.$g100, layer-selected-hover-01)};
   --frontpage-table-hover: #{carbon.$gray-80};
 }
 

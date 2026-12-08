@@ -1,10 +1,17 @@
 "use client"
 
 import type React from "react"
-import Link from "next/link"
+import {useRouter} from "next/navigation"
+import {
+    Header as CarbonHeader,
+    HeaderGlobalAction,
+    HeaderGlobalBar,
+    HeaderMenuButton,
+    HeaderName,
+} from "@carbon/react"
+import {Asleep, Home, Light} from "@carbon/icons-react"
 import {useTheme} from "./theme-provider"
 import {useStrings} from "./strings-provider"
-import {Asleep, Light, Home} from "@carbon/icons-react"
 import styles from "./header.module.scss"
 
 interface CarbonHeaderProps {
@@ -15,36 +22,34 @@ interface CarbonHeaderProps {
 export default function Header({onToggleSidebar, isSidebarOpen}: CarbonHeaderProps) {
     const {theme, toggleTheme} = useTheme()
     const {strings} = useStrings()
+    const router = useRouter()
 
-    return (<header className={styles.header}>
-        <div className={styles.leftSection}>
-            <button onClick={onToggleSidebar} className={`${styles.mobileMenuBtn} ${isSidebarOpen ? styles.active : ''}`}>
-                <span className={styles.hamburgerLine}></span>
-                <span className={styles.hamburgerLine}></span>
-                <span className={styles.hamburgerLine}></span>
-            </button>
-            <Link href="/" className={styles.logoLink} aria-label="v0plex home">
-                <img src="/v0plex_avatar.svg" alt="" width={24} height={24} className={styles.logoImg} />
-                <span>v0plex</span>
-            </Link>
-        </div>
-        <div className={styles.rightSection}>
-            <a
-                href="/"
-                className={styles.homeLink}
-                aria-label={strings.pageNav.home}
-                title={strings.pageNav.home}
-            >
-                <Home size={16}/>
-            </a>
-            <button
-                aria-label={theme === "white" ? strings.header.switchToDark : strings.header.switchToLight}
-                title={theme === "white" ? strings.header.switchToDark : strings.header.switchToLight}
-                onClick={toggleTheme}
-                className={styles.themeToggle}
-            >
-                {theme === "white" ? <Asleep size={16}/> : <Light size={16}/>}
-            </button>
-        </div>
-    </header>)
+    return (
+        <CarbonHeader className={styles.header}>
+            <HeaderMenuButton
+                className={styles.mobileMenuBtn}
+                aria-label={isSidebarOpen ? 'Close navigation' : 'Open navigation'}
+                isActive={isSidebarOpen}
+                isCollapsible={false}
+                onClick={onToggleSidebar}
+            />
+            <HeaderName href="/" prefix="" className={styles.logoLink} aria-label="v0plex home">
+                <span className={styles.logoText}>v0plex</span>
+            </HeaderName>
+            <HeaderGlobalBar className={styles.rightSection}>
+                <HeaderGlobalAction
+                    aria-label={strings.pageNav.home}
+                    onClick={() => router.push('/')}
+                >
+                    <Home size={16}/>
+                </HeaderGlobalAction>
+                <HeaderGlobalAction
+                    aria-label={theme === "white" ? strings.header.switchToDark : strings.header.switchToLight}
+                    onClick={toggleTheme}
+                >
+                    {theme === "white" ? <Asleep size={16}/> : <Light size={16}/>}
+                </HeaderGlobalAction>
+            </HeaderGlobalBar>
+        </CarbonHeader>
+    )
 }
