@@ -50,7 +50,7 @@
 }
 
 .header :global(.cds--header__action) {
-    color: var(--header-text);
+    color: var(--header-action-icon);
 }
 
 .header :global(.cds--header__action svg) {
@@ -59,13 +59,13 @@
 
 .header :global(.cds--header__action:hover) {
     background: var(--header-hover-background);
-    color: var(--header-text);
+    color: var(--header-action-icon);
 }
 
 .header :global(.cds--header__action--active) {
     background: var(--header-background);
     border-color: var(--header-border);
-    color: var(--header-text);
+    color: var(--header-action-icon);
 }
 
 .header :global(.cds--header__action:focus) {
