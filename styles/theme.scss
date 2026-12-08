@@ -7,11 +7,11 @@
 :root {
   --v0plex-transparent: transparent;
 
-  --header-background: #{carbon.$gray-90};
-  --header-border: #{carbon.$gray-80};
+  --header-background: #{carbon.$gray-80};
+  --header-border: #{carbon.$gray-70};
   --header-text: #{carbon.$gray-10};
   --header-secondary-text: #{carbon.$gray-30};
-  --header-hover-background: #{carbon.$gray-90-hover};
+  --header-hover-background: #{carbon.$gray-80-hover};
   --header-focus: #{carbon.$gray-10};
 
   --link-dark: #{carbon.$blue-40};

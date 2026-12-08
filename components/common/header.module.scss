@@ -54,6 +54,12 @@
     color: var(--header-text);
 }
 
+.header :global(.cds--header__action--active) {
+    background: var(--header-background);
+    border-color: var(--header-border);
+    color: var(--header-text);
+}
+
 .header :global(.cds--header__action:focus) {
     border-color: var(--header-text);
     outline: none;
