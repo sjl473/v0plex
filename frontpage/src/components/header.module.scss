@@ -7,8 +7,15 @@
 }
 
 .headerBrand {
+  display: flex;
+  align-items: center;
   gap: 0.5rem;
-  padding-left: calc(var(--layout-content-padding) - 2px) !important;
+  height: 100%;
+  padding-left: var(--layout-content-padding) !important;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+  line-height: 1.25rem;
+  user-select: none;
   min-width: 0;
   max-width: 100%;
   color: var(--header-text);

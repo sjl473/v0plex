@@ -4,7 +4,6 @@ import {
   Header as CarbonHeader,
   HeaderGlobalAction,
   HeaderGlobalBar,
-  HeaderName,
 } from "@carbon/react";
 import { Asleep, Light } from "@carbon/icons-react";
 import { useCarbonTheme } from "@/components/theme-provider";
@@ -17,9 +16,9 @@ export function Header() {
 
   return (
     <CarbonHeader className={styles.header}>
-      <HeaderName href="/" prefix="" className={styles.headerBrand} aria-label="v0plex home">
+      <span className={styles.headerBrand}>
         <span className={styles.headerBrandText}>v0plex</span>
-      </HeaderName>
+      </span>
       <HeaderGlobalBar className={styles.headerActions}>
         <HeaderGlobalAction aria-label={themeLabel} onClick={toggleTheme}>
           {dark ? <Light size={16} /> : <Asleep size={16} />}

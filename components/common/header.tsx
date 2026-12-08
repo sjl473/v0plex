@@ -1,13 +1,11 @@
 "use client"
 
 import type React from "react"
-import {useRouter} from "next/navigation"
 import {
     Header as CarbonHeader,
     HeaderGlobalAction,
     HeaderGlobalBar,
     HeaderMenuButton,
-    HeaderName,
 } from "@carbon/react"
 import {Asleep, Home, Light} from "@carbon/icons-react"
 import {useTheme} from "./theme-provider"
@@ -22,7 +20,6 @@ interface CarbonHeaderProps {
 export default function Header({onToggleSidebar, isSidebarOpen}: CarbonHeaderProps) {
     const {theme, toggleTheme} = useTheme()
     const {strings} = useStrings()
-    const router = useRouter()
 
     return (
         <CarbonHeader className={styles.header}>
@@ -33,13 +30,13 @@ export default function Header({onToggleSidebar, isSidebarOpen}: CarbonHeaderPro
                 isCollapsible={false}
                 onClick={onToggleSidebar}
             />
-            <HeaderName href="/" prefix="" className={styles.logoLink} aria-label="v0plex home">
+            <span className={styles.logoLink}>
                 <span className={styles.logoText}>v0plex</span>
-            </HeaderName>
+            </span>
             <HeaderGlobalBar className={styles.rightSection}>
                 <HeaderGlobalAction
                     aria-label={strings.pageNav.home}
-                    onClick={() => router.push('/')}
+                    onClick={() => window.location.assign('/')}
                 >
                     <Home size={16}/>
                 </HeaderGlobalAction>
