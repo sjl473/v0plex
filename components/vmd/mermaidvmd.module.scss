@@ -24,14 +24,14 @@
     height: 2rem;
     padding: 0;
     color: inherit;
-    background: transparent;
-    border: 1px solid transparent;
+    background: var(--v0plex-transparent);
+    border: 1px solid var(--v0plex-transparent);
     border-radius: 0.25rem;
     cursor: pointer;
 }
 
 .actionButton:hover:not(:disabled) {
-    background: var(--v0plex-layer-hover, #e8e8e8);
+    background: var(--v0plex-layer-hover);
 }
 
 .actionButton:focus-visible {
@@ -50,15 +50,15 @@
 }
 
 .container[data-theme="light"] .actionButton {
-    color: #161616;
+    color: var(--v0plex-text-primary);
 }
 
 .container[data-theme="dark"] .actionButton {
-    color: #f4f4f4;
+    color: var(--v0plex-text-primary);
 }
 
 .container[data-theme="dark"] .actionButton:hover:not(:disabled) {
-    background: #393939;
+    background: var(--v0plex-layer-hover);
 }
 
 .diagram {
@@ -98,8 +98,8 @@
 
 .error {
     padding: 0.75rem 1rem;
-    color: #da1e28;
+    color: var(--mermaid-error);
     background: var(--v0plex-background);
-    border: 1px solid #da1e28;
+    border: 1px solid var(--mermaid-error);
     overflow-wrap: anywhere;
 }

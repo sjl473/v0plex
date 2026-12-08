@@ -33,35 +33,19 @@
 
 /* Title colors matching border colors - using !important to override globals.css h4 */
 .titleInfo {
-  color: #0f62fe !important;
-}
-
-:global(html[v0plex-theme="g100"]) .titleInfo {
-  color: #4589ff !important;
+  color: var(--v0plex-info-color) !important;
 }
 
 .titleWarning {
-  color: #b28600 !important;
-}
-
-:global(html[v0plex-theme="g100"]) .titleWarning {
-  color: #f1c21b !important;
+  color: var(--v0plex-warning-color) !important;
 }
 
 .titleSuccess {
-  color: #24a148 !important;
-}
-
-:global(html[v0plex-theme="g100"]) .titleSuccess {
-  color: #42be65 !important;
+  color: var(--v0plex-success-color) !important;
 }
 
 .titleError {
-  color: #da1e28 !important;
-}
-
-:global(html[v0plex-theme="g100"]) .titleError {
-  color: #fa4d56 !important;
+  color: var(--v0plex-error-color) !important;
 }
 
 /* Icon positioned at top-right - same vertical position as title */
@@ -76,35 +60,19 @@
 
 /* Icon colors */
 .iconInfo {
-  color: #0f62fe;
-}
-
-:global(html[v0plex-theme="g100"]) .iconInfo {
-  color: #4589ff;
+  color: var(--v0plex-info-color);
 }
 
 .iconWarning {
-  color: #b28600;
-}
-
-:global(html[v0plex-theme="g100"]) .iconWarning {
-  color: #f1c21b;
+  color: var(--v0plex-warning-color);
 }
 
 .iconSuccess {
-  color: #24a148;
-}
-
-:global(html[v0plex-theme="g100"]) .iconSuccess {
-  color: #42be65;
+  color: var(--v0plex-success-color);
 }
 
 .iconError {
-  color: #da1e28;
-}
-
-:global(html[v0plex-theme="g100"]) .iconError {
-  color: #fa4d56;
+  color: var(--v0plex-error-color);
 }
 
 /* Content */
@@ -129,58 +97,30 @@
 
 /* Info - Blue */
 .highlightBoxInfo {
-  background-color: #edf5ff;
-  border-color: #0f62fe;
-  color: #161616;
+  background-color: var(--v0plex-info-background);
+  border-color: var(--v0plex-info-border);
+  color: var(--v0plex-highlight-text);
 }
 
 /* Warning - Yellow */
 .highlightBoxWarning {
-  background-color: #fcf4d6;
-  border-color: #f1c21b;
-  color: #161616;
+  background-color: var(--v0plex-warning-background);
+  border-color: var(--v0plex-warning-border);
+  color: var(--v0plex-highlight-text);
 }
 
 /* Success - Green */
 .highlightBoxSuccess {
-  background-color: #defbe6;
-  border-color: #24a148;
-  color: #161616;
+  background-color: var(--v0plex-success-background);
+  border-color: var(--v0plex-success-border);
+  color: var(--v0plex-highlight-text);
 }
 
 /* Error - Red */
 .highlightBoxError {
-  background-color: #fff1f1;
-  border-color: #da1e28;
-  color: #161616;
-}
-
-/* Dark theme Info — blue border */
-:global(html[v0plex-theme="g100"]) .highlightBoxInfo {
-  background-color: #393939;
-  border-color: #4589ff;
-  color: #f4f4f4;
-}
-
-/* Dark theme Warning — yellow border */
-:global(html[v0plex-theme="g100"]) .highlightBoxWarning {
-  background-color: #393939;
-  border-color: #f1c21b;
-  color: #f4f4f4;
-}
-
-/* Dark theme Success — green border */
-:global(html[v0plex-theme="g100"]) .highlightBoxSuccess {
-  background-color: #393939;
-  border-color: #42be65;
-  color: #f4f4f4;
-}
-
-/* Dark theme Error — red border */
-:global(html[v0plex-theme="g100"]) .highlightBoxError {
-  background-color: #393939;
-  border-color: #fa4d56;
-  color: #f4f4f4;
+  background-color: var(--v0plex-error-background);
+  border-color: var(--v0plex-error-border);
+  color: var(--v0plex-highlight-text);
 }
 
 /* Ensure proper text rendering */
@@ -190,7 +130,7 @@
 
 /* Nested elements inherit background */
 .highlightBox * {
-  background-color: transparent !important;
+  background-color: var(--v0plex-transparent) !important;
 }
 
 @media (max-width: 1024px) {

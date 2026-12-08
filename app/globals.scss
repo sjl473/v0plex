@@ -1,3 +1,4 @@
+@use '../styles/theme';
 @use '../styles/tokens' as t;
 
 :root {
@@ -31,101 +32,10 @@ body {
 
 @include t.root-scrollbar;
 
-html[v0plex-theme='white'],
-body[v0plex-theme='white'] {
-  --v0plex-background: #{t.$gray-0};
-  --v0plex-background-hover: #{t.$gray-10};
-  --v0plex-background-active: #{t.$gray-20};
-  --v0plex-text-primary: #{t.$gray-100};
-  --v0plex-text-secondary: #{t.$gray-70};
-  --v0plex-border-subtle: #{t.$gray-20};
-  --v0plex-border: #{t.$gray-30};
-  --v0plex-link-primary: #{t.$blue-60};
-  --v0plex-link-primary-hover: #0043ce;
-  --v0plex-icon-primary: #{t.$gray-100};
-  --v0plex-icon-secondary: #{t.$gray-70};
-  --v0plex-focus: #{t.$blue-60};
-  --v0plex-layer-hover: #e8e8e8;
-  --footer-background: #{t.$gray-80};
-  --footer-text: #{t.$gray-10};
-  --footer-secondary: #{t.$gray-20};
-  --footer-border: #{t.$gray-70};
-  --footer-link: #78a9ff;
-  --page-nav-button: #{t.$gray-70};
-  --page-nav-button-hover: #{t.$gray-60};
-  --page-nav-text: #{t.$gray-10};
-  --page-nav-secondary: #{t.$gray-20};
-  --v0plex-scrollbar-track: #{t.$gray-10};
-  --v0plex-scrollbar-thumb: #{t.$gray-30};
-  --v0plex-scrollbar-thumb-hover: #a8a8a8;
-  --sidebar-bg: #{t.$gray-10};
-  --sidebar-search-bg: #{t.$gray-20};
-  --sidebar-search-input-bg: #{t.$gray-10};
-  --sidebar-search-input-hover: #e8e8e8;
-  --sidebar-search-border: #{t.$gray-30};
-  --sidebar-results-bg: #ffffff;
-  --sidebar-header-bg: #{t.$gray-10};
-  --sidebar-search-header-bg: #{t.$gray-20};
-  --sidebar-item-hover: #{t.$gray-20};
-  --sidebar-nav-hover: #d0d0d0;
-  --sidebar-item-selected-bg: #{t.$gray-20};
-  --sidebar-item-selected-border: #{t.$blue-60};
-  --sidebar-divider: #{t.$gray-20};
-  --vmd-icon-inverse: #{t.$gray-20};
-
-  background: t.$gray-10;
-  color: t.$gray-100;
-}
-
-html[v0plex-theme='g100'],
-body[v0plex-theme='g100'] {
-  --v0plex-background: #{t.$gray-90};
-  --v0plex-background-hover: #{t.$gray-80};
-  --v0plex-background-active: #{t.$gray-70};
-  --v0plex-text-primary: #{t.$gray-10};
-  --v0plex-text-secondary: #{t.$gray-30};
-  --v0plex-border-subtle: #{t.$gray-70};
-  --v0plex-border: #{t.$gray-70};
-  --v0plex-link-primary: #78a9ff;
-  --v0plex-link-primary-hover: #a6c8ff;
-  --v0plex-icon-primary: #{t.$gray-10};
-  --v0plex-icon-secondary: #{t.$gray-30};
-  --v0plex-focus: #{t.$blue-60};
-  --v0plex-layer-hover: #{t.$gray-80};
-  --footer-background: #{t.$gray-100};
-  --footer-text: #{t.$gray-10};
-  --footer-secondary: #{t.$gray-30};
-  --footer-border: #{t.$gray-80};
-  --footer-link: #78a9ff;
-  --page-nav-button: #{t.$gray-90};
-  --page-nav-button-hover: #{t.$gray-80};
-  --page-nav-text: #{t.$gray-10};
-  --page-nav-secondary: #{t.$gray-30};
-  --v0plex-scrollbar-track: #{t.$gray-90};
-  --v0plex-scrollbar-thumb: #{t.$gray-60};
-  --v0plex-scrollbar-thumb-hover: #{t.$gray-50};
-  --sidebar-bg: #{t.$gray-90};
-  --sidebar-search-bg: #{t.$gray-90};
-  --sidebar-search-input-bg: #{t.$gray-80};
-  --sidebar-search-input-hover: #4c4c4c;
-  --sidebar-search-border: #{t.$gray-70};
-  --sidebar-results-bg: #{t.$gray-90};
-  --sidebar-header-bg: #{t.$gray-90};
-  --sidebar-search-header-bg: #{t.$gray-70};
-  --sidebar-item-hover: #{t.$gray-80};
-  --sidebar-nav-hover: #{t.$gray-80};
-  --sidebar-item-selected-bg: #{t.$gray-70};
-  --sidebar-divider: #{t.$gray-80};
-  --sidebar-item-selected-border: #{t.$blue-50};
-  --vmd-overlay-background: rgb(0 0 0 / 92%);
-  --vmd-counter-bg: rgb(82 82 82 / 60%);
-  --vmd-counter-text: #a8a8a8;
-  --vmd-nav-bg: rgb(22 22 22 / 70%);
-  --vmd-nav-hover-bg: rgb(57 57 57 / 90%);
-  --vmd-icon-inverse: #{t.$gray-20};
-
-  background: t.$gray-90;
-  color: t.$gray-10;
+html[v0plex-theme],
+body[v0plex-theme] {
+  background: var(--v0plex-page-background);
+  color: var(--v0plex-text-primary);
 }
 
 .v0plex-content {
@@ -413,8 +323,8 @@ pre {
   margin: 1.5rem 0;
   padding: 1rem;
   overflow-x: auto;
-  background: t.$gray-100 !important;
-  color: t.$gray-10 !important;
+  background: var(--code-pre-background) !important;
+  color: var(--code-pre-text) !important;
   font-family: t.$font-mono;
   font-size: 0.75rem;
   line-height: 1.5;
@@ -425,7 +335,7 @@ pre {
   code {
     padding: 0 !important;
     border: none;
-    background: transparent !important;
+    background: var(--v0plex-transparent) !important;
     font-family: inherit !important;
     font-size: inherit !important;
   }
@@ -435,21 +345,13 @@ code:not(pre code):not(pre *) {
   display: inline;
   padding: 0.1rem 0.25rem !important;
   box-sizing: border-box;
+  background: var(--v0plex-inline-code-background) !important;
+  color: var(--v0plex-inline-code-text) !important;
   font-family: t.$font-mono;
   font-size: 0.75rem !important;
   line-height: inherit;
   vertical-align: baseline;
   overflow-wrap: anywhere;
-}
-
-html[v0plex-theme='white'] code:not(pre code):not(pre *) {
-  background: t.$gray-10 !important;
-  color: t.$gray-100 !important;
-}
-
-html[v0plex-theme='g100'] code:not(pre code):not(pre *) {
-  background: t.$gray-80 !important;
-  color: t.$gray-10 !important;
 }
 
 .math-formula-display {

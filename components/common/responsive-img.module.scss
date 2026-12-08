@@ -9,21 +9,21 @@
 
 
 .container.theme-white {
-    background-color: transparent;
+    background-color: var(--v0plex-transparent);
 }
 
 
 .container.theme-g100 {
-    background-color: transparent;
+    background-color: var(--v0plex-transparent);
 }
 
 
 .container.hover.theme-white {
-    /* box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15); */
+    /* Hover shadows are intentionally disabled. */
 }
 
 .container.hover.theme-g100 {
-    /* box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3); */
+    /* Hover shadows are intentionally disabled. */
 }
 
 
@@ -127,13 +127,13 @@
 
 
 .placeholder.theme-white {
-    background-color: var(--v0plex-background-hover, #f4f4f4);
-    color: var(--v0plex-text-secondary, #525252);
+    background-color: var(--v0plex-background-hover);
+    color: var(--v0plex-text-secondary);
 }
 
 .placeholder.theme-g100 {
-    background-color: var(--v0plex-background-hover, #262626);
-    color: var(--v0plex-text-secondary, #c6c6c6);
+    background-color: var(--v0plex-background-hover);
+    color: var(--v0plex-text-secondary);
 }
 
 
@@ -146,11 +146,11 @@
 }
 
 .caption.theme-white {
-    color: var(--v0plex-text-secondary, #525252);
+    color: var(--v0plex-text-secondary);
 }
 
 .caption.theme-g100 {
-    color: var(--v0plex-text-secondary, #c6c6c6);
+    color: var(--v0plex-text-secondary);
 }
 
 

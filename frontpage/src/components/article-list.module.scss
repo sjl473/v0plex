@@ -17,32 +17,32 @@
 
 /* ===== Light Theme (IBM Carbon Blue) ===== */
 body[data-theme="white"] .articleList :global(.cds--tag--cool-gray) {
-  background-color: #d0e2ff !important; /* Blue 20 */
-  color: #0043ce !important;            /* Blue 70 */
+  background-color: var(--frontpage-tag-background) !important;
+  color: var(--frontpage-tag-text) !important;
   border-radius: 0.75rem !important;
 }
 body[data-theme="white"] .articleList :global(.cds--tag--cool-gray .cds--tag__label) {
-  color: #0043ce !important;
+  color: var(--frontpage-tag-text) !important;
 }
 body[data-theme="white"] .articleList :global(.cds--tag--cool-gray svg) {
-  fill: #0043ce !important;
+  fill: var(--frontpage-tag-text) !important;
 }
 body[data-theme="white"] .articleList :global(.cds--tag--cool-gray:hover) {
-  background-color: #b8d3ff !important; /* Blue 30 */
+  background-color: var(--frontpage-tag-hover) !important;
 }
 
 /* ===== Dark Theme (IBM Carbon Gray) ===== */
 body[data-theme="g100"] .articleList :global(.cds--tag--cool-gray) {
-  background-color: #525252 !important; /* Gray 70 — Carbon dark interactive tag bg */
-  color: #f4f4f4 !important;            /* Gray 10 — Carbon dark interactive tag text */
+  background-color: var(--frontpage-tag-background) !important;
+  color: var(--frontpage-tag-text) !important;
   border-radius: 0.75rem !important;
 }
 body[data-theme="g100"] .articleList :global(.cds--tag--cool-gray .cds--tag__label) {
-  color: #f4f4f4 !important;
+  color: var(--frontpage-tag-text) !important;
 }
 body[data-theme="g100"] .articleList :global(.cds--tag--cool-gray svg) {
-  fill: #f4f4f4 !important;
+  fill: var(--frontpage-tag-text) !important;
 }
 body[data-theme="g100"] .articleList :global(.cds--tag--cool-gray:hover) {
-  background-color: #636363 !important; /* Gray 60 — hover state */
+  background-color: var(--frontpage-tag-hover) !important;
 }

@@ -5,7 +5,7 @@
     width: 100%;
     margin: 2.5rem 0;
     align-items: start;
-    border-bottom: 1px solid var(--v0plex-border-subtle, #e0e0e0);
+    border-bottom: 1px solid var(--v0plex-border-subtle);
     padding-bottom: 2.5rem;
 }
 
@@ -24,16 +24,16 @@
     position: absolute;
     bottom: 0;
     right: 0;
-    background-color: var(--vmd-counter-bg, rgba(22, 22, 22, 0.8));
-    color: var(--vmd-counter-text, #ffffff);
+    background-color: var(--vmd-counter-bg);
+    color: var(--vmd-counter-text);
     padding: 0.25rem 0.5rem;
     font-size: 0.75rem;
     font-family: 'IBM Plex Mono', monospace;
     font-weight: 400;
     z-index: 15;
     pointer-events: none;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid var(--vmd-counter-border);
+    border-left: 1px solid var(--vmd-counter-border);
 }
 
 /* Image Wrapper - Theme aware background using Carbon Design System */
@@ -41,13 +41,13 @@
     position: relative;
     width: 100%;
     min-height: 150px;
-    background-color: var(--v0plex-background-hover, #f4f4f4);
+    background-color: var(--v0plex-background-hover);
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
     transition: background-color 0.15s ease;
-    border: 1px solid var(--v0plex-border-subtle, #e0e0e0);
+    border: 1px solid var(--v0plex-border-subtle);
 }
 
 .activeImage {
@@ -72,8 +72,8 @@
     z-index: 10;
     opacity: 0;
     transition: opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease;
-    background-color: var(--vmd-nav-bg, rgba(22, 22, 22, 0.5));
-    color: #ffffff;
+    background-color: var(--vmd-nav-bg);
+    color: var(--vmd-nav-text);
 }
 
 .imageWrapper:hover .navArrow {
@@ -81,8 +81,8 @@
 }
 
 .navArrow:hover {
-    background-color: var(--vmd-nav-hover-bg, rgba(22, 22, 22, 0.8));
-    color: #ffffff;
+    background-color: var(--vmd-nav-hover-bg);
+    color: var(--vmd-nav-text);
 }
 
 /* Left arrow */
@@ -123,7 +123,7 @@
     font-family: 'IBM Plex Sans', sans-serif;
     font-size: 0.75rem !important;
     line-height: 1.4;
-    color: var(--v0plex-text-secondary, #525252);
+    color: var(--v0plex-text-secondary);
     margin: 0;
 }
 

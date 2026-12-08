@@ -38,12 +38,12 @@
 
 /* Light theme separator */
 .breadcrumb :global(.cds--breadcrumb-item::after) {
-    color: #8d8d8d !important;
+    color: var(--v0plex-breadcrumb-separator) !important;
 }
 
 /* Dark theme separator */
 :global([v0plex-theme="g100"]) .breadcrumb :global(.cds--breadcrumb-item::after) {
-    color: #a8a8a8 !important;
+    color: var(--v0plex-breadcrumb-separator) !important;
 }
 
 .breadcrumb :global(.cds--link) {
@@ -71,7 +71,7 @@
 }
 
 .breadcrumb :global(.cds--breadcrumb-item::after) {
-    color: #8d8d8d !important;
+    color: var(--v0plex-breadcrumb-separator) !important;
 }
 
 /* Dark theme */

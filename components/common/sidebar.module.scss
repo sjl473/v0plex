@@ -33,18 +33,18 @@ html[v0plex-theme="white"] .sidebar::-webkit-scrollbar {
 }
 
 html[v0plex-theme="white"] .sidebar::-webkit-scrollbar-track {
-    background: #f4f4f4;
+    background: var(--sidebar-scrollbar-track);
     border-radius: 3px;
 }
 
 html[v0plex-theme="white"] .sidebar::-webkit-scrollbar-thumb {
-    background: #c6c6c6;
+    background: var(--sidebar-scrollbar-thumb);
     border-radius: 3px;
     transition: background-color 0.2s ease;
 }
 
 html[v0plex-theme="white"] .sidebar::-webkit-scrollbar-thumb:hover {
-    background: #a8a8a8;
+    background: var(--sidebar-scrollbar-thumb-hover);
 }
 
 html[v0plex-theme="g100"] .sidebar::-webkit-scrollbar {
@@ -52,18 +52,18 @@ html[v0plex-theme="g100"] .sidebar::-webkit-scrollbar {
 }
 
 html[v0plex-theme="g100"] .sidebar::-webkit-scrollbar-track {
-    background: #262626;
+    background: var(--sidebar-scrollbar-track);
     border-radius: 3px;
 }
 
 html[v0plex-theme="g100"] .sidebar::-webkit-scrollbar-thumb {
-    background: #525252;
+    background: var(--sidebar-scrollbar-thumb);
     border-radius: 3px;
     transition: background-color 0.2s ease;
 }
 
 html[v0plex-theme="g100"] .sidebar::-webkit-scrollbar-thumb:hover {
-    background: #6f6f6f;
+    background: var(--sidebar-scrollbar-thumb-hover);
 }
 
 .sidebar {
@@ -71,11 +71,11 @@ html[v0plex-theme="g100"] .sidebar::-webkit-scrollbar-thumb:hover {
 }
 
 html[v0plex-theme="white"] .sidebar {
-    scrollbar-color: #c6c6c6 #f4f4f4;
+    scrollbar-color: var(--sidebar-scrollbar-thumb) var(--sidebar-scrollbar-track);
 }
 
 html[v0plex-theme="g100"] .sidebar {
-    scrollbar-color: #525252 #262626;
+    scrollbar-color: var(--sidebar-scrollbar-thumb) var(--sidebar-scrollbar-track);
 }
 
 .sidebar.mobileOpen {
@@ -148,7 +148,7 @@ html[v0plex-theme="g100"] .sidebar {
     right: 0.5rem;
     top: 50%;
     transform: translateY(-50%);
-    background: transparent;
+    background: var(--v0plex-transparent);
     border: none;
     cursor: pointer;
     color: var(--v0plex-icon-secondary);
@@ -217,24 +217,24 @@ html[v0plex-theme="g100"] .sidebar {
 }
 
 .searchResultsList::-webkit-scrollbar-track {
-    background: transparent;
+    background: var(--v0plex-transparent);
 }
 
 .searchResultsList::-webkit-scrollbar-thumb {
-    background: #c6c6c6;
+    background: var(--sidebar-scrollbar-thumb);
     border-radius: 3px;
 }
 
 .searchResultsList::-webkit-scrollbar-thumb:hover {
-    background: #a8a8a8;
+    background: var(--sidebar-scrollbar-thumb-hover);
 }
 
 html[v0plex-theme="g100"] .searchResultsList::-webkit-scrollbar-thumb {
-    background: #525252;
+    background: var(--sidebar-scrollbar-thumb);
 }
 
 html[v0plex-theme="g100"] .searchResultsList::-webkit-scrollbar-thumb:hover {
-    background: #6f6f6f;
+    background: var(--sidebar-scrollbar-thumb-hover);
 }
 
 .searchResultsHeader {
@@ -265,9 +265,9 @@ html[v0plex-theme="g100"] .searchResultsList::-webkit-scrollbar-thumb:hover {
     font-size: 0.875rem;
     transition: all 0.11s cubic-bezier(0.2, 0, 0.38, 0.9);
     min-height: 1.5rem;
-    background: transparent;
+    background: var(--v0plex-transparent);
     color: var(--v0plex-text-primary);
-    border-left: 3px solid transparent;
+    border-left: 3px solid var(--v0plex-transparent);
     line-height: 1.25rem;
     word-break: break-word;
     overflow-wrap: break-word;
@@ -349,24 +349,24 @@ html[v0plex-theme="g100"] .searchResultsList::-webkit-scrollbar-thumb:hover {
 }
 
 .directoryStructureContent::-webkit-scrollbar-track {
-    background: transparent;
+    background: var(--v0plex-transparent);
 }
 
 .directoryStructureContent::-webkit-scrollbar-thumb {
-    background: #c6c6c6;
+    background: var(--sidebar-scrollbar-thumb);
     border-radius: 3px;
 }
 
 .directoryStructureContent::-webkit-scrollbar-thumb:hover {
-    background: #a8a8a8;
+    background: var(--sidebar-scrollbar-thumb-hover);
 }
 
 html[v0plex-theme="g100"] .directoryStructureContent::-webkit-scrollbar-thumb {
-    background: #525252;
+    background: var(--sidebar-scrollbar-thumb);
 }
 
 html[v0plex-theme="g100"] .directoryStructureContent::-webkit-scrollbar-thumb:hover {
-    background: #6f6f6f;
+    background: var(--sidebar-scrollbar-thumb-hover);
 }
 
 .allArticlesHeader {
@@ -399,9 +399,9 @@ html[v0plex-theme="g100"] .directoryStructureContent::-webkit-scrollbar-thumb:ho
     transition: all 0.11s cubic-bezier(0.2, 0, 0.38, 0.9);
     min-height: 1.5rem;
     position: relative;
-    background: transparent;
+    background: var(--v0plex-transparent);
     color: var(--v0plex-text-primary);
-    border-left: 3px solid transparent;
+    border-left: 3px solid var(--v0plex-transparent);
     line-height: 1.25rem;
     font-family: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
     min-width: 0;
@@ -421,8 +421,8 @@ html[v0plex-theme="g100"] .directoryStructureContent::-webkit-scrollbar-thumb:ho
 }
 
 .navItem.hasChildren.active {
-    background: transparent;
-    border-left: 3px solid transparent;
+    background: var(--v0plex-transparent);
+    border-left: 3px solid var(--v0plex-transparent);
 }
 
 .navItem:hover:not(.active) {
@@ -447,7 +447,7 @@ html[v0plex-theme="g100"] .directoryStructureContent::-webkit-scrollbar-thumb:ho
     display: flex;
     align-items: center;
     width: 100%;
-    background: transparent;
+    background: var(--v0plex-transparent);
     border: none;
     text-decoration: none;
     color: inherit;
@@ -503,13 +503,13 @@ html[v0plex-theme="g100"] .directoryStructureContent::-webkit-scrollbar-thumb:ho
     bottom: 0;
     width: 4px;
     cursor: col-resize;
-    background: transparent;
+    background: var(--v0plex-transparent);
     z-index: 101;
 }
 
 .resizeHandle:hover,
 .resizeHandle.resizing {
-    background: #0f62fe;
+    background: var(--sidebar-resize-handle);
 }
 
 .mobileOverlay {
@@ -540,7 +540,7 @@ html[v0plex-theme="g100"] .directoryStructureContent::-webkit-scrollbar-thumb:ho
         left: 0;
         right: 0;
         bottom: 0;
-        background: rgba(0, 0, 0, 0.5);
+        background: var(--sidebar-overlay);
         z-index: 99;
         opacity: 0;
         visibility: hidden;

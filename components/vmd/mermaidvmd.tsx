@@ -10,6 +10,35 @@ interface MermaidvmdProps {
     code: string;
 }
 
+interface MermaidThemeColors {
+    background: string;
+    primaryColor: string;
+    primaryTextColor: string;
+    primaryBorderColor: string;
+    lineColor: string;
+    secondaryColor: string;
+    tertiaryColor: string;
+}
+
+function getMermaidThemeColors(element: Element): MermaidThemeColors {
+    const computed = window.getComputedStyle(element);
+    const read = (name: string) => computed.getPropertyValue(`--v0plex-mermaid-${name}`).trim();
+    const colors = {
+        background: read('background'),
+        primaryColor: read('primary'),
+        primaryTextColor: read('primary-text'),
+        primaryBorderColor: read('primary-border'),
+        lineColor: read('line'),
+        secondaryColor: read('secondary'),
+        tertiaryColor: read('tertiary'),
+    };
+
+    if (Object.values(colors).some(color => !color)) {
+        throw new Error('Mermaid theme colors are unavailable');
+    }
+    return colors;
+}
+
 async function copyText(text: string): Promise<void> {
     if (navigator.clipboard?.writeText) {
         try {
@@ -41,6 +70,7 @@ export function Mermaidvmd({code}: MermaidvmdProps) {
     const [exportError, setExportError] = useState('');
     const diagramId = `vmd-mermaid-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
     const diagramRef = useRef<HTMLDivElement>(null);
+    const containerRef = useRef<HTMLElement>(null);
 
     useEffect(() => {
         let cancelled = false;
@@ -57,13 +87,7 @@ export function Mermaidvmd({code}: MermaidvmdProps) {
                     htmlLabels: false,
                     theme: dark ? 'dark' : 'default',
                     themeVariables: {
-                        background: dark ? '#262626' : '#ffffff',
-                        primaryColor: dark ? '#393939' : '#edf5ff',
-                        primaryTextColor: dark ? '#f4f4f4' : '#161616',
-                        primaryBorderColor: dark ? '#78a9ff' : '#0f62fe',
-                        lineColor: dark ? '#c6c6c6' : '#525252',
-                        secondaryColor: dark ? '#393939' : '#f4f4f4',
-                        tertiaryColor: dark ? '#393939' : '#ffffff',
+                        ...getMermaidThemeColors(containerRef.current ?? document.documentElement),
                         fontFamily: '"IBM Plex Sans", sans-serif',
                     },
                 });
@@ -144,7 +168,7 @@ export function Mermaidvmd({code}: MermaidvmdProps) {
             canvas.height = Math.max(1, Math.round(height * scale));
             const context = canvas.getContext('2d');
             if (!context) throw new Error('Canvas is unavailable');
-            context.fillStyle = dark ? '#262626' : '#ffffff';
+            context.fillStyle = getMermaidThemeColors(containerRef.current ?? document.documentElement).background;
             context.fillRect(0, 0, canvas.width, canvas.height);
             context.drawImage(image, 0, 0, canvas.width, canvas.height);
 
@@ -166,7 +190,7 @@ export function Mermaidvmd({code}: MermaidvmdProps) {
     };
 
     return (
-        <figure className={styles.container} data-theme={dark ? 'dark' : 'light'}>
+        <figure ref={containerRef} className={styles.container} data-theme={dark ? 'dark' : 'light'}>
             <div className={styles.toolbar}>
                 <div className={styles.actions}>
                     <button type="button" className={styles.actionButton} aria-label="Zoom diagram" title="Zoom diagram" onClick={() => setIsZoomOpen(true)} disabled={!svg}>

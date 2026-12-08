@@ -6,7 +6,7 @@
     height: 100vh;
     height: -webkit-fill-available;
     height: 100dvh;
-    background-color: #161616;
+    background-color: var(--lightbox-background);
     z-index: 9000;
     display: flex;
     flex-direction: column;
@@ -18,42 +18,42 @@
 }
 
 .theme-white {
-    --vmd-icon-inverse: #161616;
-    background-color: rgba(244, 244, 244, 0.98);
+    --vmd-icon-inverse: var(--lightbox-icon);
+    background-color: var(--lightbox-background);
 }
 
 .theme-g100 {
-    --vmd-icon-inverse: #e0e0e0;
-    background-color: #161616;
+    --vmd-icon-inverse: var(--lightbox-icon);
+    background-color: var(--lightbox-background);
 }
 
 .theme-white .modalCaption {
-    color: #161616;
-    background-color: rgba(244, 244, 244, 0.96);
-    border-top: 1px solid #c6c6c6;
+    color: var(--lightbox-caption-text);
+    background-color: var(--lightbox-caption-background);
+    border-top: 1px solid var(--lightbox-border);
 }
 
 .theme-white .modalCaptionText {
-    color: #161616;
+    color: var(--lightbox-caption-text);
 }
 
 .theme-white .navArrow {
-    color: #161616;
-    background-color: rgba(255, 255, 255, 0.8);
-    border: 1px solid #c6c6c6;
+    color: var(--lightbox-nav-text);
+    background-color: var(--lightbox-nav-background);
+    border: 1px solid var(--lightbox-border);
 }
 
 .theme-white .navArrow:hover {
-    background-color: #ffffff;
+    background-color: var(--lightbox-nav-hover);
 }
 
 .theme-white .navArrow:focus-visible {
-    outline-color: #0f62fe;
+    outline-color: var(--lightbox-focus);
 }
 
 .theme-white .modalToolbarBtn:hover,
 .theme-white .modalCloseBtn:hover {
-    background-color: #e0e0e0 !important;
+    background-color: var(--lightbox-toolbar-hover) !important;
 }
 
 .modalContent {
@@ -100,8 +100,8 @@
     margin: 0;
     border: none;
     border-radius: 50%;
-    background-color: rgba(22, 22, 22, 0.5);
-    color: #ffffff;
+    background-color: var(--lightbox-nav-background);
+    color: var(--lightbox-nav-text);
     cursor: pointer;
     z-index: 9050;
     transition: background-color 0.15s ease, opacity 0.15s ease;
@@ -109,12 +109,12 @@
 }
 
 .navArrow:hover {
-    background-color: rgba(22, 22, 22, 0.8);
+    background-color: var(--lightbox-nav-hover);
     opacity: 1;
 }
 
 .navArrow:focus-visible {
-    outline: 2px solid #ffffff;
+    outline: 2px solid var(--lightbox-focus);
     outline-offset: 2px;
 }
 
@@ -136,24 +136,24 @@
 }
 
 .modalToolbarBtn svg {
-    color: var(--vmd-icon-inverse, #e0e0e0) !important;
-    fill: var(--vmd-icon-inverse, #e0e0e0) !important;
+    color: var(--vmd-icon-inverse) !important;
+    fill: var(--vmd-icon-inverse) !important;
 }
 
 .modalToolbarBtn:hover {
-    background-color: rgba(255, 255, 255, 0.08) !important;
+    background-color: var(--lightbox-toolbar-hover) !important;
 }
 
 .modalCloseBtn,
 .modalCloseBtn svg {
-    color: var(--vmd-icon-inverse, #e0e0e0) !important;
-    fill: var(--vmd-icon-inverse, #e0e0e0) !important;
-    background-color: transparent !important;
+    color: var(--vmd-icon-inverse) !important;
+    fill: var(--vmd-icon-inverse) !important;
+    background-color: var(--v0plex-transparent) !important;
     transition: background-color 0.15s ease, transform 0.15s ease !important;
 }
 
 .modalCloseBtn:hover {
-    background-color: rgba(255, 255, 255, 0.12) !important;
+    background-color: var(--lightbox-close-hover) !important;
 }
 
 .modalCaption {
@@ -162,15 +162,15 @@
     left: 0;
     width: 100%;
     padding: 1rem 1.5rem;
-    background-color: rgba(22, 22, 22, 0.9);
-    color: #ffffff;
+    background-color: var(--lightbox-caption-background);
+    color: var(--lightbox-caption-text);
     text-align: left;
     z-index: 9200;
     box-sizing: border-box;
 }
 
 .modalCaptionText {
-    color: #fff;
+    color: var(--lightbox-caption-text);
 }
 
 @keyframes fadeIn {
@@ -188,13 +188,13 @@
         top: 0;
         width: 100%;
         justify-content: flex-end;
-        background-color: rgba(22, 22, 22, 0.9);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        background-color: var(--lightbox-mobile-toolbar-background);
+        border-bottom: 1px solid var(--lightbox-toolbar-border);
     }
 
     .theme-white .modalToolbar {
-        background-color: rgba(244, 244, 244, 0.96);
-        border-bottom-color: #c6c6c6;
+        background-color: var(--lightbox-mobile-toolbar-background);
+        border-bottom-color: var(--lightbox-toolbar-border);
     }
 
     .modalToolbarBtn {

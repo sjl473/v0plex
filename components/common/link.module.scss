@@ -7,20 +7,20 @@
 }
 
 .darkTheme {
-    color: #78a9ff;
+    color: var(--link-dark);
 }
 
 .darkTheme:hover:not(.disabled) {
-    color: #a6c8ff;
+    color: var(--link-dark-hover);
     text-decoration: underline !important;
 }
 
 .lightTheme {
-    color: #002d9c;
+    color: var(--link-light);
 }
 
 .lightTheme:hover:not(.disabled) {
-    color: #0043ce;
+    color: var(--link-light-hover);
     text-decoration: underline !important;
 }
 

@@ -5,8 +5,8 @@
   right: 0;
   width: 100%;
   height: var(--layout-header-height);
-  background-color: #262626;
-  border-bottom: 1px solid #393939;
+  background-color: var(--header-background);
+  border-bottom: 1px solid var(--header-border);
   z-index: 1000;
   display: flex;
   align-items: center;
@@ -28,7 +28,7 @@
 .headerBrand,
 .headerBrand:hover,
 .headerBrand:focus {
-  color: #f4f4f4;
+  color: var(--header-text);
   text-decoration: none;
   display: inline-flex;
   align-items: center;
@@ -59,18 +59,18 @@
   width: 32px;
   height: 32px;
   padding: 0;
-  background: transparent;
+  background: var(--v0plex-transparent);
   border: none;
-  color: #f4f4f4;
+  color: var(--header-text);
   cursor: pointer;
   transition: background-color 0.11s;
 }
 
 .headerBtn:hover {
-  background-color: #353535;
+  background-color: var(--header-hover-background);
 }
 
 .headerBtn:focus {
-  outline: 2px solid #f4f4f4;
+  outline: 2px solid var(--header-text);
   outline-offset: -2px;
 }

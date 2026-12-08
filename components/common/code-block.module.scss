@@ -33,23 +33,23 @@
 }
 
 .syntaxHighlighter::-webkit-scrollbar-track {
-    background: #262626;
+    background: var(--code-scrollbar-track);
     border-radius: 4px;
 }
 
 .syntaxHighlighter::-webkit-scrollbar-thumb {
-    background: #8d8d8d;
+    background: var(--code-scrollbar-thumb);
     border-radius: 4px;
     transition: background-color 0.2s ease;
 }
 
 .syntaxHighlighter::-webkit-scrollbar-thumb:hover {
-    background: #a8a8a8;
+    background: var(--code-scrollbar-thumb-hover);
 }
 
 /* Firefox scrollbar color */
 .syntaxHighlighter {
-    scrollbar-color: #8d8d8d #262626;
+    scrollbar-color: var(--code-scrollbar-thumb) var(--code-scrollbar-track);
 }
 
 .syntaxHighlighter :global(.linenumber),
@@ -57,7 +57,7 @@
     margin-right: 1rem !important;
     min-width: 1.75rem !important;
     text-align: right !important;
-    color: #6c6c6c !important;
+    color: var(--code-line-number) !important;
     opacity: 0.8 !important;
     white-space: nowrap !important;
 }
@@ -121,7 +121,7 @@
 }
 
 .copyButton {
-    background: transparent;
+    background: var(--v0plex-transparent);
     border: none;
     cursor: pointer;
     padding: 0;
@@ -134,46 +134,30 @@
 }
 
 
-.lightTheme .codeBlockWrapper {
-    background: #f4f4f4;
-}
-
-.lightTheme .codeBlockHeader {
-    background: #e0e0e0;
-    color: #161616;
-}
-
-.lightTheme .codeBlockLanguage {
-    color: #525252;
-}
-
-.lightTheme .copyButton {
-    color: #161616;
-}
-
-.lightTheme .copyButton:hover {
-    background-color: #c6c6c6;
-}
-
+.lightTheme .codeBlockWrapper,
 .darkTheme .codeBlockWrapper {
-    background: #161616;
+    background: var(--code-background);
 }
 
+.lightTheme .codeBlockHeader,
 .darkTheme .codeBlockHeader {
-    background: #393939;
-    color: #f4f4f4;
+    background: var(--code-header-background);
+    color: var(--code-header-text);
 }
 
+.lightTheme .codeBlockLanguage,
 .darkTheme .codeBlockLanguage {
-    color: #e0e0e0;
+    color: var(--code-language-text);
 }
 
+.lightTheme .copyButton,
 .darkTheme .copyButton {
-    color: #f4f4f4;
+    color: var(--code-copy-text);
 }
 
+.lightTheme .copyButton:hover,
 .darkTheme .copyButton:hover {
-    background-color: #525252;
+    background-color: var(--code-copy-hover);
 }
 
 .inlineCode {
@@ -188,14 +172,10 @@
     vertical-align: baseline;
 }
 
-.lightTheme .inlineCode {
-    background: #f4f4f4;
-    color: #161616;
-}
-
+.lightTheme .inlineCode,
 .darkTheme .inlineCode {
-    background: #393939;
-    color: #f4f4f4;
+    background: var(--code-inline-background);
+    color: var(--code-inline-text);
 }
 
 
@@ -222,28 +202,25 @@
     padding-left: 3.5rem !important;
 }
 
-.lightTheme .syntaxHighlighter {
-    background: #f4f4f4 !important;
-    scrollbar-color: #a8a8a8 #f4f4f4;
-}
-
+.lightTheme .syntaxHighlighter,
 .darkTheme .syntaxHighlighter {
-    background: #161616 !important;
+    background: var(--code-background) !important;
+    scrollbar-color: var(--code-scrollbar-firefox-thumb) var(--code-scrollbar-firefox-track);
 }
 
 .loadingContainer {
     padding: 2rem;
     text-align: center;
-    background: #21272a;
-    color: #c6c6c6;
+    background: var(--code-loading-background);
+    color: var(--code-loading-text);
     font-family: "IBM Plex Mono", monospace;
     font-style: normal;
 }
 
 .errorContainer {
     padding: 0.5rem;
-    background: #500;
-    color: #f88;
+    background: var(--code-error-background);
+    color: var(--code-error-text);
     border-radius: 3px;
     font-family: "IBM Plex Mono", monospace;
     font-style: normal;

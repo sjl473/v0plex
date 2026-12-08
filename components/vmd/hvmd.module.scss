@@ -115,11 +115,11 @@ div.navItem.active:not(.hasChildren) {
 }
 
 .h1 {
-    color: #002d9c !important;
+    color: var(--v0plex-heading-primary) !important;
 }
 
 :global([v0plex-theme="g100"]) .h1 {
-    color: #a6c8ff !important;
+    color: var(--v0plex-heading-primary) !important;
 }
 
 :global([v0plex-theme="g100"]) .h2,
@@ -127,6 +127,6 @@ div.navItem.active:not(.hasChildren) {
 :global([v0plex-theme="g100"]) .h4,
 :global([v0plex-theme="g100"]) .h5,
 :global([v0plex-theme="g100"]) .h6 {
-    color: #c6c6c6 !important;
+    color: var(--v0plex-heading-secondary) !important;
     font-weight: 400 !important;
 }

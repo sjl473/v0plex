@@ -1,0 +1,306 @@
+@use '@carbon/styles/scss/colors' as carbon;
+
+// Project color semantics. All concrete colors come from IBM Carbon.
+// Theme-independent component colors.
+:root {
+  --v0plex-transparent: transparent;
+
+  --header-background: #{carbon.$gray-90};
+  --header-border: #{carbon.$gray-80};
+  --header-text: #{carbon.$gray-10};
+  --header-secondary-text: #{carbon.$gray-30};
+  --header-hover-background: #{carbon.$gray-90-hover};
+  --header-focus: #{carbon.$gray-10};
+
+  --link-dark: #{carbon.$blue-40};
+  --link-dark-hover: #{carbon.$blue-30};
+  --link-light: #{carbon.$blue-80};
+  --link-light-hover: #{carbon.$blue-70};
+
+  --code-pre-background: #{carbon.$gray-100};
+  --code-pre-text: #{carbon.$gray-10};
+  --code-scrollbar-track: #{carbon.$gray-90};
+  --code-scrollbar-thumb: #{carbon.$gray-50};
+  --code-scrollbar-thumb-hover: #{carbon.$gray-40};
+  --code-line-number: #{carbon.$gray-60};
+  --code-loading-background: #{carbon.$cool-gray-90};
+  --code-loading-text: #{carbon.$gray-30};
+  --code-error-background: #{carbon.$red-90};
+  --code-error-text: #{carbon.$red-30};
+
+  --mermaid-error: #{carbon.$red-60};
+  --vmd-counter-border: #{rgba(carbon.$white, 0.1)};
+  --vmd-nav-text: #{carbon.$white};
+  --sidebar-resize-handle: #{carbon.$blue-60};
+  --sidebar-overlay: #{rgba(carbon.$black, 0.5)};
+
+  --frontpage-interactive: #{carbon.$blue-60};
+  --frontpage-interactive-hover: #{carbon.$blue-60-hover};
+  --frontpage-on-interactive: #{carbon.$white};
+}
+
+html[v0plex-theme='white'],
+body[v0plex-theme='white'],
+html[data-theme='white'],
+body[data-theme='white'] {
+  --v0plex-page-background: #{carbon.$gray-10};
+  --v0plex-background: #{carbon.$white};
+  --v0plex-background-hover: #{carbon.$gray-10};
+  --v0plex-background-active: #{carbon.$gray-20};
+  --v0plex-text-primary: #{carbon.$gray-100};
+  --v0plex-text-secondary: #{carbon.$gray-70};
+  --v0plex-border-subtle: #{carbon.$gray-20};
+  --v0plex-border: #{carbon.$gray-30};
+  --v0plex-link-primary: #{carbon.$blue-60};
+  --v0plex-link-primary-hover: #{carbon.$blue-70};
+  --v0plex-icon-primary: #{carbon.$gray-100};
+  --v0plex-icon-secondary: #{carbon.$gray-70};
+  --v0plex-focus: #{carbon.$blue-60};
+  --v0plex-layer-hover: #{carbon.$gray-10-hover};
+
+  --footer-background: #{carbon.$gray-80};
+  --footer-text: #{carbon.$gray-10};
+  --footer-secondary: #{carbon.$gray-20};
+  --footer-border: #{carbon.$gray-70};
+  --footer-link: #{carbon.$blue-40};
+  --page-nav-button: #{carbon.$gray-70};
+  --page-nav-button-hover: #{carbon.$gray-60};
+  --page-nav-text: #{carbon.$gray-10};
+  --page-nav-secondary: #{carbon.$gray-20};
+
+  --v0plex-scrollbar-track: #{carbon.$gray-10};
+  --v0plex-scrollbar-thumb: #{carbon.$gray-30};
+  --v0plex-scrollbar-thumb-hover: #{carbon.$gray-40};
+  --sidebar-scrollbar-track: #{carbon.$gray-10};
+  --sidebar-scrollbar-thumb: #{carbon.$gray-30};
+  --sidebar-scrollbar-thumb-hover: #{carbon.$gray-40};
+  --sidebar-bg: #{carbon.$gray-10};
+  --sidebar-search-bg: #{carbon.$gray-20};
+  --sidebar-search-input-bg: #{carbon.$gray-10};
+  --sidebar-search-input-hover: #{carbon.$gray-10-hover};
+  --sidebar-search-border: #{carbon.$gray-30};
+  --sidebar-results-bg: #{carbon.$white};
+  --sidebar-header-bg: #{carbon.$gray-10};
+  --sidebar-search-header-bg: #{carbon.$gray-20};
+  --sidebar-item-hover: #{carbon.$gray-20};
+  --sidebar-nav-hover: #{carbon.$gray-20-hover};
+  --sidebar-item-selected-bg: #{carbon.$gray-20};
+  --sidebar-item-selected-border: #{carbon.$blue-60};
+  --sidebar-divider: #{carbon.$gray-20};
+
+  --vmd-icon-inverse: #{carbon.$gray-20};
+  --vmd-overlay-background: #{rgba(carbon.$black, 0.92)};
+  --vmd-counter-bg: #{rgba(carbon.$gray-100, 0.8)};
+  --vmd-counter-text: #{carbon.$white};
+  --vmd-nav-bg: #{rgba(carbon.$gray-100, 0.5)};
+  --vmd-nav-hover-bg: #{rgba(carbon.$gray-100, 0.8)};
+
+  --v0plex-heading-primary: #{carbon.$blue-80};
+  --v0plex-heading-secondary: #{carbon.$gray-100};
+  --v0plex-breadcrumb-separator: #{carbon.$gray-50};
+  --v0plex-inline-code-background: #{carbon.$gray-10};
+  --v0plex-inline-code-text: #{carbon.$gray-100};
+
+  --v0plex-quote-color-0: #{carbon.$blue-60};
+  --v0plex-quote-color-1: #{carbon.$purple-60};
+  --v0plex-quote-color-2: #{carbon.$cyan-50};
+  --v0plex-quote-color-3: #{carbon.$teal-70};
+  --v0plex-quote-color-4: #{carbon.$magenta-70};
+  --v0plex-quote-color-5: #{carbon.$red-50};
+  --v0plex-quote-color-6: #{carbon.$green-60};
+  --v0plex-quote-color-7: #{carbon.$blue-80};
+  --v0plex-quote-color-8: #{carbon.$magenta-50};
+  --v0plex-quote-color-9: #{carbon.$yellow-50};
+
+  --v0plex-info-color: #{carbon.$blue-60};
+  --v0plex-info-background: #{carbon.$blue-10};
+  --v0plex-info-border: #{carbon.$blue-60};
+  --v0plex-warning-color: #{carbon.$yellow-50};
+  --v0plex-warning-background: #{carbon.$yellow-10};
+  --v0plex-warning-border: #{carbon.$yellow-30};
+  --v0plex-success-color: #{carbon.$green-50};
+  --v0plex-success-background: #{carbon.$green-10};
+  --v0plex-success-border: #{carbon.$green-50};
+  --v0plex-error-color: #{carbon.$red-60};
+  --v0plex-error-background: #{carbon.$red-10};
+  --v0plex-error-border: #{carbon.$red-60};
+  --v0plex-highlight-text: #{carbon.$gray-100};
+
+  --code-background: #{carbon.$gray-10};
+  --code-header-background: #{carbon.$gray-20};
+  --code-header-text: #{carbon.$gray-100};
+  --code-language-text: #{carbon.$gray-70};
+  --code-copy-text: #{carbon.$gray-100};
+  --code-copy-hover: #{carbon.$gray-30};
+  --code-inline-background: #{carbon.$gray-10};
+  --code-inline-text: #{carbon.$gray-100};
+  --code-scrollbar-firefox-thumb: #{carbon.$gray-40};
+  --code-scrollbar-firefox-track: #{carbon.$gray-10};
+
+  --lightbox-background: #{rgba(carbon.$gray-10, 0.98)};
+  --lightbox-icon: #{carbon.$gray-100};
+  --lightbox-caption-background: #{rgba(carbon.$gray-10, 0.96)};
+  --lightbox-caption-text: #{carbon.$gray-100};
+  --lightbox-border: #{carbon.$gray-30};
+  --lightbox-nav-background: #{rgba(carbon.$white, 0.8)};
+  --lightbox-nav-hover: #{carbon.$white};
+  --lightbox-nav-text: #{carbon.$gray-100};
+  --lightbox-focus: #{carbon.$blue-60};
+  --lightbox-toolbar-hover: #{carbon.$gray-20};
+  --lightbox-close-hover: #{rgba(carbon.$white, 0.12)};
+  --lightbox-mobile-toolbar-background: #{rgba(carbon.$gray-10, 0.96)};
+  --lightbox-toolbar-border: #{carbon.$gray-30};
+
+  --frontpage-background: #{carbon.$white};
+  --frontpage-layer: #{carbon.$white};
+  --frontpage-tag-background: #{carbon.$blue-20};
+  --frontpage-tag-text: #{carbon.$blue-70};
+  --frontpage-tag-hover: #{carbon.$blue-20-hover};
+  --frontpage-button-disabled-background: #{carbon.$gray-30};
+  --frontpage-button-disabled-text: #{carbon.$gray-50};
+  --frontpage-table-hover: #{carbon.$gray-80};
+}
+
+html[v0plex-theme='g100'],
+body[v0plex-theme='g100'],
+html[data-theme='g100'],
+body[data-theme='g100'] {
+  --v0plex-page-background: #{carbon.$gray-90};
+  --v0plex-background: #{carbon.$gray-90};
+  --v0plex-background-hover: #{carbon.$gray-80};
+  --v0plex-background-active: #{carbon.$gray-70};
+  --v0plex-text-primary: #{carbon.$gray-10};
+  --v0plex-text-secondary: #{carbon.$gray-30};
+  --v0plex-border-subtle: #{carbon.$gray-70};
+  --v0plex-border: #{carbon.$gray-70};
+  --v0plex-link-primary: #{carbon.$blue-40};
+  --v0plex-link-primary-hover: #{carbon.$blue-30};
+  --v0plex-icon-primary: #{carbon.$gray-10};
+  --v0plex-icon-secondary: #{carbon.$gray-30};
+  --v0plex-focus: #{carbon.$blue-60};
+  --v0plex-layer-hover: #{carbon.$gray-80};
+
+  --footer-background: #{carbon.$gray-100};
+  --footer-text: #{carbon.$gray-10};
+  --footer-secondary: #{carbon.$gray-30};
+  --footer-border: #{carbon.$gray-80};
+  --footer-link: #{carbon.$blue-40};
+  --page-nav-button: #{carbon.$gray-90};
+  --page-nav-button-hover: #{carbon.$gray-80};
+  --page-nav-text: #{carbon.$gray-10};
+  --page-nav-secondary: #{carbon.$gray-30};
+
+  --v0plex-scrollbar-track: #{carbon.$gray-90};
+  --v0plex-scrollbar-thumb: #{carbon.$gray-60};
+  --v0plex-scrollbar-thumb-hover: #{carbon.$gray-50};
+  --sidebar-scrollbar-track: #{carbon.$gray-90};
+  --sidebar-scrollbar-thumb: #{carbon.$gray-70};
+  --sidebar-scrollbar-thumb-hover: #{carbon.$gray-60};
+  --sidebar-bg: #{carbon.$gray-90};
+  --sidebar-search-bg: #{carbon.$gray-90};
+  --sidebar-search-input-bg: #{carbon.$gray-80};
+  --sidebar-search-input-hover: #{carbon.$gray-80-hover};
+  --sidebar-search-border: #{carbon.$gray-70};
+  --sidebar-results-bg: #{carbon.$gray-90};
+  --sidebar-header-bg: #{carbon.$gray-90};
+  --sidebar-search-header-bg: #{carbon.$gray-70};
+  --sidebar-item-hover: #{carbon.$gray-80};
+  --sidebar-nav-hover: #{carbon.$gray-80};
+  --sidebar-item-selected-bg: #{carbon.$gray-70};
+  --sidebar-item-selected-border: #{carbon.$blue-50};
+  --sidebar-divider: #{carbon.$gray-80};
+
+  --vmd-icon-inverse: #{carbon.$gray-20};
+  --vmd-overlay-background: #{rgba(carbon.$black, 0.92)};
+  --vmd-counter-bg: #{rgba(carbon.$gray-70, 0.6)};
+  --vmd-counter-text: #{carbon.$gray-40};
+  --vmd-nav-bg: #{rgba(carbon.$gray-100, 0.7)};
+  --vmd-nav-hover-bg: #{rgba(carbon.$gray-80, 0.9)};
+
+  --v0plex-heading-primary: #{carbon.$blue-30};
+  --v0plex-heading-secondary: #{carbon.$gray-30};
+  --v0plex-breadcrumb-separator: #{carbon.$gray-40};
+  --v0plex-inline-code-background: #{carbon.$gray-80};
+  --v0plex-inline-code-text: #{carbon.$gray-10};
+
+  --v0plex-quote-color-0: #{carbon.$blue-50};
+  --v0plex-quote-color-1: #{carbon.$purple-50};
+  --v0plex-quote-color-2: #{carbon.$cyan-40};
+  --v0plex-quote-color-3: #{carbon.$teal-50};
+  --v0plex-quote-color-4: #{carbon.$magenta-40};
+  --v0plex-quote-color-5: #{carbon.$red-40};
+  --v0plex-quote-color-6: #{carbon.$green-40};
+  --v0plex-quote-color-7: #{carbon.$blue-40};
+  --v0plex-quote-color-8: #{carbon.$magenta-30};
+  --v0plex-quote-color-9: #{carbon.$yellow-20};
+
+  --v0plex-info-color: #{carbon.$blue-50};
+  --v0plex-info-background: #{carbon.$gray-80};
+  --v0plex-info-border: #{carbon.$blue-50};
+  --v0plex-warning-color: #{carbon.$yellow-30};
+  --v0plex-warning-background: #{carbon.$gray-80};
+  --v0plex-warning-border: #{carbon.$yellow-30};
+  --v0plex-success-color: #{carbon.$green-40};
+  --v0plex-success-background: #{carbon.$gray-80};
+  --v0plex-success-border: #{carbon.$green-40};
+  --v0plex-error-color: #{carbon.$red-50};
+  --v0plex-error-background: #{carbon.$gray-80};
+  --v0plex-error-border: #{carbon.$red-50};
+  --v0plex-highlight-text: #{carbon.$gray-10};
+
+  --code-background: #{carbon.$gray-100};
+  --code-header-background: #{carbon.$gray-80};
+  --code-header-text: #{carbon.$gray-10};
+  --code-language-text: #{carbon.$gray-20};
+  --code-copy-text: #{carbon.$gray-10};
+  --code-copy-hover: #{carbon.$gray-70};
+  --code-inline-background: #{carbon.$gray-80};
+  --code-inline-text: #{carbon.$gray-10};
+  --code-scrollbar-firefox-thumb: #{carbon.$gray-50};
+  --code-scrollbar-firefox-track: #{carbon.$gray-90};
+
+  --lightbox-background: #{carbon.$gray-100};
+  --lightbox-icon: #{carbon.$gray-20};
+  --lightbox-caption-background: #{rgba(carbon.$gray-100, 0.9)};
+  --lightbox-caption-text: #{carbon.$white};
+  --lightbox-border: #{rgba(carbon.$white, 0.1)};
+  --lightbox-nav-background: #{rgba(carbon.$gray-100, 0.5)};
+  --lightbox-nav-hover: #{rgba(carbon.$gray-100, 0.8)};
+  --lightbox-nav-text: #{carbon.$white};
+  --lightbox-focus: #{carbon.$white};
+  --lightbox-toolbar-hover: #{rgba(carbon.$white, 0.08)};
+  --lightbox-close-hover: #{rgba(carbon.$white, 0.12)};
+  --lightbox-mobile-toolbar-background: #{rgba(carbon.$gray-100, 0.9)};
+  --lightbox-toolbar-border: #{rgba(carbon.$white, 0.1)};
+
+  --frontpage-background: #{carbon.$gray-90};
+  --frontpage-layer: #{carbon.$gray-80};
+  --frontpage-tag-background: #{carbon.$gray-70};
+  --frontpage-tag-text: #{carbon.$gray-10};
+  --frontpage-tag-hover: #{carbon.$gray-70-hover};
+  --frontpage-button-disabled-background: #{carbon.$gray-70};
+  --frontpage-button-disabled-text: #{carbon.$gray-50};
+  --frontpage-table-hover: #{carbon.$gray-80};
+}
+
+// Mermaid renders SVG and canvas outside the normal CSS cascade. These
+// Carbon-backed values are read through getComputedStyle in mermaidvmd.tsx.
+[data-theme='light'] {
+  --v0plex-mermaid-background: #{carbon.$white};
+  --v0plex-mermaid-primary: #{carbon.$blue-10};
+  --v0plex-mermaid-primary-text: #{carbon.$gray-100};
+  --v0plex-mermaid-primary-border: #{carbon.$blue-60};
+  --v0plex-mermaid-line: #{carbon.$gray-70};
+  --v0plex-mermaid-secondary: #{carbon.$gray-10};
+  --v0plex-mermaid-tertiary: #{carbon.$white};
+}
+
+[data-theme='dark'] {
+  --v0plex-mermaid-background: #{carbon.$gray-90};
+  --v0plex-mermaid-primary: #{carbon.$gray-80};
+  --v0plex-mermaid-primary-text: #{carbon.$gray-10};
+  --v0plex-mermaid-primary-border: #{carbon.$blue-40};
+  --v0plex-mermaid-line: #{carbon.$gray-30};
+  --v0plex-mermaid-secondary: #{carbon.$gray-80};
+  --v0plex-mermaid-tertiary: #{carbon.$gray-80};
+}
