@@ -40,11 +40,11 @@ html[v0plex-theme='white'],
 body[v0plex-theme='white'],
 html[data-theme='white'],
 body[data-theme='white'] {
-  --header-background: #{carbon.$gray-80};
-  --header-border: #{carbon.$gray-70};
+  --header-background: #{carbon.$gray-90};
+  --header-border: #{carbon.$gray-80};
   --header-text: #{carbon.$gray-10};
   --header-secondary-text: #{carbon.$gray-30};
-  --header-hover-background: #{carbon.$gray-80-hover};
+  --header-hover-background: #{carbon.$gray-90-hover};
   --header-focus: #{carbon.$gray-10};
 
   --v0plex-page-background: #{carbon.$gray-10};
@@ -190,11 +190,11 @@ html[v0plex-theme='g100'],
 body[v0plex-theme='g100'],
 html[data-theme='g100'],
 body[data-theme='g100'] {
-  --header-background: #{carbon.$gray-80};
-  --header-border: #{carbon.$gray-70};
+  --header-background: #{carbon.$gray-90};
+  --header-border: #{carbon.$gray-80};
   --header-text: #{carbon.$gray-10};
   --header-secondary-text: #{carbon.$gray-30};
-  --header-hover-background: #{carbon.$gray-80-hover};
+  --header-hover-background: #{carbon.$gray-90-hover};
   --header-focus: #{carbon.$gray-10};
 
   --v0plex-page-background: #{carbon.$gray-90};
