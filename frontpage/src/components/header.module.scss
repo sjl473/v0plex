@@ -1,4 +1,4 @@
-.header {
+.header:global(.cds--header) {
   box-sizing: border-box;
   padding-inline: max(0px, calc((100% - var(--layout-max-width)) / 2));
   background-color: var(--header-background);

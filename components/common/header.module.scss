@@ -1,6 +1,6 @@
 @use '../../styles/tokens' as t;
 
-.header {
+.header:global(.cds--header) {
     background: var(--header-background);
     border-bottom-color: var(--header-border);
     color: var(--header-text);
