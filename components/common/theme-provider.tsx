@@ -2,6 +2,7 @@
 
 import type React from "react"
 import {createContext, useContext, useEffect, useState} from "react"
+import {Theme as CarbonTheme} from "@carbon/react"
 
 type Theme = "white" | "g100"
 
@@ -46,7 +47,13 @@ export function ThemeProvider({children}: { children: React.ReactNode }) {
         setTheme((prev) => (prev === "white" ? "g100" : "white"))
     }
 
-    return <ThemeContext.Provider value={{theme, toggleTheme, mounted}}>{children}</ThemeContext.Provider>
+    return (
+        <ThemeContext.Provider value={{theme, toggleTheme, mounted}}>
+            <CarbonTheme theme={theme} className="v0plex-carbon-theme">
+                {children}
+            </CarbonTheme>
+        </ThemeContext.Provider>
+    )
 }
 
 export function useTheme() {
