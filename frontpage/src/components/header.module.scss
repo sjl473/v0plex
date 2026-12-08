@@ -1,4 +1,6 @@
 .header {
+  box-sizing: border-box;
+  padding-inline: max(0px, calc((100% - var(--layout-max-width)) / 2));
   background-color: var(--header-background);
   border-bottom-color: var(--header-border);
   color: var(--header-text);
@@ -6,6 +8,7 @@
 
 .headerBrand {
   gap: 0.5rem;
+  padding-left: var(--layout-content-padding) !important;
   min-width: 0;
   max-width: 100%;
   color: var(--header-text);
@@ -31,6 +34,7 @@
 }
 
 .headerActions {
+  padding-right: var(--layout-content-padding);
   color: var(--header-secondary-text);
 }
 

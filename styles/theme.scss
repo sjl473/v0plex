@@ -7,11 +7,6 @@
 :root {
   --v0plex-transparent: transparent;
 
-  --header-background: #{carbon.$gray-80};
-  --header-border: #{carbon.$gray-70};
-  --header-text: #{carbon.$gray-10};
-  --header-secondary-text: #{carbon.$gray-30};
-  --header-hover-background: #{carbon.$gray-80-hover};
   --header-focus: #{carbon.$gray-10};
 
   --link-dark: #{carbon.$blue-40};
@@ -45,6 +40,13 @@ html[v0plex-theme='white'],
 body[v0plex-theme='white'],
 html[data-theme='white'],
 body[data-theme='white'] {
+  --header-background: #{carbon.$gray-10};
+  --header-border: #{carbon.$gray-20};
+  --header-text: #{carbon.$gray-100};
+  --header-secondary-text: #{carbon.$gray-70};
+  --header-hover-background: #{carbon.$gray-10-hover};
+  --header-focus: #{carbon.$gray-100};
+
   --v0plex-page-background: #{carbon.$gray-10};
   --v0plex-background: #{carbon.$white};
   --v0plex-background-hover: #{carbon.$gray-10};
@@ -179,8 +181,8 @@ body[data-theme='white'] {
   --frontpage-tag-close-icon: #{carbon.$blue-70};
   --frontpage-button-disabled-background: #{carbon.$gray-30};
   --frontpage-button-disabled-text: #{carbon.$gray-50};
-  --frontpage-table-header: #{map.get(carbon-themes.$white, layer-accent-01)};
-  --frontpage-table-header-hover: #{map.get(carbon-themes.$white, layer-selected-hover-01)};
+  --frontpage-table-header: #{carbon.$gray-10};
+  --frontpage-table-header-hover: #{carbon.$gray-10-hover};
   --frontpage-table-hover: #{carbon.$gray-80};
 }
 
@@ -188,6 +190,13 @@ html[v0plex-theme='g100'],
 body[v0plex-theme='g100'],
 html[data-theme='g100'],
 body[data-theme='g100'] {
+  --header-background: #{carbon.$gray-70};
+  --header-border: #{carbon.$gray-60};
+  --header-text: #{carbon.$gray-10};
+  --header-secondary-text: #{carbon.$gray-30};
+  --header-hover-background: #{carbon.$gray-70-hover};
+  --header-focus: #{carbon.$gray-10};
+
   --v0plex-page-background: #{carbon.$gray-90};
   --v0plex-background: #{carbon.$gray-90};
   --v0plex-background-hover: #{carbon.$gray-80};
@@ -225,7 +234,7 @@ body[data-theme='g100'] {
   --sidebar-search-input-hover: #{carbon.$gray-80-hover};
   --sidebar-search-border: #{carbon.$gray-70};
   --sidebar-results-bg: #{carbon.$gray-90};
-  --sidebar-header-bg: #{carbon.$gray-90};
+  --sidebar-header-bg: #{carbon.$gray-80};
   --sidebar-search-header-bg: #{carbon.$gray-70};
   --sidebar-item-hover: #{carbon.$gray-80};
   --sidebar-nav-hover: #{carbon.$gray-80};
@@ -322,8 +331,8 @@ body[data-theme='g100'] {
   --frontpage-tag-close-icon: #{carbon.$white};
   --frontpage-button-disabled-background: #{carbon.$gray-70};
   --frontpage-button-disabled-text: #{carbon.$gray-50};
-  --frontpage-table-header: #{map.get(carbon-themes.$g100, layer-accent-01)};
-  --frontpage-table-header-hover: #{map.get(carbon-themes.$g100, layer-selected-hover-01)};
+  --frontpage-table-header: #{carbon.$gray-70};
+  --frontpage-table-header-hover: #{carbon.$gray-70-hover};
   --frontpage-table-hover: #{carbon.$gray-80};
 }
 
