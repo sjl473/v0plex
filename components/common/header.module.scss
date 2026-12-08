@@ -53,8 +53,8 @@
     color: var(--header-action-icon);
 }
 
-.header :global(.cds--header__action svg) {
-    fill: currentColor;
+.header :global(.cds--btn.cds--btn--icon-only.cds--header__action svg) {
+    fill: var(--header-action-icon);
 }
 
 .header :global(.cds--header__action:hover) {
