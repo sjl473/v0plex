@@ -8,7 +8,7 @@
 
 .headerBrand {
   gap: 0.5rem;
-  padding-left: var(--layout-content-padding) !important;
+  padding-left: calc(var(--layout-content-padding) - 2px) !important;
   min-width: 0;
   max-width: 100%;
   color: var(--header-text);
@@ -19,6 +19,14 @@
   align-items: center;
   gap: 0.5rem;
   min-width: 0;
+}
+
+.header :global(.cds--header__name) {
+  color: var(--header-text);
+}
+
+.header :global(.cds--header__name:hover) {
+  color: var(--header-text);
 }
 
 .headerBrand:focus-visible {
