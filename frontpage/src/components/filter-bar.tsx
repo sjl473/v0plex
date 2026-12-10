@@ -6,6 +6,7 @@ import {
   Button,
 } from "@carbon/react";
 import { Restart, Erase } from "@carbon/icons-react";
+import { frontpageStrings, htmlLang, translateFilterWithId } from "@/i18n";
 import styles from "./filter-bar.module.scss";
 
 interface FilterBarProps {
@@ -57,7 +58,12 @@ export function FilterBar({
         <FilterableMultiSelect
           className={styles.filterSelect}
           id="category-filter"
-          titleText="Category"
+          titleText={frontpageStrings.filters.category}
+          placeholder={frontpageStrings.filters.placeholder}
+          clearSelectionText={frontpageStrings.filters.clearSelection}
+          clearSelectionDescription={frontpageStrings.filters.selectionDescription}
+          translateWithId={translateFilterWithId}
+          locale={htmlLang}
           items={categoryItems}
           selectedItems={selectedCategoryItems}
           itemToString={(item: any) => (item ? item.label : "")}
@@ -72,7 +78,12 @@ export function FilterBar({
         <FilterableMultiSelect
           className={styles.filterSelect}
           id="tag-filter"
-          titleText="Tags"
+          titleText={frontpageStrings.filters.tags}
+          placeholder={frontpageStrings.filters.placeholder}
+          clearSelectionText={frontpageStrings.filters.clearSelection}
+          clearSelectionDescription={frontpageStrings.filters.selectionDescription}
+          translateWithId={translateFilterWithId}
+          locale={htmlLang}
           items={tagItems}
           selectedItems={selectedTagItems}
           itemToString={(item: any) => (item ? item.label : "")}
@@ -95,7 +106,7 @@ export function FilterBar({
             selectedTags.length === tags.length
           }
         >
-          Select all
+          {frontpageStrings.filters.selectAll}
         </Button>
         <Button
           className={styles.filterBtn}
@@ -105,7 +116,7 @@ export function FilterBar({
           onClick={onDeselectAll}
           disabled={selectedCategories.length === 0 && selectedTags.length === 0}
         >
-          Clear all
+          {frontpageStrings.filters.clearAll}
         </Button>
       </div>
     </div>

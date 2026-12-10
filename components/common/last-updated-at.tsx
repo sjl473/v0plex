@@ -35,7 +35,7 @@ export default function PageDates({publishedAt, updatedAt, authors = []}: PageDa
                                     <> (<a href={`mailto:${author.email}`}>{author.email}</a>)</>
                                 )}
                                 {author.github && (
-                                    <> (<a href={author.github} target="_blank" rel="noreferrer">GitHub</a>)</>
+                                    <> (<a href={author.github} target="_blank" rel="noreferrer">{strings.pageMeta.github}</a>)</>
                                 )}
                                 {index < authors.length - 1 ? ', ' : ''}
                             </span>
@@ -48,7 +48,7 @@ export default function PageDates({publishedAt, updatedAt, authors = []}: PageDa
                     <span className={styles.icon}>
                         <CalendarAdd size={10} />
                     </span>
-                    <span className={styles.label}>{strings.pageMeta.created}:</span>
+                    <span className={styles.label}>{strings.pageMeta.created}</span>
                     <span className={styles.value}>{publishedAt}</span>
                 </div>
             )}
@@ -57,7 +57,7 @@ export default function PageDates({publishedAt, updatedAt, authors = []}: PageDa
                     <span className={styles.icon}>
                         <UpdateNow size={10} />
                     </span>
-                    <span className={styles.label}>{strings.pageMeta.updated}:</span>
+                    <span className={styles.label}>{strings.pageMeta.updated}</span>
                     <span className={styles.value}>{updatedAt}</span>
                 </div>
             )}

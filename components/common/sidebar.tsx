@@ -379,7 +379,7 @@ export default function Sidebar({isMobileOpen, onCloseMobile, width, onResize}: 
                     <div className={styles.searchResultsHeader}>{strings.sidebar.searchResults}({searchResults.length})</div>
                     <div className={styles.searchResultsList}>
                         {!searchStringsLoaded ? (
-                            <div className={styles.noResults}>Loading search index...</div>
+                            <div className={styles.noResults}>{strings.sidebar.loadingSearchIndex}</div>
                         ) : searchResults.length > 0 ? (searchResults.map((item) => (<div
                             key={item.path || item.title}
                             className={`${styles.searchResultItem} ${item.path && isActivePage(pathname, { title: item.title, path: item.path }) ? styles.active : ""}`}
@@ -402,7 +402,7 @@ export default function Sidebar({isMobileOpen, onCloseMobile, width, onResize}: 
                 </div>) : null}
 
                 <div className={styles.directoryStructure}>
-                    <div className={styles.allArticlesHeader}>{strings.sidebar.allPosts || 'All Posts'}</div>
+                    <div className={styles.allArticlesHeader}>{strings.sidebar.allPosts}</div>
                     <div className={styles.directoryStructureContent}>
                         <div
                             className={`${styles.navItem} ${(pathname === '/' || (/^\/[^/]+\/\s*$/.test(pathname) && pathname.split('/').filter(Boolean).length === 1)) ? styles.active : ''}`}

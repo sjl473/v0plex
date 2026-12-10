@@ -1,6 +1,6 @@
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import type { AuthorInfo, FrontMatterAttributes } from './types';
+import type { AuthorInfo, FrontMatterAttributes } from '../vmd_parser/types';
 
 /** All frontmatter fields are optional; tags belong to v0plex.yaml instead. */
 export function validateFrontmatter(attributes: FrontMatterAttributes, filePath: string): void {

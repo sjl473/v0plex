@@ -32,7 +32,7 @@
  *
  * Run directly with tsx:
  *
- *   tsx vmd_parser/main.ts [input-path]
+ *   tsx gen_web_util/main.ts [input-path]
  *
  * Or via package.json script:
  *

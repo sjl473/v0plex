@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { BUILD_CONFIG } from '../config/site.config';
+import { BUILD_CONFIG } from './build-config';
 import { createEditUrl } from './edit-links';
-import type { CategoriesData, NavigationNode, SiteData, TaggedTitles } from './types';
+import type { CategoriesData, NavigationNode, SiteData, TaggedTitles } from '../vmd_parser/types';
 
 export interface SiteDataInput {
   navigation: NavigationNode[];

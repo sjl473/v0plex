@@ -28,7 +28,7 @@ coverage
 /public/vmdjson
 # CLEAN_CATEGORY_END
 
-# Generated files removed by config/clean-generated.ts.
+# Generated files removed by gen_web_util/clean-generated.ts.
 # CLEAN_INTERMEDIATES_BEGIN
 /.next
 /dist

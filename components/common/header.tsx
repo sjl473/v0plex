@@ -25,13 +25,13 @@ export default function Header({onToggleSidebar, isSidebarOpen}: CarbonHeaderPro
         <CarbonHeader className={styles.header}>
             <HeaderMenuButton
                 className={styles.mobileMenuBtn}
-                aria-label={isSidebarOpen ? 'Close navigation' : 'Open navigation'}
+                aria-label={isSidebarOpen ? strings.header.closeNavigation : strings.header.openNavigation}
                 isActive={isSidebarOpen}
                 isCollapsible={false}
                 onClick={onToggleSidebar}
             />
             <span className={styles.logoLink}>
-                <span className={styles.logoText}>v0plex</span>
+                <span className={styles.logoText}>{strings.header.siteTitle}</span>
             </span>
             <HeaderGlobalBar className={styles.rightSection}>
                 <HeaderGlobalAction

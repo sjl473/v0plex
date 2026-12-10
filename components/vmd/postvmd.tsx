@@ -68,7 +68,7 @@ export function Rtvmd({ children }: { children: React.ReactNode }) {
     }, []);
 
     if (images.length === 0) {
-        return <div className={styles.rightColumn}>No images found</div>;
+        return <div className={styles.rightColumn}>{strings.postModal.noImages}</div>;
     }
 
     const currentImage = images[currentIndex];

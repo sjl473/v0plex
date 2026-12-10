@@ -3,9 +3,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { hashCategory } from '../vmd_parser/category-slug';
-import { readContentConfig } from '../vmd_parser/content-config';
-import { syncContentRepository } from '../vmd_parser/content-sync';
+import { hashCategory } from './category-slug';
+import { readContentConfig } from './content-config';
+import { syncContentRepository } from './content-sync';
 import { cleanGeneratedArtifacts, cleanGeneratedSection } from './clean-generated';
 import { generateSearchStrings } from './generate-search';
 import { stageVmdSite, writeVmdArchive, type VmdArchiveCategory } from './vmd-archive';
@@ -102,7 +102,7 @@ function buildCategory(category: string): NavItem[] {
 
   cleanGeneratedSection(projectRoot, 'CATEGORY');
   runNode(tsxCli, [
-    'vmd_parser/main.ts',
+    'gen_web_util/main.ts',
     path.join(projectRoot, 'dev'),
     categorySlug,
     category,

@@ -4,7 +4,6 @@ import { useState, useMemo } from "react";
 import { Header } from "@/components/header";
 import { FilterBar } from "@/components/filter-bar";
 import { ArticleList } from "@/components/article-list";
-import { Announcement } from "@/components/announcement";
 import { Footer } from "@/components/footer";
 import articlesData from "@/data/articles.json";
 import categoryNamesData from "@/data/category-names.json";
@@ -14,6 +13,8 @@ import {
   Stack,
 } from "@carbon/react";
 import type { Article } from "@/types";
+import { SITE_TITLE_BASE } from "../../../config/min-site.config";
+import { frontpageStrings, interpolateString } from "@/i18n";
 import styles from "./page.module.scss";
 
 export default function HomePage() {
@@ -80,23 +81,21 @@ export default function HomePage() {
           <Column sm={4} md={8} lg={16}>
             <Stack gap={6}>
               <h1 className="cds--type-productive-heading-05">
-                V0PLEX
+                {SITE_TITLE_BASE}
               </h1>
               <p className="cds--type-body-long-02">
-                A Markdown documentation generator for independent, offline-ready category sites.
+                {frontpageStrings.hero.tagline}
               </p>
               <p className="cds--type-body-short-01">
-                {`${allArticles.length} articles total, showing ${filteredArticles.length}`}
+                {interpolateString(frontpageStrings.hero.articleSummary, {
+                  total: String(allArticles.length),
+                  shown: String(filteredArticles.length),
+                })}
               </p>
             </Stack>
           </Column>
         </Grid>
 
-        <Grid>
-          <Column sm={4} md={8} lg={16}>
-            <Announcement />
-          </Column>
-        </Grid>
 
         <Grid>
           <Column sm={4} md={8} lg={16}>

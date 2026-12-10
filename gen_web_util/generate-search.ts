@@ -4,6 +4,7 @@ import path from 'node:path';
 import { extractSearchText } from '../vmd_parser/remark_document';
 import { parseVmd } from '../vmd_parser/remark_compiler';
 import { parseFrontmatterDocument } from '../vmd_parser/frontmatter';
+import { getStrings } from '../config/site.config';
 
 interface NavItem {
   title: string;
@@ -75,7 +76,7 @@ export function generateSearchStrings(projectRoot: string): void {
       // Match the rendered error page without preventing search or the frontpage build.
       const message = error instanceof Error ? error.message : String(error);
       console.warn(`[generate-search] Using compile error text for ${mdPath}: ${message}`);
-      normalized = `compile erro\n${message}`;
+      normalized = `${getStrings().code.compileError}\n${message}`;
     }
 
     fs.writeFileSync(path.join(stringsDir, `${hash}.txt`), normalized, 'utf-8');

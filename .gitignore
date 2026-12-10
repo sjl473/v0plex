@@ -52,8 +52,10 @@ __pycache__/
 .kilo/
 .playwright-mcp/
 
-# Tests are excluded from new Git additions except for the smoke test
+# Tests are excluded from new Git additions except for maintained smoke and regression tests
 /tests/*
 !/tests/vmd/
 /tests/vmd/*
 !/tests/vmd/smoke.test.ts
+!/tests/vmd/i18n.test.ts
+!/tests/vmd/structure.test.ts

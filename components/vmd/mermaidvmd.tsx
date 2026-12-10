@@ -4,6 +4,7 @@ import React, {useEffect, useId, useRef, useState} from 'react';
 import {Check, Copy, Download, Image as ImageIcon, ZoomIn} from 'lucide-react';
 import ImageLightbox from '@/components/common/image-lightbox';
 import {useTheme} from '@/components/common/theme-provider';
+import {useStrings} from '@/components/common/strings-provider';
 import styles from './mermaidvmd.module.scss';
 
 interface MermaidvmdProps {
@@ -20,7 +21,7 @@ interface MermaidThemeColors {
     tertiaryColor: string;
 }
 
-function getMermaidThemeColors(element: Element): MermaidThemeColors {
+function getMermaidThemeColors(element: Element, unavailableMessage: string): MermaidThemeColors {
     const computed = window.getComputedStyle(element);
     const read = (name: string) => computed.getPropertyValue(`--v0plex-mermaid-${name}`).trim();
     const colors = {
@@ -34,12 +35,12 @@ function getMermaidThemeColors(element: Element): MermaidThemeColors {
     };
 
     if (Object.values(colors).some(color => !color)) {
-        throw new Error('Mermaid theme colors are unavailable');
+        throw new Error(unavailableMessage);
     }
     return colors;
 }
 
-async function copyText(text: string): Promise<void> {
+async function copyText(text: string, unavailableMessage: string): Promise<void> {
     if (navigator.clipboard?.writeText) {
         try {
             await navigator.clipboard.writeText(text);
@@ -56,11 +57,12 @@ async function copyText(text: string): Promise<void> {
     textarea.select();
     const copied = document.execCommand('copy');
     textarea.remove();
-    if (!copied) throw new Error('Clipboard is unavailable');
+    if (!copied) throw new Error(unavailableMessage);
 }
 
 export function Mermaidvmd({code}: MermaidvmdProps) {
     const {theme} = useTheme();
+    const {strings} = useStrings();
     const dark = theme === 'g100';
     const [svg, setSvg] = useState('');
     const [loading, setLoading] = useState(true);
@@ -87,7 +89,7 @@ export function Mermaidvmd({code}: MermaidvmdProps) {
                     htmlLabels: false,
                     theme: dark ? 'dark' : 'default',
                     themeVariables: {
-                        ...getMermaidThemeColors(containerRef.current ?? document.documentElement),
+                        ...getMermaidThemeColors(containerRef.current ?? document.documentElement, strings.mermaid.themeColorsUnavailable),
                         fontFamily: '"IBM Plex Sans", sans-serif',
                     },
                 });
@@ -102,7 +104,7 @@ export function Mermaidvmd({code}: MermaidvmdProps) {
         };
         void render();
         return () => { cancelled = true; };
-    }, [code, dark, diagramId]);
+    }, [code, dark, diagramId, strings.mermaid.themeColorsUnavailable]);
 
     useEffect(() => {
         if (!copied) return;
@@ -113,7 +115,7 @@ export function Mermaidvmd({code}: MermaidvmdProps) {
     const copyDiagram = async () => {
         setExportError('');
         try {
-            await copyText(code);
+            await copyText(code, strings.mermaid.clipboardUnavailable);
             setCopied(true);
         } catch (cause) {
             setExportError(cause instanceof Error ? cause.message : String(cause));
@@ -142,7 +144,7 @@ export function Mermaidvmd({code}: MermaidvmdProps) {
         let svgUrl = '';
         try {
             const source = diagramRef.current?.querySelector('svg');
-            if (!source) throw new Error('The diagram is not ready yet');
+            if (!source) throw new Error(strings.mermaid.diagramNotReady);
             const viewBox = source.viewBox.baseVal;
             const bounds = source.getBoundingClientRect();
             const width = viewBox.width || bounds.width || 1200;
@@ -158,7 +160,7 @@ export function Mermaidvmd({code}: MermaidvmdProps) {
             const image = new Image();
             await new Promise<void>((resolve, reject) => {
                 image.onload = () => resolve();
-                image.onerror = () => reject(new Error('Failed to rasterize the diagram'));
+                image.onerror = () => reject(new Error(strings.mermaid.rasterizeFailed));
                 image.src = svgUrl;
             });
 
@@ -167,13 +169,13 @@ export function Mermaidvmd({code}: MermaidvmdProps) {
             canvas.width = Math.max(1, Math.round(width * scale));
             canvas.height = Math.max(1, Math.round(height * scale));
             const context = canvas.getContext('2d');
-            if (!context) throw new Error('Canvas is unavailable');
-            context.fillStyle = getMermaidThemeColors(containerRef.current ?? document.documentElement).background;
+            if (!context) throw new Error(strings.mermaid.canvasUnavailable);
+            context.fillStyle = getMermaidThemeColors(containerRef.current ?? document.documentElement, strings.mermaid.themeColorsUnavailable).background;
             context.fillRect(0, 0, canvas.width, canvas.height);
             context.drawImage(image, 0, 0, canvas.width, canvas.height);
 
             const png = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/png'));
-            if (!png) throw new Error('Failed to create the PNG');
+            if (!png) throw new Error(strings.mermaid.pngFailed);
             const downloadUrl = URL.createObjectURL(png);
             const link = document.createElement('a');
             link.href = downloadUrl;
@@ -193,30 +195,30 @@ export function Mermaidvmd({code}: MermaidvmdProps) {
         <figure ref={containerRef} className={styles.container} data-theme={dark ? 'dark' : 'light'}>
             <div className={styles.toolbar}>
                 <div className={styles.actions}>
-                    <button type="button" className={styles.actionButton} aria-label="Zoom diagram" title="Zoom diagram" onClick={() => setIsZoomOpen(true)} disabled={!svg}>
+                    <button type="button" className={styles.actionButton} aria-label={strings.mermaid.zoom} title={strings.mermaid.zoom} onClick={() => setIsZoomOpen(true)} disabled={!svg}>
                         <ZoomIn size={16}/>
                     </button>
                     <button
                         type="button"
                         className={styles.actionButton}
-                        aria-label={copied ? 'Mermaid code copied' : 'Copy Mermaid code'}
-                        title={copied ? 'Mermaid code copied' : 'Copy Mermaid code'}
+                        aria-label={copied ? strings.mermaid.copied : strings.mermaid.copy}
+                        title={copied ? strings.mermaid.copied : strings.mermaid.copy}
                         onClick={copyDiagram}
                         disabled={!svg}
                     >
                         {copied ? <Check size={16}/> : <Copy size={16}/>}
                     </button>
-                    <button type="button" className={styles.actionButton} aria-label="Download SVG" title="Download SVG" onClick={downloadSvg} disabled={!svg}>
+                    <button type="button" className={styles.actionButton} aria-label={strings.mermaid.downloadSvg} title={strings.mermaid.downloadSvg} onClick={downloadSvg} disabled={!svg}>
                         <Download size={16}/>
                     </button>
-                    <button type="button" className={styles.actionButton} aria-label="Download PNG" title="Download PNG" onClick={downloadPng} disabled={!svg}>
+                    <button type="button" className={styles.actionButton} aria-label={strings.mermaid.downloadPng} title={strings.mermaid.downloadPng} onClick={downloadPng} disabled={!svg}>
                         <ImageIcon size={16}/>
                     </button>
                 </div>
             </div>
 
-            {loading && <div className={styles.message}>Loading Mermaid diagram...</div>}
-            {error && <div className={styles.error} role="alert">Failed to render Mermaid diagram: {error}</div>}
+            {loading && <div className={styles.message}>{strings.mermaid.loading}</div>}
+            {error && <div className={styles.error} role="alert">{strings.mermaid.renderFailed}: {error}</div>}
             {exportError && <div className={styles.error} role="alert">{exportError}</div>}
             {svg && (
                 <div
@@ -224,7 +226,7 @@ export function Mermaidvmd({code}: MermaidvmdProps) {
                     className={styles.diagram}
                     role="button"
                     tabIndex={0}
-                    aria-label="Zoom Mermaid diagram"
+                    aria-label={strings.mermaid.zoom}
                     onClick={() => setIsZoomOpen(true)}
                     onKeyDown={event => {
                         if (event.key === 'Enter' || event.key === ' ') {
@@ -238,8 +240,8 @@ export function Mermaidvmd({code}: MermaidvmdProps) {
             {svg && (
                 <ImageLightbox
                     src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`}
-                    alt="Mermaid diagram"
-                    caption={`Mermaid diagram · ${dark ? 'Dark' : 'Light'} theme`}
+                    alt={strings.mermaid.alt}
+                    caption={dark ? strings.mermaid.captionDark : strings.mermaid.captionLight}
                     isOpen={isZoomOpen}
                     onClose={() => setIsZoomOpen(false)}
                 />

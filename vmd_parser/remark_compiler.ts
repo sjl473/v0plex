@@ -28,11 +28,11 @@ import type {
   Text
 } from 'mdast';
 import type { Node, Parent, Point } from 'unist';
-import { BUILD_CONFIG } from '../config/site.config';
 import type {
   FrontMatterAttributes,
   ImageReference as UsedImage,
-  ProcessedMarkdown
+  ProcessedMarkdown,
+  VmdCompilerHost
 } from './types';
 import {
   normalizeVmdAst,
@@ -48,9 +48,8 @@ import {
   createVmdError,
   VmdError,
   VmdErrorCode,
-  type ErrorLocation,
-  type VmdUtil
-} from './vmd_util';
+  type ErrorLocation
+} from './errors';
 
 const processor = unified()
   .use(remarkParse)
@@ -68,7 +67,7 @@ export function parseVmd(markdown: string, options: VmdNormalizeOptions = {}): R
 }
 
 interface CompilerOptions {
-  util: VmdUtil;
+  util: VmdCompilerHost;
   currentFile?: string;
   frontmatterLineOffset?: number;
 }
@@ -345,7 +344,7 @@ class RemarkRenderer {
     if (hash) {
       const ext = path.extname(node.url).toLowerCase();
       const hashName = `${hash}${ext}`;
-      src = `${BUILD_CONFIG.IMAGE_WEB_PREFIX}${hashName}`;
+      src = this.options.util.getImageWebPath(hashName);
       this.usedImages.push({ originalName: path.basename(node.url), hashName });
     }
     return {
@@ -464,10 +463,10 @@ export function compileWithRemark(
   }
 }
 
-/** Backward-compatible facade for VmdUtil's existing compiler call site. */
+/** Compiler facade backed by host services supplied by the web generator. */
 export class MarkdownCompiler {
   constructor(
-    private readonly util: VmdUtil,
+    private readonly util: VmdCompilerHost,
     _projectRoot: string
   ) {}
 

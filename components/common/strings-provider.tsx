@@ -2,7 +2,8 @@
 
 import type React from "react"
 import {createContext, useContext} from "react"
-import {getStrings, type SiteStrings} from "@/config/site.config"
+import {getStrings} from "@/config/site.config"
+import type {SiteStrings} from "@/config/translations"
 
 interface StringsContextType {
     strings: SiteStrings

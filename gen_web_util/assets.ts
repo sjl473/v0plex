@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { BUILD_CONFIG } from '../config/site.config';
+import { BUILD_CONFIG } from './build-config';
 
 /** Image and code-file side effects shared by the compiler and site data. */
 export class AssetManager {

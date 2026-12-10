@@ -3,17 +3,18 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { AssetManager } from './assets';
 import { getCategorySlug } from './category-slug';
-import { CONTENT_CONFIG_FILENAME, readContentConfig, type ContentConfig } from './content-config';
+import { readContentConfig, type ContentConfig } from './content-config';
 import { syncContentRepository } from './content-sync';
-import { createVmdError, VmdError, VmdErrorCode, type ErrorLocation } from './errors';
-import { parseFrontmatterDocument } from './frontmatter';
+import { createVmdError, VmdError, VmdErrorCode, type ErrorLocation } from '../vmd_parser/errors';
+import { parseFrontmatterDocument } from '../vmd_parser/frontmatter';
 import { resolveAuthors, resolveDate, validateFrontmatter } from './metadata';
 import { generatePage } from './page_generator';
 import { writeSiteData } from './site-data';
-import { SITE_TITLE_BASE, BUILD_CONFIG } from '../config/site.config';
-import type { AuthorInfo, ImageReference, NavigationNode } from './types';
+import { SITE_TITLE_BASE } from '../config/min-site.config';
+import { BUILD_CONFIG } from './build-config';
+import type { AuthorInfo, ImageReference, NavigationNode } from '../vmd_parser/types';
 
-export { createVmdError, isVmdError, VmdError, VmdErrorCode, wrapError, type ErrorLocation } from './errors';
+export { createVmdError, isVmdError, VmdError, VmdErrorCode, wrapError, type ErrorLocation } from '../vmd_parser/errors';
 export type {
   AuthorInfo,
   CategoriesData,
@@ -22,7 +23,7 @@ export type {
   ParseResult,
   SiteData,
   TaggedTitles
-} from './types';
+} from '../vmd_parser/types';
 
 /** Thin build orchestrator. Article selection and order come only from YAML. */
 export class VmdUtil extends AssetManager {
@@ -105,6 +106,10 @@ export class VmdUtil extends AssetManager {
     }
   }
 
+  public getImageWebPath(hashName: string): string {
+    return `${BUILD_CONFIG.IMAGE_WEB_PREFIX}${hashName}`;
+  }
+
   private prepareOutput(config: ContentConfig, contentRoot: string): void {
     this.navigation = [];
     this.errors = [];
@@ -153,7 +158,7 @@ export class VmdUtil extends AssetManager {
       if (!body.trim().startsWith('# ')) throw new Error(`${relativePath}: article must start with H1`);
 
       title = attributes.title || title;
-      const { MarkdownCompiler } = require('./remark_compiler');
+      const { MarkdownCompiler } = require('../vmd_parser/remark_compiler');
       const compiler = new MarkdownCompiler(this, this.projectRoot);
       const result = compiler.compile(body, attributes, relativePath, frontmatterLineCount);
       content = result.html;
@@ -260,7 +265,7 @@ export class VmdUtil extends AssetManager {
       }
     };
     visit(this.navigation);
-    const { MarkdownCompiler } = require('./remark_compiler');
+    const { MarkdownCompiler } = require('../vmd_parser/remark_compiler');
     const compiler = new MarkdownCompiler(this, this.projectRoot);
     const result = compiler.compile(lines.join('\n'), {}, 'index.md', 0);
     fs.writeFileSync(

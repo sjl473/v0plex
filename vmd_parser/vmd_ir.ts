@@ -9,7 +9,7 @@ import {
   createVmdError,
   VmdErrorCode,
   type ErrorLocation
-} from './vmd_util';
+} from './errors';
 
 export interface VmdAttribute {
   name: string;

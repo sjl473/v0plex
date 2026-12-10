@@ -14,6 +14,7 @@ import {
   Pagination,
 } from "@carbon/react";
 import type { Article } from "@/types";
+import { frontpageStrings, interpolateString } from "@/i18n";
 import styles from "./article-list.module.scss";
 
 interface ArticleListProps {
@@ -43,11 +44,11 @@ export function ArticleList({
   }, [articles, safePage, pageSize]);
 
   const headers = [
-    { key: "title", header: "Title" },
-    { key: "category", header: "Category" },
-    { key: "tags", header: "Tags" },
-    { key: "createdAt", header: "Created" },
-    { key: "lastUpdatedAt", header: "Last updated" },
+    { key: "title", header: frontpageStrings.articles.title },
+    { key: "category", header: frontpageStrings.articles.category },
+    { key: "tags", header: frontpageStrings.articles.tags },
+    { key: "createdAt", header: frontpageStrings.articles.created },
+    { key: "lastUpdatedAt", header: frontpageStrings.articles.lastUpdated },
   ];
 
   const rows = useMemo(
@@ -88,8 +89,10 @@ export function ArticleList({
         }: any) => (
           <TableContainer
             {...getTableContainerProps()}
-            title="Articles"
-            description={`${articles.length} articles`}
+            title={frontpageStrings.articles.tableTitle}
+            description={interpolateString(frontpageStrings.articles.tableDescription, {
+              count: String(articles.length),
+            })}
           >
             <Table {...getTableProps()}>
               <TableHead>
@@ -104,7 +107,21 @@ export function ArticleList({
                       (props as any).isSortable = false;
                     }
                     return (
-                      <TableHeader key={headerKey ?? header.key} {...props}>
+                      <TableHeader
+                        key={headerKey ?? header.key}
+                        {...props}
+                        translateWithId={(_id, args) => {
+                          const template =
+                            args?.sortDirection === "ASC"
+                              ? frontpageStrings.articles.sortDescending
+                              : args?.sortDirection === "DESC"
+                                ? frontpageStrings.articles.unsort
+                                : frontpageStrings.articles.sortAscending;
+                          return interpolateString(template, {
+                            header: String(args?.header ?? ""),
+                          });
+                        }}
+                      >
                         {header.header}
                       </TableHeader>
                     );
@@ -134,6 +151,22 @@ export function ArticleList({
           pageSize={pageSize}
           pageSizes={[16, 32, 64, 128]}
           page={safePage}
+          itemsPerPageText={frontpageStrings.articles.itemsPerPage}
+          itemRangeText={(start, end, total) =>
+            interpolateString(frontpageStrings.articles.itemRange, {
+              start: String(start),
+              end: String(end),
+              total: String(total),
+            })
+          }
+          pageRangeText={(current, total) =>
+            interpolateString(frontpageStrings.articles.pageRange, {
+              current: String(current),
+              total: String(total),
+            })
+          }
+          backwardText={frontpageStrings.articles.previousPage}
+          forwardText={frontpageStrings.articles.nextPage}
           onChange={({ page, pageSize: newSize }: { page?: number; pageSize?: number }) => {
             if (newSize && newSize !== pageSize) {
               setPageSize(newSize);

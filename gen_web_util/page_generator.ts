@@ -1,8 +1,9 @@
 import { parse } from '@babel/parser';
 import generate from '@babel/generator';
 import * as t from '@babel/types';
-import { SITE_TITLE_BASE } from '../config/site.config';
-import type { AuthorInfo } from './types';
+import { SITE_TITLE_BASE } from '../config/min-site.config';
+import { getStrings } from '../config/site.config';
+import type { AuthorInfo } from '../vmd_parser/types';
 
 const VMD_COMPONENTS = [
   'H1vmd', 'H2vmd', 'H3vmd', 'H4vmd', 'H5vmd', 'H6vmd',
@@ -133,7 +134,7 @@ function importDefault(module: string, name: string): t.ImportDeclaration {
 export function generatePage(input: PageGeneratorInput): string {
   const source = input.compileError === undefined
     ? input.content
-    : `<H1vmd>compile erro</H1vmd><pre>{${JSON.stringify(input.compileError)}}</pre>`;
+    : `<H1vmd>${getStrings().code.compileError}</H1vmd><pre>{${JSON.stringify(input.compileError)}}</pre>`;
   const content = parseContent(source);
   const used = usedComponents(content);
 

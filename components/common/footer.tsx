@@ -8,7 +8,7 @@ import styles from "./footer.module.scss"
 
 export default function Footer() {
     const {strings} = useStrings()
-    const [buildTime, setBuildTime] = useState('Loading...')
+    const [buildTime, setBuildTime] = useState(strings.footer.loading)
 
     useEffect(() => {
         setBuildTime(`${new Date(SITE_CONFIG.BUILD_DATE).toISOString().slice(0, 16).replace('T', ' ')} UTC`)
@@ -30,7 +30,7 @@ export default function Footer() {
                             </a>
                         </div>
                         <div className={styles.metaRow}>
-                            <span className={styles.metaItem}>Last built: {buildTime}</span>
+                            <span className={styles.metaItem}>{strings.footer.lastBuilt}{buildTime}</span>
                         </div>
                     </div>
                 </div>

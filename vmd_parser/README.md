@@ -160,16 +160,24 @@ end of a line). There is no separate HTML break syntax.
 
 ## Implementation modules
 
-- `content-config.ts`: YAML schema for ordered categories, articles, and tags.
-- `content-sync.ts`: remote clone or local-path synchronization only.
-- `assets.ts`: image hashing/copying and generated code files.
-- `metadata.ts`: frontmatter, dates, and authors.
-- `site-data.ts`: navigation JSON and category/article/tag data.
-- `page_generator.ts`: Babel AST → Next.js Server Component + metadata.
-- `remark_compiler.ts`: single directive parser and React backend.
+Parser-only modules:
+
+- `remark_compiler.ts`: single directive parser and React markup backend.
 - `vmd_ir.ts`: canonical IR, normalization, and semantic validation.
 - `remark_document.ts`: shared IR visitor for search text extraction.
 - `frontmatter.ts`: shared `gray-matter` frontmatter parsing.
+- `errors.ts`: parser diagnostics and error codes.
+- `types.ts`: shared parser data types and the web-host service interface.
+
+Web generation lives separately in `../gen_web_util/` and depends on the parser, never the reverse:
+
+- `main.ts` and `vmd_util.ts`: generation CLI and build orchestration.
+- `content-config.ts`: YAML schema for ordered categories, articles, and tags.
+- `content-sync.ts`: remote clone or local-path synchronization only.
+- `assets.ts`: image hashing/copying and generated code files.
+- `metadata.ts`: dates and authors.
+- `site-data.ts`: navigation JSON and category/article/tag data.
+- `page_generator.ts`: Babel AST → Next.js Server Component + metadata.
 - `../tests/vmd/fixtures/all-syntax.md`: executable reference for every supported feature.
 
 Code and inline-code nodes are opaque. Tag-like, directive-like, or image-like

@@ -112,14 +112,14 @@ export default function CodeBlock({
     if (isLoading) {
         return (<div className={`${styles.codeBlockContainer} ${themeClass}`}>
             <div className={styles.loadingContainer}>
-                Loading code...
+                {strings.code.loading}
             </div>
         </div>)
     }
 
     if (error) {
         return (<div className={`${styles.codeBlockContainer} ${themeClass} ${styles.errorContainer}`}>
-            Error loading code: {error}
+            {strings.code.error}: {error}
         </div>)
     }
 

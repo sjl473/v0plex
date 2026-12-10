@@ -1,6 +1,7 @@
 import React, {useCallback, useState} from 'react'
 import Image from 'next/image'
 import {useTheme} from '@/components/common/theme-provider'
+import {useStrings} from '@/components/common/strings-provider'
 import ImageLightbox from '@/components/common/image-lightbox'
 import styles from './responsive-img.module.scss'
 
@@ -24,6 +25,7 @@ export default function ResponsiveImage({
                                             priority = false
                                         }: ResponsiveImageProps) {
     const {theme} = useTheme()
+    const {strings} = useStrings()
     const [isLoaded, setIsLoaded] = useState(false)
     const [hasError, setHasError] = useState(false)
     const [isHovering, setIsHovering] = useState(false)
@@ -62,10 +64,10 @@ export default function ResponsiveImage({
         <div className={imageContainerClasses}>
             <div className={styles.imageContainerContent}>
                 {hasError ? (<div className={`${styles.placeholder} ${styles[`theme-${theme}`]}`}>
-                    <span>img load failed</span>
+                    <span>{strings.image.loadFailed}</span>
                 </div>) : (<>
                     {!isLoaded && (<div className={`${styles.placeholder} ${styles[`theme-${theme}`]}`}>
-                        <span>on loading...</span>
+                        <span>{strings.image.loading}</span>
                     </div>)}
                     <Image
                         src={src}

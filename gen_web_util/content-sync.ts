@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { CONTENT_SOURCE_CONFIG } from '../config/content-source.server';
+import { CONTENT_SOURCE_CONFIG } from './content-source.server';
 
 /** Synchronize the configured content source. YAML selects all articles. */
 export function syncContentRepository(projectRoot: string): void {

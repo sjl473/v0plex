@@ -134,3 +134,12 @@ export interface ProcessedMarkdown {
   generatedFiles: string[];
   usedImages: ImageReference[];
 }
+
+/** Host services supplied by the web generator without making the parser depend on it. */
+export interface VmdCompilerHost {
+  writeCodeFile(content: string, hash: string): void;
+  resolveArticleLink(href: string, currentFile?: string): string | null;
+  validateImageExists(imagePath: string, location?: { file?: string }): void;
+  processImageAndGetHash(originalPath: string, currentFile?: string): string | null;
+  getImageWebPath(hashName: string): string;
+}

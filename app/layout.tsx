@@ -3,7 +3,8 @@ import '@ibm/plex/css/ibm-plex.css'
 import './carbon.scss'
 import './globals.scss'
 import ClientLayout from './client-layout'
-import { SITE_METADATA } from '@/config/site.config'
+import { getTranslationCatalog } from '@/config/site.config'
+import { SITE_METADATA } from '@/config/min-site.config'
 
 export const viewport: Viewport = {
     width: 'device-width',
@@ -20,7 +21,7 @@ export default function RootLayout({
                                    }: {
     children: React.ReactNode
 }) {
-    return (<html lang="en" v0plex-theme="g100" suppressHydrationWarning>
+    return (<html lang={getTranslationCatalog().htmlLang} v0plex-theme="g100" suppressHydrationWarning>
     <body v0plex-theme="g100">
     <ClientLayout>{children}</ClientLayout>
     </body>

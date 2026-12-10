@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom';
 import { ZoomIn, ZoomOut, Reset, Close, CaretLeft, CaretRight } from '@carbon/icons-react';
 import { Button } from '@carbon/react';
 import { useTheme } from './theme-provider';
+import { useStrings } from './strings-provider';
 import styles from './image-lightbox.module.scss';
 
 interface LightboxImage {
@@ -82,6 +83,7 @@ export default function ImageLightbox({
     onNavigate
 }: ImageLightboxProps) {
     const { theme } = useTheme();
+    const { strings } = useStrings();
     const [mounted, setMounted] = useState(false);
     const [zoom, setZoom] = useState(MIN_ZOOM);
     const [offset, setOffset] = useState<Point>({ x: 0, y: 0 });
@@ -267,16 +269,16 @@ export default function ImageLightbox({
             onWheel={handleWheel}
         >
             <div className={styles.modalToolbar}>
-                <Button className={styles.modalToolbarBtn} onClick={handleZoomIn} kind="ghost" size="lg" title="Zoom In">
+                <Button className={styles.modalToolbarBtn} onClick={handleZoomIn} kind="ghost" size="lg" title={strings.postModal.zoomIn}>
                     <ZoomIn size={24} />
                 </Button>
-                <Button className={styles.modalToolbarBtn} onClick={handleZoomOut} kind="ghost" size="lg" title="Zoom Out">
+                <Button className={styles.modalToolbarBtn} onClick={handleZoomOut} kind="ghost" size="lg" title={strings.postModal.zoomOut}>
                     <ZoomOut size={24} />
                 </Button>
-                <Button className={styles.modalToolbarBtn} onClick={handleResetZoom} kind="ghost" size="lg" title="Reset Zoom">
+                <Button className={styles.modalToolbarBtn} onClick={handleResetZoom} kind="ghost" size="lg" title={strings.postModal.resetZoom}>
                     <Reset size={24} />
                 </Button>
-                <Button className={`${styles.modalToolbarBtn} ${styles.modalCloseBtn}`} onClick={onClose} kind="ghost" size="lg" title="Close">
+                <Button className={`${styles.modalToolbarBtn} ${styles.modalCloseBtn}`} onClick={onClose} kind="ghost" size="lg" title={strings.postModal.close}>
                     <Close size={24} />
                 </Button>
             </div>
@@ -285,8 +287,8 @@ export default function ImageLightbox({
                 <button
                     className={`${styles.navArrow} ${styles.navArrowLeft}`}
                     onClick={handlePrev}
-                    title="Previous image"
-                    aria-label="Previous image"
+                    title={strings.postModal.previousImage}
+                    aria-label={strings.postModal.previousImage}
                 >
                     <CaretLeft size={32} />
                 </button>
@@ -296,8 +298,8 @@ export default function ImageLightbox({
                 <button
                     className={`${styles.navArrow} ${styles.navArrowRight}`}
                     onClick={handleNext}
-                    title="Next image"
-                    aria-label="Next image"
+                    title={strings.postModal.nextImage}
+                    aria-label={strings.postModal.nextImage}
                 >
                     <CaretRight size={32} />
                 </button>

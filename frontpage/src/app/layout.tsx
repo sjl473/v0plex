@@ -3,6 +3,8 @@ import "@ibm/plex/css/ibm-plex.css";
 import "./carbon.scss";
 import "./globals.scss";
 import { CarbonThemeProvider } from "@/components/theme-provider";
+import { SITE_TITLE_BASE } from "../../../config/min-site.config";
+import { frontpageStrings, htmlLang } from "@/i18n";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -11,8 +13,8 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "V0PLEX",
-  description: "A Markdown documentation site generator with independent category sites.",
+  title: SITE_TITLE_BASE,
+  description: frontpageStrings.metadata.description,
 };
 
 export default function RootLayout({
@@ -21,7 +23,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-theme="g100" suppressHydrationWarning>
+    <html lang={htmlLang} data-theme="g100" suppressHydrationWarning>
       <body data-theme="g100">
         <CarbonThemeProvider>
           {children}
