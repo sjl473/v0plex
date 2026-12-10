@@ -133,6 +133,7 @@ function buildFrontpage(): void {
   }
   fs.mkdirSync(outputDir, { recursive: true });
   fs.cpSync(frontpageDist, outputDir, { recursive: true });
+  fs.copyFileSync(path.join(projectRoot, 'public', 'favicon.svg'), path.join(outputDir, 'favicon.svg'));
 }
 
 function main(): void {

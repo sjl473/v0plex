@@ -15,6 +15,9 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: SITE_TITLE_BASE,
   description: frontpageStrings.metadata.description,
+  icons: {
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+  },
 };
 
 export default function RootLayout({

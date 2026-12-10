@@ -191,12 +191,13 @@ export function generatePage(input: PageGeneratorInput): string {
   statements.push(importDefault('@/components/common/last-updated-at', 'PageDates'));
   statements.push(importDefault('@/components/common/edit-this-page', 'EditThisPage'));
 
+  const pageTitle = input.title && input.title !== SITE_TITLE_BASE
+    ? `${SITE_TITLE_BASE} | ${input.title}`
+    : SITE_TITLE_BASE;
   const metadataExport = t.exportNamedDeclaration(t.variableDeclaration('const', [
     t.variableDeclarator(t.identifier('metadata'),
       t.objectExpression([
-        t.objectProperty(t.identifier('title'),
-          t.stringLiteral(input.title ? `${input.title} | ${SITE_TITLE_BASE}` : SITE_TITLE_BASE)
-        )
+        t.objectProperty(t.identifier('title'), t.stringLiteral(pageTitle))
       ])
     )
   ]));

@@ -66,7 +66,20 @@ test('generated compilation error pages use the configured language', () => {
     compileError: 'details',
   });
   assert.ok(output.includes(getStrings().code.compileError));
+  assert.ok(output.includes('v0plex | Example'));
+  assert.ok(!output.includes('Example | v0plex'));
   assert.ok(!output.includes('compile erro'));
+});
+
+test('site index title is not duplicated', () => {
+  const output = generatePage({
+    content: '',
+    title: 'v0plex',
+    createdAt: '',
+    lastUpdatedAt: '',
+    authors: [],
+  });
+  assert.ok(!output.includes('v0plex | v0plex'));
 });
 
 test('every translation has the same complete, non-empty shape as English', () => {
