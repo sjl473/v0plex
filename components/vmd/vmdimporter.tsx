@@ -11,6 +11,7 @@ import {Olvmd} from './ollivmd';
 
 // 3. Links & Images
 import {Avmd} from './avmd';
+import {FootnoteBacklinkvmd, FootnoteRefvmd, Footnotesvmd, Footnotevmd} from './footnotevmd';
 import {Imgvmd} from './imgvmd';
 import {Smallimgvmd} from './smallimgvmd';
 
@@ -59,6 +60,10 @@ export {
     Livmd,
     Olvmd,
     Avmd,
+    FootnoteRefvmd,
+    Footnotesvmd,
+    Footnotevmd,
+    FootnoteBacklinkvmd,
     Imgvmd,
     Smallimgvmd,
     Inlinecodevmd,
@@ -104,6 +109,10 @@ const VmdComponents = {
     Livmd,
     Olvmd,
     Avmd,
+    FootnoteRefvmd,
+    Footnotesvmd,
+    Footnotevmd,
+    FootnoteBacklinkvmd,
     Imgvmd,
     Smallimgvmd,
     Inlinecodevmd,

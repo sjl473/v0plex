@@ -59,3 +59,4 @@ __pycache__/
 !/tests/vmd/smoke.test.ts
 !/tests/vmd/i18n.test.ts
 !/tests/vmd/structure.test.ts
+!/tests/vmd/references.test.ts

@@ -11,6 +11,8 @@ import type {
   Definition,
   Delete,
   Emphasis,
+  FootnoteDefinition,
+  FootnoteReference,
   Heading,
   Html,
   Image,
@@ -92,6 +94,12 @@ function escapeJsxText(text: string): string {
 
 class RemarkRenderer {
   private readonly definitions = new Map<string, Definition>();
+  private readonly footnoteDefinitions = new Map<string, FootnoteDefinition>();
+  private readonly footnoteNumbers = new Map<string, number>();
+  private readonly footnoteOrder: string[] = [];
+  private readonly footnoteReferenceCounts = new Map<string, number>();
+  private readonly footnoteReferenceIds = new Map<string, string[]>();
+  private readonly footnoteReferenceElements = new WeakMap<FootnoteReference, string>();
   private readonly generatedFiles: string[] = [];
   private readonly usedImages: UsedImage[] = [];
 
@@ -105,12 +113,24 @@ class RemarkRenderer {
         // CommonMark: the first definition wins, regardless of definition order.
         if (!this.definitions.has(key)) this.definitions.set(key, definition);
       }
+      if (node.type === 'footnoteDefinition') {
+        const definition = node as FootnoteDefinition;
+        const key = definition.identifier.toLowerCase();
+        if (!this.footnoteDefinitions.has(key)) this.footnoteDefinitions.set(key, definition);
+      }
       for (const child of vmdChildren(node)) collectDefinitions(child);
     };
     collectDefinitions(root);
+    this.registerFootnoteReferences(root);
+    // Discover references in reachable notes after all body references, so the
+    // visible numbering stays stable even for nested or circular footnotes.
+    for (let index = 0; index < this.footnoteOrder.length; index++) {
+      const definition = this.footnoteDefinitions.get(this.footnoteOrder[index])!;
+      for (const child of definition.children) this.registerFootnoteReferences(child);
+    }
 
     return {
-      html: this.renderChildren(root),
+      html: this.renderChildren(root) + this.renderFootnotes(),
       title: this.documentTitle(root),
       generatedFiles: [...this.generatedFiles],
       usedImages: [...this.usedImages]
@@ -191,6 +211,11 @@ class RemarkRenderer {
         return this.renderLink(node as Link);
       case 'linkReference':
         return this.renderLinkReference(node as LinkReference);
+      case 'footnoteReference':
+        return this.renderFootnoteReference(node as FootnoteReference);
+      case 'footnoteDefinition':
+        // Referenced footnotes are collected and rendered together at the end.
+        return '';
       case 'image':
         return this.renderImage(node as Image, 'Imgvmd');
       case 'imageReference':
@@ -317,6 +342,73 @@ class RemarkRenderer {
     const title = definition.title ? ` title="${escapeHtml(definition.title)}"` : '';
     const href = this.resolveLink(definition.url, node);
     return `<Avmd href="${escapeHtml(href)}"${title}>${this.renderChildren(node)}</Avmd>`;
+  }
+
+  private registerFootnoteReferences(node: Node): void {
+    // Unreferenced definitions must not affect numbering or create endnotes.
+    if (node.type === 'footnoteDefinition') return;
+    if (node.type === 'footnoteReference') {
+      const reference = node as FootnoteReference;
+      const key = reference.identifier.toLowerCase();
+      if (!this.footnoteDefinitions.has(key)) {
+        this.fail(
+          VmdErrorCode.MARKDOWN_SYNTAX_ERROR,
+          { details: `Unknown footnote definition: ${reference.identifier}` },
+          reference
+        );
+      }
+
+      let number = this.footnoteNumbers.get(key);
+      if (!number) {
+        number = this.footnoteNumbers.size + 1;
+        this.footnoteNumbers.set(key, number);
+        this.footnoteOrder.push(key);
+      }
+
+      const count = (this.footnoteReferenceCounts.get(key) || 0) + 1;
+      this.footnoteReferenceCounts.set(key, count);
+      const referenceId = `user-content-fnref-${number}${count > 1 ? `-${count}` : ''}`;
+      const referenceIds = this.footnoteReferenceIds.get(key) || [];
+      referenceIds.push(referenceId);
+      this.footnoteReferenceIds.set(key, referenceIds);
+      this.footnoteReferenceElements.set(reference, referenceId);
+    }
+    for (const child of vmdChildren(node)) this.registerFootnoteReferences(child);
+  }
+
+  private renderFootnoteReference(node: FootnoteReference): string {
+    const number = this.footnoteNumbers.get(node.identifier.toLowerCase())!;
+    const referenceId = this.footnoteReferenceElements.get(node)!;
+    return `<FootnoteRefvmd id="${referenceId}" href="#user-content-fn-${number}">${number}</FootnoteRefvmd>`;
+  }
+
+  private renderFootnotes(): string {
+    if (this.footnoteOrder.length === 0) return '';
+
+    const items: string[] = [];
+    for (let index = 0; index < this.footnoteOrder.length; index++) {
+      const key = this.footnoteOrder[index];
+      const number = this.footnoteNumbers.get(key)!;
+      const definition = this.footnoteDefinitions.get(key)!;
+      const referenceIds = this.footnoteReferenceIds.get(key) || [];
+      const backlinks = referenceIds.map((referenceId, referenceIndex) => {
+        const suffix = referenceIds.length > 1 ? `-${referenceIndex + 1}` : '';
+        const label = `Back to reference ${number}${suffix}`;
+        return `<FootnoteBacklinkvmd href="#${referenceId}" label="${label}"></FootnoteBacklinkvmd>`;
+      }).join('');
+
+      const lastIndex = definition.children.length - 1;
+      const content = definition.children.map((child, childIndex) => {
+        if (childIndex === lastIndex && child.type === 'paragraph') {
+          return `<Pvmd>${this.renderChildren(child as Paragraph)}${backlinks}</Pvmd>\n`;
+        }
+        return this.renderNode(child);
+      }).join('') || backlinks;
+
+      items.push(`<Footnotevmd id="user-content-fn-${number}">${content}</Footnotevmd>\n`);
+    }
+
+    return `<Footnotesvmd>${items.join('')}</Footnotesvmd>\n`;
   }
 
   private renderImageReference(node: ImageReference): string {

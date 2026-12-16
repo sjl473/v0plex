@@ -5,15 +5,11 @@ import React, {ReactNode} from 'react';
 import {useTheme} from "@/components/common/theme-provider";
 import styles from "./link.module.scss";
 
-interface LinkProps {
+interface LinkProps extends Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> {
     href: string;
     children: ReactNode;
-    className?: string;
-    target?: string;
-    rel?: string;
     disabled?: boolean;
     isDark?: boolean;
-    style?: React.CSSProperties;
 }
 
 export default function Link({
@@ -31,6 +27,7 @@ export default function Link({
 
     const safeHref = href || '';
     const isExternal = safeHref.startsWith('http');
+    const isPageAnchor = safeHref.startsWith('#');
 
     if (disabled || !href) {
         return (<span
@@ -42,12 +39,12 @@ export default function Link({
       </span>);
     }
 
-    if (isExternal) {
+    if (isExternal || isPageAnchor) {
         return (<a href={safeHref}
                    className={linkClassName}
                    style={combinedStyle}
-                   target={target || '_blank'}
-                   rel={rel || 'noopener noreferrer'}
+                   target={isExternal ? target || '_blank' : target}
+                   rel={isExternal ? rel || 'noopener noreferrer' : rel}
                    {...props}
         >
             {children}

@@ -144,7 +144,7 @@ Inline backticks and fenced code delimiters must be closed. Unclosed inline
 code is E3007; an unclosed backtick or tilde fence is E3008. Escaped literal
 backticks remain valid, and Post must always contain both Left and Right.
 
-### Blockquotes and reference links
+### Blockquotes, footnotes, and reference links
 
 Standard Markdown blockquotes are supported, including `> fffff`, lazy
 continuation, nested quotes, lists, code, and math. Full `[text][id]`,
@@ -152,6 +152,12 @@ collapsed `[id][]`, shortcut `[id]`, and `![alt][image]` references are
 resolved across the whole document. Definitions may appear before or after use
 and inside containers; the first duplicate definition wins. Following
 CommonMark, text without a matching definition remains plain text.
+
+GitHub-style footnotes use `[^label]` references and `[^label]: Note text`
+definitions. References are numbered in reading order and jump to the footnote
+list at the end of the article. Every footnote has a backlink; repeated
+references receive separate backlinks. Named labels, multiline definitions,
+reference links inside notes, and duplicate labels are supported.
 
 ### Breaks
 
