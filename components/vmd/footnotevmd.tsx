@@ -12,11 +12,11 @@ interface FootnoteReferenceProps {
 
 export function FootnoteRefvmd({id, href, children}: FootnoteReferenceProps) {
     return (
-        <sup className={styles.reference}>
+        <span className={styles.reference}>
             <Link id={id} href={href} aria-describedby="footnote-label">
-                {children}
+                [{children}]
             </Link>
-        </sup>
+        </span>
     );
 }
 

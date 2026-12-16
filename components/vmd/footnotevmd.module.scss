@@ -1,8 +1,15 @@
+@use '../../styles/tokens' as t;
+
 .reference {
-    padding: 0 0.125rem;
-    line-height: 0;
+    font-family: t.$font-mono;
+    font-size: 0.75em;
+    line-height: inherit;
+    vertical-align: baseline;
+    white-space: nowrap;
 
     a {
+        font: inherit;
+        vertical-align: baseline;
         scroll-margin-top: calc(var(--layout-header-height) + 1rem);
     }
 }
@@ -11,14 +18,30 @@
     margin-top: 2rem;
     padding-top: 0.5rem;
     border-top: 1px solid var(--v0plex-border-subtle);
+    font-family: t.$font-mono;
+    font-size: 0.75rem;
+    text-align: left;
 }
 
 .list {
     margin-top: 0.5rem !important;
+    margin-left: 0 !important;
+    text-align: left;
 }
 
 .footnote {
+    font-family: t.$font-mono;
+    font-size: 0.75rem;
+    text-align: left;
     scroll-margin-top: calc(var(--layout-header-height) + 1rem);
+
+    p {
+        margin-left: 0 !important;
+        font-family: t.$font-mono !important;
+        font-size: 0.75rem !important;
+        line-height: 1.5;
+        text-align: left !important;
+    }
 }
 
 .backlink {
