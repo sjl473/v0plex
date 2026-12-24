@@ -10,6 +10,8 @@
 | CPU 架构 | **x86_64 / amd64** |
 | Docker | **18.09.0** |
 | Docker API | **1.39** |
+| 容器运行时 | **Debian 11（Bullseye）/ glibc 2.31** |
+| Node.js / pnpm | **26.15.1 / 10.34.9** |
 
 不适用于银河麒麟桌面版、其他 V10 SP 版本、ARM64/aarch64 机器，以及其他 Docker 版本。
 
@@ -33,13 +35,13 @@ v0plex-offline.tar.gz
 镜像名称：
 
 ```text
-v0plex-eximbank-offline:vm-docker-18.09
+v0plex-eximbank-offline:debian-docker-18.09
 ```
 
 SHA-256：
 
 ```text
-1cdbc3607808c7a113fd1ad0a5570cce6490f7b3ab1efd8ff1fe888f83691f3f
+72f15057d5aa98ce0146da2442421ff4b346ffc89f4417adfc935117ec33a771
 ```
 
 传输到银河麒麟服务器后，先校验文件：
@@ -54,7 +56,7 @@ sha256sum v0plex-offline.tar.gz
 
 ```bash
 ./docker/v0plex load \
-  v0plex-eximbank-offline:vm-docker-18.09 \
+  v0plex-eximbank-offline:debian-docker-18.09 \
   v0plex-eximbank-builder-18.09
 ```
 
@@ -67,7 +69,7 @@ docker load -i v0plex-offline.tar.gz
 
 docker run -d \
   --name v0plex-eximbank-builder-18.09 \
-  v0plex-eximbank-offline:vm-docker-18.09
+  v0plex-eximbank-offline:debian-docker-18.09
 ```
 
 检查容器：
@@ -102,8 +104,9 @@ docker ps --filter name=v0plex-eximbank-builder-18.09
 
 ## Docker 18.09 兼容说明
 
+- 容器运行时使用 Debian 11 和 glibc，不使用 Alpine 或 musl；Node.js 26.15.1 使用官方二进制。
 - 离线包由 Docker 18.09.0 原生构建并使用 `docker save` 打包。
-- 已在 Docker 18.09.0 默认 seccomp 配置下验证 `docker load`、容器启动及编译结果检查。
+- 已在 Docker 18.09.0 默认 seccomp 配置下完成依赖安装、完整网站编译、离线打包、重新加载及容器启动验证，无需额外 seccomp 参数。
 - `docker/v0plex` 使用逐个 `-e KEY=VALUE` 传递环境变量，不使用 Docker 18.09 不支持的 `docker exec --env-file`。
-- 直接加载和启动本离线包不需要 BuildKit、Docker Buildx 或额外 seccomp 参数。
-- 如果需要在银河麒麟上重新安装依赖或重新编译，Alpine edge 的新版 musl 可能与 Docker 18.09 的旧 seccomp 规则发生 `pwritev2 EPERM` 兼容问题。不要在生产服务器上直接关闭 seccomp；请在经过隔离和验证的构建环境中重新制作离线包。
+- 直接加载和启动本离线包不需要 BuildKit 或 Docker Buildx。
+- Debian 11 软件包来自 Debian 官方归档站，保留仓库签名校验，仅关闭归档 Release 文件的过期时间检查。

@@ -1,7 +1,16 @@
-# Build the runtime image and install all project dependencies in one step.
-FROM public.ecr.aws/docker/library/alpine:edge
+# Pair the official Node.js binaries with an older glibc userland for Docker 18.09.
+FROM public.ecr.aws/docker/library/node:26.15.1-bookworm-slim AS node26
+FROM public.ecr.aws/docker/library/debian:bullseye-slim
 
-RUN apk add --no-cache ca-certificates git nodejs npm && npm install -g pnpm@10
+COPY --from=node26 /usr/local/ /usr/local/
+
+RUN sed -i 's|http://deb.debian.org|http://archive.debian.org|g' /etc/apt/sources.list && \
+    echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99archive && \
+    apt-get update && \
+    apt-get install -y --no-install-recommends ca-certificates git libatomic1 libstdc++6 && \
+    rm -rf /var/lib/apt/lists/* && \
+    npm install -g pnpm@10.34.9 && \
+    npm cache clean --force
 
 ENV NEXT_TELEMETRY_DISABLED=1 \
     IBM_TELEMETRY_DISABLED=true \
