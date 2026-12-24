@@ -81,6 +81,9 @@ export function Mermaidvmd({code}: MermaidvmdProps) {
         setSvg('');
 
         const render = async () => {
+            const renderTarget = document.createElement('div');
+            renderTarget.className = styles.renderTarget;
+            document.body.appendChild(renderTarget);
             try {
                 const {default: mermaid} = await import('mermaid');
                 mermaid.initialize({
@@ -93,12 +96,12 @@ export function Mermaidvmd({code}: MermaidvmdProps) {
                         fontFamily: '"IBM Plex Sans", sans-serif',
                     },
                 });
-                const result = await mermaid.render(diagramId, code);
+                const result = await mermaid.render(diagramId, code, renderTarget);
                 if (!cancelled) setSvg(result.svg);
             } catch (cause) {
                 if (!cancelled) setError(cause instanceof Error ? cause.message : String(cause));
             } finally {
-                document.getElementById(diagramId)?.remove();
+                renderTarget.remove();
                 if (!cancelled) setLoading(false);
             }
         };

@@ -3,6 +3,15 @@
     width: 100%;
 }
 
+.renderTarget {
+    position: fixed;
+    top: 0;
+    left: -10000px;
+    width: 1000px;
+    visibility: hidden;
+    pointer-events: none;
+}
+
 .toolbar {
     display: flex;
     justify-content: flex-end;

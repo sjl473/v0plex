@@ -2,8 +2,8 @@
   width: 100%;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--footer-border);
-  background: var(--footer-background);
+  border-top: 1px solid var(--page-nav-border);
+  background: var(--page-nav-button);
 }
 
 .navContainer {
@@ -36,7 +36,7 @@
     align-items: flex-end;
     padding-right: var(--layout-content-padding);
     padding-left: 1rem;
-    border-left: 1px solid var(--footer-border);
+    border-left: 1px solid var(--page-nav-border);
     text-align: right;
   }
 

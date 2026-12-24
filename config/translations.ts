@@ -189,14 +189,14 @@ export const TRANSLATIONS: Record<SiteLanguage, TranslationCatalog> = {
         loadingSearchIndex: '正在加载搜索索引……',
       },
       header: {
-        siteTitle: 'v0plex',
+        siteTitle: 'clpm-wiki',
         switchToDark: '切换到深色模式',
         switchToLight: '切换到浅色模式',
         openNavigation: '打开导航',
         closeNavigation: '关闭导航',
       },
       footer: {
-        siteName: 'v0plex',
+        siteName: 'clpm-wiki',
         loading: '加载中……',
         lastBuilt: '构建时间：',
       },
@@ -346,14 +346,14 @@ export const TRANSLATIONS: Record<SiteLanguage, TranslationCatalog> = {
         loadingSearchIndex: 'Loading search index...',
       },
       header: {
-        siteTitle: 'v0plex',
+        siteTitle: 'clpm-wiki',
         switchToDark: 'Switch to dark mode',
         switchToLight: 'Switch to light mode',
         openNavigation: 'Open navigation',
         closeNavigation: 'Close navigation',
       },
       footer: {
-        siteName: 'v0plex',
+        siteName: 'clpm-wiki',
         loading: 'Loading...',
         lastBuilt: 'Last built: ',
       },

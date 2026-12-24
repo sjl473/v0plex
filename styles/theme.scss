@@ -68,10 +68,11 @@ body[data-theme='white'] {
   --footer-secondary: #{carbon.$gray-20};
   --footer-border: #{carbon.$gray-70};
   --footer-link: #{carbon.$blue-40};
-  --page-nav-button: #{carbon.$gray-70};
-  --page-nav-button-hover: #{carbon.$gray-60};
-  --page-nav-text: #{carbon.$gray-10};
-  --page-nav-secondary: #{carbon.$gray-20};
+  --page-nav-button: #{carbon.$white};
+  --page-nav-button-hover: #{carbon.$gray-10};
+  --page-nav-text: #{carbon.$gray-100};
+  --page-nav-secondary: #{carbon.$gray-70};
+  --page-nav-border: #{carbon.$gray-20};
 
   --v0plex-scrollbar-track: #{carbon.$gray-10};
   --v0plex-scrollbar-thumb: #{carbon.$gray-30};
@@ -222,6 +223,7 @@ body[data-theme='g100'] {
   --page-nav-button-hover: #{carbon.$gray-80};
   --page-nav-text: #{carbon.$gray-10};
   --page-nav-secondary: #{carbon.$gray-30};
+  --page-nav-border: #{carbon.$gray-80};
 
   --v0plex-scrollbar-track: #{carbon.$gray-90};
   --v0plex-scrollbar-thumb: #{carbon.$gray-60};

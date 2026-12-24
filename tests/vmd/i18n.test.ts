@@ -4,7 +4,7 @@ import {
   getStrings,
   getTranslationCatalog,
 } from '../../config/site.config';
-import { SITE_LANGUAGE } from '../../config/min-site.config';
+import { SITE_LANGUAGE, SITE_TITLE_BASE } from '../../config/min-site.config';
 import {
   interpolateString,
   SUPPORTED_LANGUAGES,
@@ -66,20 +66,20 @@ test('generated compilation error pages use the configured language', () => {
     compileError: 'details',
   });
   assert.ok(output.includes(getStrings().code.compileError));
-  assert.ok(output.includes('v0plex | Example'));
-  assert.ok(!output.includes('Example | v0plex'));
+  assert.ok(output.includes(`${SITE_TITLE_BASE} | Example`));
+  assert.ok(!output.includes(`Example | ${SITE_TITLE_BASE}`));
   assert.ok(!output.includes('compile erro'));
 });
 
 test('site index title is not duplicated', () => {
   const output = generatePage({
     content: '',
-    title: 'v0plex',
+    title: SITE_TITLE_BASE,
     createdAt: '',
     lastUpdatedAt: '',
     authors: [],
   });
-  assert.ok(!output.includes('v0plex | v0plex'));
+  assert.ok(!output.includes(`${SITE_TITLE_BASE} | ${SITE_TITLE_BASE}`));
 });
 
 test('every translation has the same complete, non-empty shape as English', () => {

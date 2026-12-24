@@ -1,18 +1,15 @@
 .footer {
   width: 100%;
-  padding-block: 1rem;
+  padding-block: 2rem;
   border-top: 1px solid var(--footer-border);
-  background: var(--footer-background);
+  background: #161616;
   color: var(--footer-secondary);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
   box-sizing: border-box;
 }
 
 .footerInner {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
   width: 100%;
   max-width: var(--layout-max-width);
   margin-inline: auto;
@@ -20,18 +17,48 @@
   box-sizing: border-box;
 }
 
+.brandColumn {
+  margin-left: 0;
+  padding-bottom: 1.5rem;
+}
+
 .brand {
-  flex-shrink: 0;
-  color: var(--footer-text);
-  font-weight: 600;
+  display: block;
+  width: 9rem;
+  height: 2.25rem;
+  padding: 0;
+  box-sizing: border-box;
+  object-fit: contain;
+  object-position: left center;
+  background: transparent;
 }
 
 .author {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  align-items: flex-start;
+  gap: 0.5rem;
   min-width: 0;
-  text-align: right;
+  margin-right: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 672px) {
+  .brandColumn {
+    padding-bottom: 0;
+  }
+
+  .author {
+    align-items: flex-end;
+    text-align: right;
+  }
+}
+
+@media (min-width: 1056px) {
+  .footer {
+    padding-block: 3rem;
+  }
 }
 
 .author a {

@@ -165,6 +165,12 @@ export function ArticleList({
               total: String(total),
             })
           }
+          pageSelectLabelText={(total) =>
+            interpolateString(frontpageStrings.articles.pageRange, {
+              current: String(safePage),
+              total: String(total),
+            })
+          }
           backwardText={frontpageStrings.articles.previousPage}
           forwardText={frontpageStrings.articles.nextPage}
           onChange={({ page, pageSize: newSize }: { page?: number; pageSize?: number }) => {
