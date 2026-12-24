@@ -105,16 +105,28 @@ stage_source() {
 
 compile_site() {
   load_env
+
+  # Docker 18.09 does not support docker exec --env-file. Build the same
+  # environment as individual arguments so old and new daemons both work.
+  local docker_env=()
+  local line key
+  while IFS= read -r line || [[ -n "$line" ]]; do
+    [[ "$line" =~ ^[[:space:]]*(#|$) ]] && continue
+    key="${line%%=*}"
+    [[ "$key" == "$line" || ! "$key" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] && continue
+    docker_env+=(-e "$key=${!key:-}")
+  done < .env
+
   require_container
   stage_local_content
   stage_source
 
   echo "[docker] Compiling static site..."
   if [[ "${1:-}" == "--archive" ]]; then
-    docker exec --env-file .env -e V0PLEX_DOCKER=true -w "$WORKSPACE" "$CONTAINER" \
+    docker exec "${docker_env[@]}" -e V0PLEX_DOCKER=true -w "$WORKSPACE" "$CONTAINER" \
       sh -c 'echo verify-deps-before-run=false > .npmrc && pnpm run export -- --archive'
   else
-    docker exec --env-file .env -e V0PLEX_DOCKER=true -w "$WORKSPACE" "$CONTAINER" \
+    docker exec "${docker_env[@]}" -e V0PLEX_DOCKER=true -w "$WORKSPACE" "$CONTAINER" \
       sh -c 'echo verify-deps-before-run=false > .npmrc && pnpm run export'
   fi
   echo "[docker] Compilation complete inside $CONTAINER. Output has not been exported."

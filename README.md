@@ -1,44 +1,109 @@
-# v0plex
+# v0plex（银河麒麟 V10 SP3 专用版）
 
-## Install and run locally
+本分支为 `cexim-special`。本分支提供的 Docker 离线包仅面向以下环境，其他操作系统、CPU 架构或 Docker 版本均未适配，请勿直接混用。
 
-Requires Node.js 26.x.
+## 适用环境
 
-```bash
-cp .env.example .env
-./pnpm/v0plex install
-```
+| 项目 | 要求 |
+| --- | --- |
+| 操作系统 | 银河麒麟高级服务器操作系统 **V10 SP3** |
+| CPU 架构 | **x86_64 / amd64** |
+| Docker | **18.09.0** |
+| Docker API | **1.39** |
 
-Edit `.env` to select your content source, then build and preview:
+不适用于银河麒麟桌面版、其他 V10 SP 版本、ARM64/aarch64 机器，以及其他 Docker 版本。
 
-```bash
-./pnpm/v0plex export
-./pnpm/v0plex serve
-```
-
-Open `http://localhost:3000`.
-
-Optional: set `SITE_LANGUAGE` in `config/min-site.config.ts` to `'zh-cn'` or `'en'`. Only one language is enabled per build.
-
-## Build and export with Docker
+部署前检查：
 
 ```bash
-# Build an image and start its container.
-./docker/v0plex build v0plex-eximbank-builder:latest v0plex-eximbank-builder
-
-# Compile the website.
-./docker/v0plex compile v0plex-eximbank-builder
-
-# Export the website to gh-page-output/.
-./docker/v0plex export v0plex-eximbank-builder
+uname -m
+docker version
 ```
 
-## Pack and restore the Docker container
+`uname -m` 应输出 `x86_64`，Docker 客户端和服务端版本均应为 `18.09.0`，服务端 API 版本应为 `1.39`。
+
+## 离线包
+
+文件名：
+
+```text
+v0plex-offline.tar.gz
+```
+
+镜像名称：
+
+```text
+v0plex-eximbank-offline:vm-docker-18.09
+```
+
+SHA-256：
+
+```text
+1cdbc3607808c7a113fd1ad0a5570cce6490f7b3ab1efd8ff1fe888f83691f3f
+```
+
+传输到银河麒麟服务器后，先校验文件：
 
 ```bash
-# Pack the container as an offline image.
-./docker/v0plex pack v0plex-eximbank-builder v0plex-eximbank-offline:latest
-
-# Restore the offline image into a container.
-./docker/v0plex load v0plex-eximbank-offline:latest v0plex-eximbank-builder
+sha256sum v0plex-offline.tar.gz
 ```
+
+## 加载并启动
+
+在项目根目录执行：
+
+```bash
+./docker/v0plex load \
+  v0plex-eximbank-offline:vm-docker-18.09 \
+  v0plex-eximbank-builder-18.09
+```
+
+该命令会加载离线镜像，并创建、启动名为 `v0plex-eximbank-builder-18.09` 的容器。如果同名容器已经存在，脚本会将其替换。
+
+也可以不使用脚本，直接执行：
+
+```bash
+docker load -i v0plex-offline.tar.gz
+
+docker run -d \
+  --name v0plex-eximbank-builder-18.09 \
+  v0plex-eximbank-offline:vm-docker-18.09
+```
+
+检查容器：
+
+```bash
+docker ps --filter name=v0plex-eximbank-builder-18.09
+```
+
+## 导出编译结果
+
+离线镜像已经包含编译完成的网站和内容归档，无需在服务器上重新安装依赖。
+
+网站文件位于容器内：
+
+```text
+/workspace/v0plex/gh-page-output
+```
+
+内容归档位于容器内：
+
+```text
+/workspace/v0plex/vmd-archive.zip
+```
+
+将编译结果导出到项目根目录：
+
+```bash
+./docker/v0plex export v0plex-eximbank-builder-18.09
+```
+
+导出后，网站位于宿主机的 `gh-page-output/` 目录。
+
+## Docker 18.09 兼容说明
+
+- 离线包由 Docker 18.09.0 原生构建并使用 `docker save` 打包。
+- 已在 Docker 18.09.0 默认 seccomp 配置下验证 `docker load`、容器启动及编译结果检查。
+- `docker/v0plex` 使用逐个 `-e KEY=VALUE` 传递环境变量，不使用 Docker 18.09 不支持的 `docker exec --env-file`。
+- 直接加载和启动本离线包不需要 BuildKit、Docker Buildx 或额外 seccomp 参数。
+- 如果需要在银河麒麟上重新安装依赖或重新编译，Alpine edge 的新版 musl 可能与 Docker 18.09 的旧 seccomp 规则发生 `pwritev2 EPERM` 兼容问题。不要在生产服务器上直接关闭 seccomp；请在经过隔离和验证的构建环境中重新制作离线包。
